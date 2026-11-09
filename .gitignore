@@ -3,3 +3,13 @@ out/
 .venv/
 __pycache__/
 *.pyc
+
+data/
+
+# Secrets :)
+.env
+
+# Notebook and OS clutter.
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
