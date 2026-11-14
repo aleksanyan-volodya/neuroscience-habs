@@ -1,0 +1,164 @@
+# TODO
+
+Shared list. Pick what you want :) and have fuuuun
+
+**How to use it**
+- `[ ]` free · `[~] (name)` in progress · `[x] (name, date)` done.
+- Before starting a task, mark it `[~]` with your name and push, so two people don't do the same thing.
+- A box is done only when its **Done when** condition is true and someone else could check it.
+- After each task, add a short note in `reports/` (`YYYY-MM-DD_topic.md`, 5–15 lines): what you did, what you found, what surprised you, what is still open etc etc. These notes become the "how we got there" part of the presentation.
+- Found a new task or a problem? Add it here, in the right section.
+- This list covers only what is needed **whatever direction we choose**. Experiments are added in section 10 after the choice.
+
+**Rules that apply to every task**
+- **No eye-tracker data** (gaze, pupil): banned by the organisers (until a news comes up...). Usable signals: EEG, ECG, respiration, GSR.
+- **Splits are always grouped by participant.** Never a random split over trials.
+- **Small, readable code.** One job per function, no classes unless needed, no options "for later".
+- GPU jobs run only from `main`, one at a time, about 1 hour maximum. We can however run a trainig that lasts 8 hours, using checkpoints, and dividing it hour per hour. Test on `sample/` or one participant first.
+- Labels come from `labels_train.csv`, not from the metadata JSON (different source).
+
+---
+
+## 0. Access and setup
+
+- [x] Team registered, team key in the workflow, first GPU run works. (Volodya, 9 Nov)
+- [ ] **Hugging Face access for each member.** One line per person below.
+  **Done when:** each person can download `labels_train.csv` on their own machine.
+  - [x] Volodya · [ ] Ilyass · [ ] Clarisa · [ ] Selima
+- [ ] **Repo access for each member** (Selima).
+  **Done when:** each person has pushed one small commit (for example their name on this list).
+- [ ] **Same Python environment for everyone** (Linux, macOS, Windows). Local extras (scikit-learn, matplotlib, Jupyter) go in a separate `requirements-dev.txt`; the root `requirements.txt` is what GPU jobs install, so keep it minimal and pinned.
+  **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha ≈ 88.10 with strongest channel P9 ≈ 266.7.
+- [ ] **Commit the `meeting_2026-11-11/` folder** without the LaTeX build files (`.aux`, `.log`, `.nav`, `.out`, `.snm`, `.toc`, `.synctex.gz` go in `.gitignore`).
+  **Done when:** `git status` is clean and no build file is tracked.
+- [ ] **Download a small working subset locally:** `labels_train.csv`, `participants_train.csv`, `markers.csv`, and the PREPROCESSED emotion-video files of 3–5 participants (about 1 GB), into `data/` (already ignored by git).
+  **Done when:** a `data/README.md` lists exactly which files to download and the command to do it, and a second person has reproduced it.
+- [ ] **Learn how job outputs come back** (`habs ls` in `.gitignore` suggests a CLI) and what the size limit is.
+  **Done when:** a file written by a GPU job has been retrieved on a laptop, and the steps are written in the README.
+
+## 1. Questions to settle with the organisers or mentor
+
+Ask in one message where possible. Write each answer here next to the question.
+
+- [ ] Does the eye-data ban cover pupil size too? (We assume yes.)
+- [ ] What are the 29 held-out participants used for? Is there any final evaluation on them?
+- [ ] Is there a list of people with several participant IDs? Without it, we cannot guarantee that the same person is never in both train and test.
+- [ ] Where is the documentation of `PREPROCESSED/` (exact filters, ICA settings, what was removed)?
+- [ ] What does `rating_tool = default` vs `emotinder` mean in the metadata, and is it the same thing as `expected_emotion_source` in the labels?
+- [ ] ECG is labelled mV but has an offset near −9454 and a spread near 155: what is the real unit?
+  **Done when (for the whole section):** every line has an answer or "no answer, we assume X" written next to it.
+
+## 2. Know the labels (needs only the CSV files)
+
+Each of these is one small notebook or script and one short report. They can all be done in parallel.
+
+- [ ] **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
+  **Done when:** you get 27,248 trials and 317 participants, as DATASET.md says. If not, report the difference.
+- [ ] **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
+  **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
+- [ ] **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
+  **Done when:** we have the number of repeated pairs per cohort and the correlation between first and second rating. This is our measure of how reliable a rating is.
+- [ ] **Rating distributions.** Histograms of valence, arousal and dominance per cohort. Check the whole-number ratings of cohort 1, and how many ratings sit at 1 or 9.
+  **Done when:** one figure, and a written decision on whether cohorts can be pooled as they are or need per-cohort rescaling.
+- [ ] **Where does rating variance come from?** Split the variance of arousal (and valence) into: video, participant, rest.
+  **Done when:** three percentages per rating, with a confidence interval. This tells us the best score a model could reach by knowing only the video, or only the person.
+- [ ] **Emotion labels.** Class counts of the 12 emotions; agreement between `default_emotion_label`, `expected_emotion_label`, the first self-report and `final_emotion_label`.
+  **Done when:** one confusion table per pair. Reminder: `final_emotion_label` is partly computed from the ratings, so never use ratings to predict it.
+- [ ] **Missing data and flags.** Share of missing values per column and cohort; share of `flagged_outliers` trials; who has dominance.
+  **Done when:** a written rule on which trials we keep (for example "drop flagged trials: yes/no, and why").
+- [ ] **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
+  **Done when:** one plot of mean arousal against position, per cohort.
+
+## 3. Shared code (keep it tiny plz)
+
+Target: three small files that every experiment imports, so nobody rewrites loading or splitting.
+
+- [ ] **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md).
+  **Done when:** (1) for 3 participants, the number of matched trials equals the number of rows in the labels; (2) every onset falls inside the file; (3) video durations are close to 10 s; (4) repeated videos get distinct rows (the trial key is participant + day + marker, not the filename).
+- [ ] **`epochs.py`: cut one trial out of a file without loading everything.** Input: file, channels, start, end. Output: a small array. Read only the channels and the time window needed (a full file takes close to 1 GB in memory). Downsample: EEG to 250 Hz (it is already filtered below 48 Hz), ECG to 250 Hz, respiration and GSR to 25–50 Hz.
+  **Done when:** on one file, the result equals what `load_bdf` gives for the same window, and memory stays under about 500 MB.
+- [ ] **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
+  **Done when:** a test proves that no participant (and, in the second mode, no video) appears on both sides, and the same seed gives the same folds on two machines.
+- [ ] **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
+  **Done when:** a visual response appears in occipital channels within about 100–200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted.
+- [ ] **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
+  **Done when:** `pytest` passes on a fresh clone with the sample data.
+
+## 4. Know each signal (one person per signal, 3–5 participants)
+
+For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
+
+- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600–870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video.
+  **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant.
+- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10–15 beats, so heart-rate-variability measures are not reliable here.
+  **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
+- [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2–3 breaths.
+  **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
+- [ ] **GSR (skin conductance).** Slow signal: the response starts 1–3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
+  **Done when:** an average response curve from −5 s to +20 s around onset is plotted, and the window we will use is decided from it.
+- [ ] **Resting-state and artefact files.** Note that "eyes open" in resting-state is "rest without blinking" (marker 10002), and that the cleaned artefact file is about 1.8 s shorter than the raw one (cut at the end only). List the instructed actions and their markers.
+  **Done when:** a table gives each marker, its meaning, its duration and how many times it occurs.
+- [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2–3 s before onset) and check that this window is free (no rating still in progress).
+  **Done when:** one written decision used by all features.
+
+## 5. One feature table for everyone (the only heavy GPU job)
+
+- [ ] **Decide the content.** Per trial: the features from section 4, plus optionally a short downsampled epoch per signal. Estimate the size first.
+  **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
+- [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
+  **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
+- [ ] **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
+  **Done when:** we know how many 1-hour jobs the full dataset needs.
+- [ ] **Run on everything and check the result.**
+  **Done when:** the table has a row for every labelled trial or a logged reason why not, the share of missing values per column is reported, and the features of P001 match those computed locally.
+- [ ] **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
+  **Done when:** someone who did not write the job can use the table without asking questions.
+
+## 6. Baselines and evaluation rules (before any real experiment)
+
+- [ ] **Write the evaluation rules on half a page.** Target (arousal first), split, metric, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome.
+  **Done when:** the file is committed and all four of us have read it.
+- [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating from other participants. No physiology at all.
+  **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
+- [ ] **One simple model per signal, then all together.** Ridge regression on the feature table, nothing more.
+  **Done when:** one table: each signal alone, all combined, against the trivial baselines, with intervals.
+- [ ] **Reproduce the starter `multimodal_ai` notebook** (ECG + GSR) on our subset, as a reference point.
+  **Done when:** its number is in the same table, with the split it used.
+- [ ] **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
+  **Done when:** one small function does this, and every number in our tables uses it.
+
+## 7. Reproducibility (do it as we go, not at the end)
+
+- [ ] **Fix the folder layout** and write it in the README: shared code, one notebook or script per experiment, `reports/`, `figures/`.
+  **Done when:** the README says where everything goes, in under 15 lines.
+- [ ] **Every figure comes from a script.** No figure edited by hand; numbers quoted in text are saved to a file by the same script.
+  **Done when:** deleting `figures/` and rerunning the scripts recreates it.
+- [ ] **Seeds and versions.** Fixed seeds everywhere; pinned versions in both requirements files.
+  **Done when:** two people get the same baseline table to the third decimal.
+- [ ] **Fresh-clone test** (repeat in the last week).
+  **Done when:** someone clones the repo into a new folder, follows only the README, and reproduces the main figure.
+- [ ] **Keep an AI-tools log** (`reports/ai_log.md`): where AI tools helped, where they were wrong. The presentation must cover this.
+  **Done when:** at least one entry per person per week.
+- [ ] **Keep a "what confused us" list** (`reports/confusions.md`): the gaze misalignment, the participant counts that do not agree (355 / 383 / 317), the gaze rate, the ECG unit. The presentation must cover this too.
+  **Done when:** the already-known items are written down, with dates.
+
+## 8. Deliverables (skeletons now, content later)
+
+- [ ] **PDF summary skeleton** (2–5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2–6 as soon as they are done.
+  **Done when:** the template compiles and the dataset and split paragraphs are drafted.
+- [ ] **Presentation skeleton** with the required parts: how we got there, what confused us, where AI helped or failed, what we would do with 4 more weeks.
+  **Done when:** the slide titles exist and each has an owner for its content.
+- [ ] **Final README** (the 1–2 key documents the judges will open).
+  **Done when:** it states the question, the main result with one figure, and how to reproduce it.
+- [ ] **Plan the last week backwards.** Freeze experiments on 25 Nov, figures on 27 Nov, record the talk on 28–29 Nov, keep 30 Nov as margin.
+  **Done when:** these dates are agreed, or changed, by all four.
+
+## 9. Choose the direction (before 15 Nov)
+
+- [ ] Decide on the research ropic
+- [ ] Decide, and write the research question in one sentence at the top of the README.
+  **Done when:** the sentence is in the README and section 10 below has its first tasks.
+
+## 10. Experiments
+
+*Empty until the direction is chosen. Each task added here needs: the question it answers, the figure or table it produces, and its **Done when** condition.*

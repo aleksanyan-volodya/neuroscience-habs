@@ -13,3 +13,15 @@ data/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+# latex auxs'
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+
+# local files
+local/*

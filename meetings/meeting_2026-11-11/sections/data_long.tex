@@ -1,0 +1,27 @@
+% Core data findings -- included by main.tex. Frames only, no preamble.
+% Every number comes from eda.py (see figures/numbers.json).
+% All of it is ONE participant (P001, day 1): the only data available locally.
+
+\figslide{What we could look at: one participant, one day}{fig1_session_timeline}{%
+  Only \texttt{sample/} is local (P001 day 1). The full dataset needs per-person HF access, so no labels file or emotion-video file yet.\\
+  Metadata: 36 videos in 14.3\,min; one video every 21\,s (median), so $\approx$11\,s from clip end to next clip (rating included).}
+
+\figslide{All modalities on one clock}{fig2_multimodal_snapshot}{%
+  The eye tracker stores $\approx$166\,Hz, so 83\,\% of the 1\,kHz grid is NaN. At its own rate, 0\,\% is missing.\\
+  ECG is stored with a constant offset of $\approx -9454$ ``mV'', and preprocessing does not remove it. We need to check the units.}
+
+\figslide{Sanity check passes: alpha with eyes closed}{fig3_alpha_eo_ec}{%
+  Occipital alpha (8--12\,Hz) is $\times$15.5 higher with eyes closed; all 62 channels go up.\\
+  Peak at 8.75\,Hz with eyes closed (1 participant, 0.25\,Hz resolution).}
+
+\figslide{Eye tracker and EEG disagree on \emph{when} eyes close}{fig4_alpha_vs_pupil_alignment}{%
+  EEG alpha jumps at the eyes-closed marker. The pupil looks ``open'' (blinks, $\approx$4\,mm) until $\approx$70\,s.\\
+  Hypothesis: the gaze timing is off. The loader \emph{estimates} gaze timestamps by spreading the samples evenly.}
+
+\figslide{Same offset in the artefact task, but not the same size}{fig5b_artefact_timecourse}{%
+  EEG shows the instructed eye movements inside their window. Gaze shows them $\approx$6--8\,s later (by eye).\\
+  Two automatic lag estimates were unstable, so we report no number. This must be fixed before any timing work.}
+
+\figslide{Ratings of one participant (metadata, not the labels file)}{fig7_p001_ratings}{%
+  36 videos, 3 per emotion category. Valence and arousal are correlated ($r=-0.61$, $n=36$).\\
+  Source: \texttt{metadata.json}. The docs warn it may differ from \texttt{labels\_train.csv}.}

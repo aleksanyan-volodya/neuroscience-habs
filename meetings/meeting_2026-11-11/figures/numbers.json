@@ -1,0 +1,366 @@
+{
+  "recordings": {
+    "resting-state CURATED": {
+      "n_samples_1kHz": 95080,
+      "duration_s": 95.08,
+      "gaze_nan_fraction_on_1kHz_grid": 0.8337,
+      "n_columns": 83
+    },
+    "resting-state PREPROCESSED": {
+      "n_samples_1kHz": 95080,
+      "duration_s": 95.08,
+      "gaze_nan_fraction_on_1kHz_grid": 0.8337,
+      "n_columns": 81
+    },
+    "artefact CURATED": {
+      "n_samples_1kHz": 212323,
+      "duration_s": 212.323,
+      "gaze_nan_fraction_on_1kHz_grid": 0.8336,
+      "n_columns": 83
+    },
+    "artefact PREPROCESSED": {
+      "n_samples_1kHz": 210534,
+      "duration_s": 210.534,
+      "gaze_nan_fraction_on_1kHz_grid": 0.8336,
+      "n_columns": 81
+    }
+  },
+  "gaze_effective_rate_hz": 166.34,
+  "gaze_nan_fraction_native_samples": 0.0,
+  "resting_state_markers": [
+    [
+      0.0,
+      10002,
+      "Quiet rest without blinking or moving"
+    ],
+    [
+      30.001,
+      10003,
+      "end: Quiet rest without blinking or moving"
+    ],
+    [
+      35.078,
+      10004,
+      "Quiet rest, eyes closed"
+    ],
+    [
+      95.079,
+      10005,
+      "end: Quiet rest, eyes closed"
+    ]
+  ],
+  "artefact_markers": [
+    [
+      9.928,
+      10000,
+      "Quiet rest, eyes open"
+    ],
+    [
+      69.93,
+      10001,
+      "end: Quiet rest, eyes open"
+    ],
+    [
+      75.0,
+      10006,
+      "Blink repeatedly"
+    ],
+    [
+      80.002,
+      10007,
+      "end: Blink repeatedly"
+    ],
+    [
+      85.082,
+      10008,
+      "Move eyes from right to left without moving the head"
+    ],
+    [
+      90.083,
+      10009,
+      "end: Move eyes from right to left without moving the head"
+    ],
+    [
+      95.161,
+      10010,
+      "Move eyes up and down without moving the head"
+    ],
+    [
+      100.163,
+      10011,
+      "end: Move eyes up and down without moving the head"
+    ],
+    [
+      105.235,
+      10012,
+      "Turn head from left to right"
+    ],
+    [
+      110.236,
+      10013,
+      "end: Turn head from left to right"
+    ],
+    [
+      115.31,
+      10014,
+      "Tilt head up and down"
+    ],
+    [
+      120.311,
+      10015,
+      "end: Tilt head up and down"
+    ],
+    [
+      125.392,
+      10016,
+      "Clench jaw"
+    ],
+    [
+      130.392,
+      10017,
+      "end: Clench jaw"
+    ],
+    [
+      135.463,
+      10018,
+      "Swallow repeatedly"
+    ],
+    [
+      140.464,
+      10019,
+      "end: Swallow repeatedly"
+    ],
+    [
+      145.533,
+      10000,
+      "Quiet rest, eyes open"
+    ],
+    [
+      205.533,
+      10001,
+      "end: Quiet rest, eyes open"
+    ]
+  ],
+  "emotion_video": {
+    "n_videos": 36,
+    "segment_duration_min": 14.28,
+    "video_onset_interval_s_median": 21.17,
+    "video_onset_interval_s_min": 16.45,
+    "video_onset_interval_s_max": 74.38,
+    "first_interval_s": 74.38
+  },
+  "segments_s": {
+    "resting-state": {
+      "start": 153.631,
+      "end": 248.71,
+      "requested_end": 248.71
+    },
+    "emotion-video": {
+      "start": 251.431,
+      "end": 1108.238,
+      "requested_end": 1108.238
+    },
+    "artefact": {
+      "start": 1974.2730000000001,
+      "end": 2186.5950000000003,
+      "requested_end": 2189.737
+    }
+  },
+  "alpha": {
+    "channels": [
+      "O1",
+      "O2",
+      "POz"
+    ],
+    "peak_hz_eyes_closed": 8.75,
+    "peak_hz_eyes_open": 11.0,
+    "alpha_power_ratio_EC_over_EO_occipital": 15.54,
+    "alpha_ratio_median_all_channels": 12.66,
+    "n_channels_ratio_above_1": 62,
+    "top5_channels_ratio": [
+      [
+        "POz",
+        21.18
+      ],
+      [
+        "P9",
+        20.55
+      ],
+      [
+        "P7",
+        19.78
+      ],
+      [
+        "P8",
+        18.42
+      ],
+      [
+        "P10",
+        17.75
+      ]
+    ],
+    "bottom3_channels_ratio": [
+      [
+        "AF8",
+        2.81
+      ],
+      [
+        "AF7",
+        3.96
+      ],
+      [
+        "F9",
+        4.33
+      ]
+    ]
+  },
+  "pupil": {
+    "nan_in_native_gaze_samples_whole_recording": 0,
+    "eyes_closed_marker_s": 35.08,
+    "first_2s_window_alpha_above_3x_eyes_open_median_s": 32.0,
+    "first_2s_window_pupil_mostly_below_2_5mm_s": 70.0,
+    "frac_pupil_below_2_5mm_0_30s": 0.022,
+    "frac_pupil_below_2_5mm_35_70s": 0.027,
+    "frac_pupil_below_2_5mm_70_95s": 0.911,
+    "alpha_O1O2_median_uV2Hz_0_30s": 1.09,
+    "alpha_O1O2_median_uV2Hz_36_70s": 17.85
+  },
+  "artefact_fold_vs_rest_CURATED": {
+    "blink": {
+      "Fp1/Fp2\n1–15 Hz": 1.32,
+      "F7−F8\n1–15 Hz": 7.04,
+      "T7/T8\n20–45 Hz": 1.06,
+      "gaze x\nSD": 3.38,
+      "gaze y\nSD": 0.94,
+      "pupil\nSD": 1.1,
+      "resp.\nSD": 1.03
+    },
+    "eyes left-right": {
+      "Fp1/Fp2\n1–15 Hz": 0.85,
+      "F7−F8\n1–15 Hz": 10.87,
+      "T7/T8\n20–45 Hz": 0.92,
+      "gaze x\nSD": 6.58,
+      "gaze y\nSD": 4.65,
+      "pupil\nSD": 1.31,
+      "resp.\nSD": 0.86
+    },
+    "eyes up-down": {
+      "Fp1/Fp2\n1–15 Hz": 1.24,
+      "F7−F8\n1–15 Hz": 2.4,
+      "T7/T8\n20–45 Hz": 0.85,
+      "gaze x\nSD": 19.12,
+      "gaze y\nSD": 1.56,
+      "pupil\nSD": 1.08,
+      "resp.\nSD": 0.89
+    },
+    "head left-right": {
+      "Fp1/Fp2\n1–15 Hz": 2.14,
+      "F7−F8\n1–15 Hz": 8.6,
+      "T7/T8\n20–45 Hz": 1.32,
+      "gaze x\nSD": 2.79,
+      "gaze y\nSD": 6.87,
+      "pupil\nSD": 1.29,
+      "resp.\nSD": 0.82
+    },
+    "head up-down": {
+      "Fp1/Fp2\n1–15 Hz": 2.5,
+      "F7−F8\n1–15 Hz": 5.91,
+      "T7/T8\n20–45 Hz": 1.08,
+      "gaze x\nSD": 8.95,
+      "gaze y\nSD": 2.58,
+      "pupil\nSD": 0.86,
+      "resp.\nSD": 1.18
+    },
+    "clench jaw": {
+      "Fp1/Fp2\n1–15 Hz": 1.25,
+      "F7−F8\n1–15 Hz": 8.6,
+      "T7/T8\n20–45 Hz": 2.42,
+      "gaze x\nSD": 3.06,
+      "gaze y\nSD": 4.66,
+      "pupil\nSD": 1.4,
+      "resp.\nSD": 0.9
+    },
+    "swallow": {
+      "Fp1/Fp2\n1–15 Hz": 1.8,
+      "F7−F8\n1–15 Hz": 6.88,
+      "T7/T8\n20–45 Hz": 1.58,
+      "gaze x\nSD": 2.91,
+      "gaze y\nSD": 1.01,
+      "pupil\nSD": 1.09,
+      "resp.\nSD": 0.6
+    }
+  },
+  "eeg_rms_retained_PRE_over_CUR_avgref_1_40Hz": {
+    "still rest (eyes open)": {
+      "median": 0.55,
+      "Fp1": 0.403,
+      "T7": 0.608,
+      "O1": 0.664
+    },
+    "blink": {
+      "median": 0.465,
+      "Fp1": 0.458,
+      "T7": 0.467,
+      "O1": 0.804
+    },
+    "eyes left-right": {
+      "median": 0.375,
+      "Fp1": 0.677,
+      "T7": 0.274,
+      "O1": 1.001
+    },
+    "eyes up-down": {
+      "median": 0.557,
+      "Fp1": 0.493,
+      "T7": 0.617,
+      "O1": 0.843
+    },
+    "head left-right": {
+      "median": 0.908,
+      "Fp1": 0.479,
+      "T7": 0.861,
+      "O1": 0.873
+    },
+    "head up-down": {
+      "median": 0.989,
+      "Fp1": 0.801,
+      "T7": 0.962,
+      "O1": 0.984
+    },
+    "clench jaw": {
+      "median": 0.411,
+      "Fp1": 0.522,
+      "T7": 0.348,
+      "O1": 0.73
+    },
+    "swallow": {
+      "median": 0.425,
+      "Fp1": 0.308,
+      "T7": 0.403,
+      "O1": 0.64
+    }
+  },
+  "p001_metadata_ratings": {
+    "n": 36,
+    "pearson_r_valence_arousal": -0.61,
+    "valence_mean": 4.5,
+    "arousal_mean": 5.19,
+    "n_rating_tool_default": 4,
+    "videos_per_label": {
+      "fear": 3,
+      "curiosity": 3,
+      "relaxation": 3,
+      "joy": 3,
+      "sadness": 3,
+      "disgust": 3,
+      "sensuality": 3,
+      "surprise": 3,
+      "anger": 3,
+      "excitement": 3,
+      "guilt": 3,
+      "neutral": 3
+    },
+    "n_unique_valence_values": 8,
+    "valence_counts_1_or_9": 10
+  }
+}

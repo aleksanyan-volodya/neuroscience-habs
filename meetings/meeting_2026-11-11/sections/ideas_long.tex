@@ -1,0 +1,39 @@
+% Research directions -- included by main.tex. Frames only, no preamble.
+% Full version: meeting_2026-11-11/ideas_full.md
+
+\begin{frame}{Three directions, one question}
+  \textbf{What does the body really know about how we feel?}
+  \medskip
+  \begin{enumerate}
+    \item \textbf{Crowd or self?} Does the body track my own rating, or just the video?
+    \item \textbf{Brain or muscles?} How much ``emotion EEG'' is eye and face movement?
+    \item \textbf{Redundant or complementary?} Do heart, skin, pupil and brain tell the same story?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{1. Crowd or self?}
+  \begin{itemize}
+    \item \textbf{Question:} do signals predict a person's \emph{own} rating, or only the average rating of that video?
+    \item \textbf{Why new:} everyone watches the same videos, so a model can just recognise the video. We turn that trap into the question.
+    \item \textbf{First test:} predict own rating, video average, and the gap between them, on unseen people and unseen videos.
+    \item \textbf{Risk:} the gap may be mostly rating noise. So we first measure how reliable the ratings are (best possible score).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{2. Brain or muscles?}
+  \begin{itemize}
+    \item \textbf{Question:} how much EEG emotion decoding is left once eye and muscle activity are accounted for?
+    \item \textbf{Why new:} few datasets record instructed blinks, jaw clenches and eye movements next to eye tracking. This one does.
+    \item \textbf{First test:} can a model still recognise the instructed movements in the \emph{cleaned} EEG? Does that trace follow arousal?
+    \item \textbf{Risk:} the cleaning worked and nothing remains. Then we have validated the preprocessing and mapped useful electrodes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{3. Redundant or complementary?}
+  \begin{itemize}
+    \item \textbf{Question:} do heart, skin, pupil and brain carry the same information about arousal, or different pieces?
+    \item \textbf{Why new:} it explains \emph{why} combining signals helps or not, instead of just reporting a score.
+    \item \textbf{First test:} information shared with arousal for each signal and each pair, from one compact feature table.
+    \item \textbf{Risk:} these estimates are unstable on small samples. Fallback: compare simple models with and without each signal.
+  \end{itemize}
+\end{frame}

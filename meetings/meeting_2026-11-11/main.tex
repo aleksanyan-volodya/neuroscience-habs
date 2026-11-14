@@ -1,0 +1,51 @@
+% Team update for the mentor meeting, 11 November 2026 (short, 7 slides).
+% Long version: main_long.tex
+% Compile from this folder:  pdflatex main.tex  (run twice)
+% Figures are produced by eda.py (run from the repo root).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=blue!60!black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+% one key figure + up to three short lines underneath
+\newcommand{\figslide}[3]{%
+  \begin{frame}{#1}
+    \centering
+    \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{#2}
+    \par\vspace{0.6em}
+    \raggedright\small #3
+  \end{frame}}
+
+\title{HABS Neuro-AI Hackathon, team update}
+\author{%
+  \textbf{Volodya}: M2 Mathematics \& AI\\
+  \textbf{Ilyass}: 2nd-year engineering school\\
+  \textbf{Clarisa}: M2 Genomics\\
+  \textbf{Selima}: Data science; BSc Mathematics \& Economics}
+\date{November 11, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\input{sections/data.tex}
+
+\IfFileExists{sections/ideas.tex}{\input{sections/ideas.tex}}{%
+  \begin{frame}{Research directions}\centering (to be added)\end{frame}}
+
+\IfFileExists{sections/todo.tex}{\input{sections/todo.tex}}{%
+  \begin{frame}{Plan}\centering (to be added)\end{frame}}
+
+\end{document}

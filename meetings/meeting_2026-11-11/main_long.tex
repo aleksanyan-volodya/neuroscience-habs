@@ -1,0 +1,93 @@
+% Team update for the mentor meeting, 11 November 2026.
+% Compile from this folder:  pdflatex main.tex  (run twice)
+% Figures are produced by eda.py (run from the repo root).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=blue!60!black}
+\setbeamerfont{frametitle}{series=\bfseries}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\graphicspath{{figures/}}
+
+% one key figure + up to three short lines underneath
+\newcommand{\figslide}[3]{%
+  \begin{frame}{#1}
+    \centering
+    \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{#2}
+    \par\vspace{0.6em}
+    \raggedright\small #3
+  \end{frame}}
+
+\title{HABS Neuro-AI Hackathon, team update}
+\author{Volodya, Ilyass, Clarisa, Selima}
+\date{November 11, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{The team}
+  \begin{itemize}
+    \setlength\itemsep{0.8em}
+    \item \textbf{Volodya}: M2 Mathematics \& AI
+    \item \textbf{Ilyass}: 2nd-year engineering school
+    \item \textbf{Clarisa}: M2 Genomics; BSc and M1 in Neuroscience (our domain expert)
+    \item \textbf{Selima}: M1 Quantitative Finance; BSc Mathematics \& Economics
+  \end{itemize}
+  \vfill
+  \small Track: multimodal AI. Deadline: 30 November 2026.
+\end{frame}
+
+\begin{frame}{The dataset in brief}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Modalities} (one clock, 1\,kHz)
+      \begin{itemize}
+        \item EEG: 64 ch raw, 62 preprocessed
+        \item ECG, respiration, skin conductance (GSR)
+        \item Eye tracker: gaze, pupil (stored at $\approx$166\,Hz)
+        \item Event markers
+      \end{itemize}
+      \textbf{Tasks per session}
+      \begin{itemize}
+        \item Emotion videos: 10\,s clip, then rating
+        \item Resting state: eyes open, eyes closed
+        \item Artefacts: instructed blinks, eye/head moves, jaw, swallow
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Labels} (\texttt{labels\_train.csv}, per video)
+      \begin{itemize}
+        \item Valence, arousal (1--9); dominance in some cohorts
+        \item Up to 3 self-reported emotions; 12-class final label
+        \item Outlier flag
+      \end{itemize}
+      \textbf{Size}
+      \begin{itemize}
+        \item 351\,GB, 5 cohorts with different protocols
+        \item 317 labelled participants (DATASET.md); other docs say 355 or 383
+        \item 29 held-out test participants
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\input{sections/data_long.tex}
+
+\IfFileExists{sections/ideas_long.tex}{\input{sections/ideas_long.tex}}{%
+  \begin{frame}{Research directions}\centering (to be added)\end{frame}}
+
+\IfFileExists{sections/todo_long.tex}{\input{sections/todo_long.tex}}{%
+  \begin{frame}{Plan}\centering (to be added)\end{frame}}
+
+\end{document}
