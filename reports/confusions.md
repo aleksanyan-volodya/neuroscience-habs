@@ -1,0 +1,23 @@
+# What confused us
+
+Running list for the "what confused us". Add a line when something surprises us and write how it was resolved (when/if it is).
+
+Format: date found · what · source · status.
+
+## Data and documentation
+
+- **9 Nov · Participant counts disagree.** README says 355, the dataset paper 383, DATASET.md 317 with labels. Also 355 − 29 held-out = 326, not 317. *Source: Phase 1 report.* Open.
+- **9 Nov · Gaze sampling rate.** The docs say about 200 Hz; the files store about 166 Hz (P001 day 1), and the rate varies between recordings (189 Hz and 194 Hz seen elsewhere). On the 1 kHz grid, about 83% of gaze rows are empty (NaN). *Source: Phase 1 report.* Moot since the eye-data ban.
+- **9 Nov · Two sources of ratings.** The metadata JSON has its own `valence_score`, `arousal_score` and `emotion_label` (in French), which may not be the same as `labels_train.csv`. DATASET.md says not to treat them as interchangeable. *Source: Phase 1 report, DATASET.md.* We use `labels_train.csv` only.
+- **9 Nov · `PREPROCESSED/` documentation.** The docs refer to it, but it is not in the repo. *Source: Phase 1 report.* Open.
+- **11 Nov · Labels that hide traps.** The same video can come back for the same participant, so the filename is not a trial key. `final_emotion_label` is partly computed from the ratings, so using both together is circular. One person can have several participant IDs across cohorts. *Source: DATASET.md.* Handled by the rules in TODO.md.
+- **11 Nov · "Eyes open" rest is not plain rest.** In resting-state, the eyes-open part is marker 10002, "quiet rest without blinking or moving". Plain eyes-open rest (10000) only appears in the artefact recording. *Source: EDA (`meetings/meeting_2026-11-11/data_report.md`).*
+
+## Signals
+
+- **11 Nov · Eye tracker out of sync with EEG.** On P001 day 1, the pupil trace kept an "eyes open" pattern about 35 s after the EEG showed the eyes closing; in the artefact task, gaze showed the instructed eye movements 6–8 s after the EEG. The offset differed between the two recordings. *Source: EDA.*
+  **13 Nov · Confirmed by the organisers:** the eye data are aligned neither with the other signals nor with the video timestamps, will not be fixed in time, and must not be used. Resolved: no eye data.
+- **11 Nov · ECG unit.** Labelled mV, but with an offset near −9454 and a spread near 155, which would be implausible in mV. *Source: EDA.* Open (question to the organisers); we high-pass filter before detecting beats.
+- **11 Nov · Cleaned EEG still has large values.** In the PREPROCESSED artefact recording, O1 still reaches ±600–870 µV. *Source: EDA.* To check on emotion-video files (TODO section 4).
+- **11 Nov · File lengths.** The PREPROCESSED artefact file is 1.79 s shorter than the CURATED one (cut at the end only, after the last marker); the CURATED file itself ends 3.1 s before the segment end given in its metadata. *Source: EDA.* No effect on our analyses so far.
+- **11 Nov · Small fast ripple on GSR** (about ±0.02 µS on a 2.4–2.5 µS level, P001). *Source: EDA.* Source unknown; to check (TODO section 4).
