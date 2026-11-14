@@ -27,14 +27,13 @@ Shared list. Pick what you want :) and have fuuuun
   - [x] Volodya · [ ] Ilyass · [ ] Clarisa · [ ] Selima
 - [ ] **Repo access for each member** (Selima).
   **Done when:** each person has pushed one small commit (for example their name on this list).
-- [ ] **Same Python environment for everyone** (Linux, macOS, Windows). Local extras (scikit-learn, matplotlib, Jupyter) go in a separate `requirements-dev.txt`; the root `requirements.txt` is what GPU jobs install, so keep it minimal and pinned.
+- [ ] **Same Python environment for everyone** (Linux, macOS, Windows). Locally, install `starting_notebooks/requirements.txt` (it already adds scikit-learn, matplotlib and Jupyter to the root list). The root `requirements.txt` is what GPU jobs install: keep it minimal and pinned, and add a package there only when a GPU job needs it.
   **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha ≈ 88.10 with strongest channel P9 ≈ 266.7.
-- [ ] **Commit the `meeting_2026-11-11/` folder** without the LaTeX build files (`.aux`, `.log`, `.nav`, `.out`, `.snm`, `.toc`, `.synctex.gz` go in `.gitignore`).
-  **Done when:** `git status` is clean and no build file is tracked.
-- [ ] **Download a small working subset locally:** `labels_train.csv`, `participants_train.csv`, `markers.csv`, and the PREPROCESSED emotion-video files of 3–5 participants (about 1 GB), into `data/` (already ignored by git).
-  **Done when:** a `data/README.md` lists exactly which files to download and the command to do it, and a second person has reproduced it.
-- [ ] **Learn how job outputs come back** (`habs ls` in `.gitignore` suggests a CLI) and what the size limit is.
-  **Done when:** a file written by a GPU job has been retrieved on a laptop, and the steps are written in the README.
+- [x] **Commit the meeting folder** (now `meetings/meeting_2026-11-11/`) without the LaTeX build files, which are in `.gitignore`. (Volodya, 14 Nov)
+- [ ] **Download a small working subset locally:** `labels_train.csv`, `participants_train.csv`, `markers.csv`, and the PREPROCESSED emotion-video files of 3–5 participants (about 1 GB), into `data/` (ignored by git). Pick participants from different cohorts, and at least one with two days.
+  **Done when:** a short "Getting the data" section in the README (not in `data/`, which git ignores) gives the exact `hf download` commands and the participant IDs, and a second person has reproduced it.
+- [ ] **Retrieve one GPU job output.** The steps are in the template README, section 6: the results link (SAS URL) came back in the `@HABS Bot` DM; then `export HABS_SAS='<link>'` and `habs ls`, `habs get`. Remaining unknown: the size limit of `out_dir`.
+  **Done when:** a file written by a GPU job is on a laptop, and the size limit is known (or "none found" is written here).
 
 ## 1. Questions to settle with the organisers or mentor
 
@@ -95,15 +94,13 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 - [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2–3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
 - [ ] **GSR (skin conductance).** Slow signal: the response starts 1–3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
-  **Done when:** an average response curve from −5 s to +20 s around onset is plotted, and the window we will use is decided from it.
-- [ ] **Resting-state and artefact files.** Note that "eyes open" in resting-state is "rest without blinking" (marker 10002), and that the cleaned artefact file is about 1.8 s shorter than the raw one (cut at the end only). List the instructed actions and their markers.
-  **Done when:** a table gives each marker, its meaning, its duration and how many times it occurs.
+  **Done when:** an average response curve from −5 s to +20 s around onset is plotted for these participants, and we know whether the response has returned to baseline before the next video. (The analysis windows themselves are chosen later, in the experiments.)
 - [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2–3 s before onset) and check that this window is free (no rating still in progress).
   **Done when:** one written decision used by all features.
 
 ## 5. One feature table for everyone (the only heavy GPU job)
 
-- [ ] **Decide the content.** Per trial: the features from section 4, plus optionally a short downsampled epoch per signal. Estimate the size first.
+- [ ] **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials × 100 points × about 25 curves in 32-bit floats ≈ 270 MB).
   **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
 - [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
   **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
@@ -116,14 +113,10 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 6. Baselines and evaluation rules (before any real experiment)
 
-- [ ] **Write the evaluation rules on half a page.** Target (arousal first), split, metric, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome.
+- [ ] **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
   **Done when:** the file is committed and all four of us have read it.
-- [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating from other participants. No physiology at all.
+- [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
-- [ ] **One simple model per signal, then all together.** Ridge regression on the feature table, nothing more.
-  **Done when:** one table: each signal alone, all combined, against the trivial baselines, with intervals.
-- [ ] **Reproduce the starter `multimodal_ai` notebook** (ECG + GSR) on our subset, as a reference point.
-  **Done when:** its number is in the same table, with the split it used.
 - [ ] **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
   **Done when:** one small function does this, and every number in our tables uses it.
 
@@ -137,10 +130,7 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
   **Done when:** two people get the same baseline table to the third decimal.
 - [ ] **Fresh-clone test** (repeat in the last week).
   **Done when:** someone clones the repo into a new folder, follows only the README, and reproduces the main figure.
-- [ ] **Keep an AI-tools log** (`reports/ai_log.md`): where AI tools helped, where they were wrong. The presentation must cover this.
-  **Done when:** at least one entry per person per week.
-- [ ] **Keep a "what confused us" list** (`reports/confusions.md`): the gaze misalignment, the participant counts that do not agree (355 / 383 / 317), the gaze rate, the ECG unit. The presentation must cover this too.
-  **Done when:** the already-known items are written down, with dates.
+- [x] **Start a "what confused us" list** (`reports/confusions.md`) with the already-known items, dated. Keep adding to it: the presentation must cover it. (Volodya, 14 Nov)
 
 ## 8. Deliverables (skeletons now, content later)
 
