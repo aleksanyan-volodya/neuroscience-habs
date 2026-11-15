@@ -165,6 +165,11 @@ Dependencies: 10.1 and 10.2 come first.
   **Done when:** the file is committed before the first confirmation run, and git history proves the order
 - [ ] **[Must] Fix the main tests, and keep them few** Proposed (5): A: each signal's response differs from baseline; A: each signal's score for arousal is above chance on unseen participants. B: physiology predicts the crowd rating on unseen videos; B: physiology predicts the personal deviation. C: all signals together beat the best single signal. Everything else is labelled "exploratory" in the PDF. Correct the main tests for multiple comparisons (Holm).
   **Done when:** the list is in the evaluation rules file of section 6
+- [ ] **[Must] Two metrics for every prediction, always both.** (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs". (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they actually disagree it can be informative.
+  **Done when:** one function returns both, with a participant-resampled interval.
+- [ ] **[Must] Standardising rules.** Features: z-score inside each participant-day (uses no labels, so it is allowed for unseen participants). Ratings: keep raw for the main analysis; repeat with ratings z-scored per participant as a second analysis (it removes rating style).
+  **Done when:** written in the evaluation rules; both variants exist for the baseline table.
+
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
