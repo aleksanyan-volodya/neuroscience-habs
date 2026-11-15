@@ -163,13 +163,30 @@ Dependencies: 10.1 and 10.2 come first.
   **Done when:** the CSV is committed, both groups have every cohort and no participant ID is in both.
 - [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF
   **Done when:** the file is committed before the first confirmation run, and git history proves the order
-- [ ] **[Must] Fix the main tests, and keep them few** Proposed (5): A: each signal's response differs from baseline; A: each signal's score for arousal is above chance on unseen participants. B: physiology predicts the crowd rating on unseen videos; B: physiology predicts the personal deviation. C: all signals together beat the best single signal. Everything else is labelled "exploratory" in the PDF. Correct the main tests for multiple comparisons (Holm).
+- [ ] **[Must] Fix the main tests, and keep them few** Proposed (5): 
+  A: each signal's response differs from baseline
+  A: each signal's score for arousal is above chance on unseen participants.
+  B: physiology predicts the crowd rating on unseen videos
+  B: physiology predicts the personal deviation.
+  C: all signals together beat the best single signal.
+  Everything else is labelled "exploratory" in the PDF. Correct the main tests for multiple comparisons (Holm).
   **Done when:** the list is in the evaluation rules file of section 6
-- [ ] **[Must] Two metrics for every prediction, always both.** (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs". (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they actually disagree it can be informative.
+- [ ] **[Must] Two metrics for every prediction, always both.** 
+  (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
+  (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they actually disagree it can be informative.
   **Done when:** one function returns both, with a participant-resampled interval.
-- [ ] **[Must] Standardising rules.** Features: z-score inside each participant-day (uses no labels, so it is allowed for unseen participants). Ratings: keep raw for the main analysis; repeat with ratings z-scored per participant as a second analysis (it removes rating style).
+- [ ] **[Must] Standardising rules.** 
+  Features: z-score inside each participant-day (uses no labels, so it is allowed for unseen participants).
+  Ratings: keep raw for the main analysis; repeat with ratings z-scored per participant as a second analysis (it removes rating style).
   **Done when:** written in the evaluation rules; both variants exist for the baseline table.
-
+- [ ] **[Must] Leak-proof robustness check: leave one cohort out.** People with several IDs are spread *across* cohorts, so training on four cohorts and testing on the fifth guarantees no person is on both sides, even without the list of duplicates.
+  **Done when:** every main result has a leave-one-cohort-out version in a supplementary table.
+- [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
+  (a) Shuffle ratings within participant.
+  (b) Predict the rating from the seconds *before* the video only. 
+  (c) Predict the rating of trial *n* from the signals of trial *n+1*. 
+  (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain.
+  **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
