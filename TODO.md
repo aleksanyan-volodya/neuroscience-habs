@@ -145,10 +145,14 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 9. Choose the direction (before 15 Nov)
 
-- [ ] Decide on the research ropic
-- [ ] Decide, and write the research question in one sentence at the top of the README.
+- [x] Decide on the research ropic (14 Nov) 
+- [~] Decide, and write the research question in one sentence at the top of the README.
   **Done when:** the sentence is in the README and section 10 below has its first tasks.
 
 ## 10. Experiments
 
-*Empty until the direction is chosen. Each task added here needs: the question it answers, the figure or table it produces, and its **Done when** condition.*
+Chosen 14 November
+
+Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = makes it convincing; **[Stretch]** = only if the Musts are done by 23 Nov.
+
+Dependencies: ...
