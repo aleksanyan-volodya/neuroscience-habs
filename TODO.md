@@ -6,7 +6,7 @@ Shared list. Pick what you want :) and have fuuuun
 - `[ ]` free · `[~] (name)` in progress · `[x] (name, date)` done.
 - Before starting a task, mark it `[~]` with your name and push, so two people don't do the same thing.
 - A box is done only when its **Done when** condition is true and someone else could check it.
-- After each task, add a short note in `reports/` (`YYYY-MM-DD_topic.md`, 5–15 lines): what you did, what you found, what surprised you, what is still open etc etc. These notes become the "how we got there" part of the presentation.
+- After each task, add a short note in `reports/` (`YYYY-MM-DD_topic.md`, 5-15 lines): what you did, what you found, what surprised you, what is still open etc etc. These notes become the "how we got there" part of the presentation.
 - Found a new task or a problem? Add it here, in the right section.
 - This list covers only what is needed **whatever direction we choose**. Experiments are added in section 10 after the choice.
 
@@ -28,9 +28,9 @@ Shared list. Pick what you want :) and have fuuuun
 - [ ] **Repo access for each member** (Selima).
   **Done when:** each person has pushed one small commit (for example their name on this list).
 - [ ] **Same Python environment for everyone** (Linux, macOS, Windows). Locally, install `starting_notebooks/requirements.txt` (it already adds scikit-learn, matplotlib and Jupyter to the root list). The root `requirements.txt` is what GPU jobs install: keep it minimal and pinned, and add a package there only when a GPU job needs it.
-  **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha ≈ 88.10 with strongest channel P9 ≈ 266.7.
+  **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha around 88.10 with strongest channel P9 around 266.7.
 - [x] **Commit the meeting folder** (now `meetings/meeting_2026-11-11/`) without the LaTeX build files, which are in `.gitignore`. (Volodya, 14 Nov)
-- [ ] **Download a small working subset locally:** `labels_train.csv`, `participants_train.csv`, `markers.csv`, and the PREPROCESSED emotion-video files of 3–5 participants (about 1 GB), into `data/` (ignored by git). Pick participants from different cohorts, and at least one with two days.
+- [ ] **Download a small working subset locally:** `labels_train.csv`, `participants_train.csv`, `markers.csv`, and the PREPROCESSED emotion-video files of 3-5 participants (about 1 GB), into `data/` (ignored by git). Pick participants from different cohorts, and at least one with two days.
   **Done when:** a short "Getting the data" section in the README (not in `data/`, which git ignores) gives the exact `hf download` commands and the participant IDs, and a second person has reproduced it.
 - [ ] **Retrieve one GPU job output.** The steps are in the template README, section 6: the results link (SAS URL) came back in the `@HABS Bot` DM; then `export HABS_SAS='<link>'` and `habs ls`, `habs get`. Remaining unknown: the size limit of `out_dir`.
   **Done when:** a file written by a GPU job is on a laptop, and the size limit is known (or "none found" is written here).
@@ -74,33 +74,33 @@ Target: three small files that every experiment imports, so nobody rewrites load
 
 - [ ] **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md).
   **Done when:** (1) for 3 participants, the number of matched trials equals the number of rows in the labels; (2) every onset falls inside the file; (3) video durations are close to 10 s; (4) repeated videos get distinct rows (the trial key is participant + day + marker, not the filename).
-- [ ] **`epochs.py`: cut one trial out of a file without loading everything.** Input: file, channels, start, end. Output: a small array. Read only the channels and the time window needed (a full file takes close to 1 GB in memory). Downsample: EEG to 250 Hz (it is already filtered below 48 Hz), ECG to 250 Hz, respiration and GSR to 25–50 Hz.
+- [ ] **`epochs.py`: cut one trial out of a file without loading everything.** Input: file, channels, start, end. Output: a small array. Read only the channels and the time window needed (a full file takes close to 1 GB in memory). Downsample: EEG to 250 Hz (it is already filtered below 48 Hz), ECG to 250 Hz, respiration and GSR to 25-50 Hz.
   **Done when:** on one file, the result equals what `load_bdf` gives for the same window, and memory stays under about 500 MB.
 - [ ] **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
   **Done when:** a test proves that no participant (and, in the second mode, no video) appears on both sides, and the same seed gives the same folds on two machines.
 - [ ] **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
-  **Done when:** a visual response appears in occipital channels within about 100–200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted.
+  **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted.
 - [ ] **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
 
-## 4. Know each signal (one person per signal, 3–5 participants)
+## 4. Know each signal (one person per signal, 3-5 participants)
 
 For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
 
-- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600–870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video.
+- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video.
   **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant.
-- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10–15 beats, so heart-rate-variability measures are not reliable here.
+- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
   **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
-- [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2–3 breaths.
+- [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
-- [ ] **GSR (skin conductance).** Slow signal: the response starts 1–3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
+- [ ] **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
   **Done when:** an average response curve from −5 s to +20 s around onset is plotted for these participants, and we know whether the response has returned to baseline before the next video. (The analysis windows themselves are chosen later, in the experiments.)
-- [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2–3 s before onset) and check that this window is free (no rating still in progress).
+- [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
   **Done when:** one written decision used by all features.
 
 ## 5. One feature table for everyone (the only heavy GPU job)
 
-- [ ] **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials × 100 points × about 25 curves in 32-bit floats ≈ 270 MB).
+- [ ] **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
   **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
 - [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
   **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
@@ -134,13 +134,13 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 8. Deliverables (skeletons now, content later)
 
-- [ ] **PDF summary skeleton** (2–5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2–6 as soon as they are done.
+- [ ] **PDF summary skeleton** (2-5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2-6 as soon as they are done.
   **Done when:** the template compiles and the dataset and split paragraphs are drafted.
 - [ ] **Presentation skeleton** with the required parts: how we got there, what confused us, where AI helped or failed, what we would do with 4 more weeks.
   **Done when:** the slide titles exist and each has an owner for its content.
-- [ ] **Final README** (the 1–2 key documents the judges will open).
+- [ ] **Final README** (the 1-2 key documents the judges will open).
   **Done when:** it states the question, the main result with one figure, and how to reproduce it.
-- [ ] **Plan the last week backwards.** Freeze experiments on 25 Nov, figures on 27 Nov, record the talk on 28–29 Nov, keep 30 Nov as margin.
+- [ ] **Plan the last week backwards.** Freeze experiments on 25 Nov, figures on 27 Nov, record the talk on 28-29 Nov, keep 30 Nov as margin.
   **Done when:** these dates are agreed, or changed, by all four.
 
 ## 9. Choose the direction (before 15 Nov)
@@ -190,12 +190,17 @@ Dependencies: 10.1 and 10.2 come first.
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from -5s to +20s around video onset (cut at the next video's onset if it comes earlier):
+  - heart rate (from beat-to-beat intervals, interpolated)
+  - breathing rate and breathing depth
+  - skin conductance, both the slow level and the fast part (for instance after removing the slow trend)
+  - EEG power in theta (4-7 Hz), alpha (8-12 Hz) and beta (13-30 Hz), averaged over about 6 regions (frontal, central, temporal left/right, parietal, occipital). No gamma: the data are filtered below 48 Hz.
+  Rough size: 27,000 trials x 100 time points x about 25 curves in 32-bit numbers around 270 MB. Reduce to 2 points per sec if too large to retrieve.
+  **Done when:** the size is confirmed on 10 participants, and the curves of P001 look like the plots of section 4.
+- [ ] **[Must] Window summaries per channel for EEG** (62 channels x 3 bands x 3 windows: before, early 0-3 s, late 3-10 s), for the decoding models.
+  **Done when:** columns are in the data dictionary.
+- [ ] **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
+  **Done when:** every analysis states how many trials it dropped and why.
 
 ### 10.3 Step A: Do the signals respond, when, and what do they carry ? 
 
