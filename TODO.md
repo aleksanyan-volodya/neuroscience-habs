@@ -155,4 +155,77 @@ Chosen 14 November
 
 Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = makes it convincing; **[Stretch]** = only if the Musts are done by 23 Nov.
 
-Dependencies: ...
+Dependencies: 10.1 and 10.2 come first.
+
+### 10.1 Rules for the experiments (to apply everywhere)
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.2 What the direction adds to the shared feature table (section 5)
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.3 Step A: Do the signals respond, when, and what do they carry ? 
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.4 Step B: Crowd or self ? 
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.5 Step C: Do the signals add up ?
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.6 Decision gates !
+*We need this part to ensure no outcome leaves us without a story.*
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.7 Confirmation run and figures
+
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+- [ ] **[] ...**
+  **Done when:** ...
+
+### 10.8 Reading (2~3 hours each, before the Introduction section)
+
+- [ ] **[Must] What does the dataset paper already report ?**
+Ratings, variance between people, any decodign result, etc
+  **Done when:** a half page note. Anythinng we planned that is already done there is marked
+- [ ] **[Should] Search for prior work on our three steps**
+and note 3-5 real references each: timing of the body responses to emotoinal stimuli, predicting own rating vs group rating (also "stimulus leakage", "subject-independent emotion recognition", "ideographic"). Combining physiological signals for emotion (comparable datasets with EEG and body signals exist, ex DEAP, Koelstra et al. 2012).
+  **Done when:** each refreence was opened and read byo ne of us, NEVER TAKEN FROM AN AI TOOL'S MEMORY, and always checkde (plz)
