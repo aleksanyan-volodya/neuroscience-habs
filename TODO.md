@@ -204,8 +204,10 @@ Dependencies: 10.1 and 10.2 come first.
 
 ### 10.3 Step A: Do the signals respond, when, and what do they carry ? 
 
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] A1. Average response curve of each signal.** For each participant, average over trials, average over participants, with an interval from resampling participants. 
+  *output:* one figure, four panels (EEG alpha, heart rate, breathing, skin), time on the x-axis, video on/off marked.
+  *What we expect if all is well (textbook physiology):* ...
+  **Done when:** 
 - [ ] **[] ...**
   **Done when:** ...
 - [ ] **[] ...**
