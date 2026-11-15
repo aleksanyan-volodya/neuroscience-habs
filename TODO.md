@@ -52,7 +52,7 @@ Ask in one message where possible. Write each answer here next to the question.
 
 Each of these is one small notebook or script and one short report. They can all be done in parallel.
 
-- [ ] **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
+- [~] (Volodya) **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
   **Done when:** you get 27,248 trials and 317 participants, as DATASET.md says. If not, report the difference.
 - [ ] **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
   **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
