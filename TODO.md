@@ -43,6 +43,7 @@ Ask in one message where possible. Write each answer here next to the question.
 - [ ] What are the 29 held-out participants used for? Is there any final evaluation on them?
 - [ ] Is there a list of people with several participant IDs? Without it, we cannot guarantee that the same person is never in both train and test.
 - [ ] Where is the documentation of `PREPROCESSED/` (exact filters, ICA settings, what was removed)?
+  *Partial answer (Kévin, Slack, 10 Nov):* ICA = eegprep's Picard (`eeg_picard()`, a port of EEGLAB's), components labelled by ICLabel and removed above these probabilities: eye 0.75, muscle 0.90, line noise 0.90, channel noise 0.90. The components are not available for download. Still unknown: filters, reference, bad-channel interpolation, resampling, and where a written document is.
 - [ ] What does `rating_tool = default` vs `emotinder` mean in the metadata, and is it the same thing as `expected_emotion_source` in the labels?
 - [ ] ECG is labelled mV but has an offset near −9454 and a spread near 155: what is the real unit?
   **Done when (for the whole section):** every line has an answer or "no answer, we assume X" written next to it.
