@@ -159,12 +159,12 @@ Dependencies: 10.1 and 10.2 come first.
 
 ### 10.1 Rules for the experiments (to apply everywhere)
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] Split participants once into "discovery" (25%) and "confirmation" (75%)**, at random with a fixed seed, balanced by cohort. Save the list in a small CSV in the repo. Every choice (windows, features, models, thresholds) is made on discovery only. Confirmation is used once, at the end, with the choices frozen. This is what lets us say our results are not the product of trying many things.
+  **Done when:** the CSV is committed, both groups have every cohort and no participant ID is in both.
+- [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF
+  **Done when:** the file is committed before the first confirmation run, and git history proves the order
+- [ ] **[Must] Fix the main tests, and keep them few** Proposed (5): A: each signal's response differs from baseline; A: each signal's score for arousal is above chance on unseen participants. B: physiology predicts the crowd rating on unseen videos; B: physiology predicts the personal deviation. C: all signals together beat the best single signal. Everything else is labelled "exploratory" in the PDF. Correct the main tests for multiple comparisons (Holm).
+  **Done when:** the list is in the evaluation rules file of section 6
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
