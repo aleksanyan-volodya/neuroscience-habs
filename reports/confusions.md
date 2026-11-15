@@ -7,6 +7,8 @@ Format: date found · what · source · status.
 ## Data and documentation
 
 - **9 Nov · Participant counts disagree.** README says 355, the dataset paper 383, DATASET.md 317 with labels. Also 355 − 29 held-out = 326, not 317. *Source: Phase 1 report.* Open.
+  **15 Nov · Partly explained:** `participants_train.csv` has 383 IDs (the paper's number), `labels_train.csv` 346 = 317 labelled + 29 held out; 37 IDs have no trial at all. README's 355 still unexplained. *Source: `section2/check_load.py`.*
+- **15 Nov · `day` missing for 263 labelled trials** (P042, P103, P130 entirely; 2 trials each for P118 and P204), although DATASET.md says participant + day identifies the session and their recordings have a day in the filename. *Source: `section2/check_load.py`.* Open: to recover from the metadata JSON markers (TODO section 3).
 - **9 Nov · Gaze sampling rate.** The docs say about 200 Hz; the files store about 166 Hz (P001 day 1), and the rate varies between recordings (189 Hz and 194 Hz seen elsewhere). On the 1 kHz grid, about 83% of gaze rows are empty (NaN). *Source: Phase 1 report.* Moot since the eye-data ban.
 - **9 Nov · Two sources of ratings.** The metadata JSON has its own `valence_score`, `arousal_score` and `emotion_label` (in French), which may not be the same as `labels_train.csv`. DATASET.md says not to treat them as interchangeable. *Source: Phase 1 report, DATASET.md.* We use `labels_train.csv` only.
 - **9 Nov · `PREPROCESSED/` documentation.** The docs refer to it, but it is not in the repo. *Source: Phase 1 report.* Open.
