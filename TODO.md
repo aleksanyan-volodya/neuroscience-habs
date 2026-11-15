@@ -55,7 +55,7 @@ Each of these is one small notebook or script and one short report. They can all
 - [x] (Volodya, 15 Nov) **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
   **Done when:** you get 27,248 trials and 317 participants, as DATASET.md says. If not, report the difference.
   *Use `load_labels()` from `labels.py`. 263 trials have no `day`: group with `dropna=False`. See `reports/2026-11-15_load_labels.md`.*
-- [ ] **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
+- [x] (Selima, 15 Nov) **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
   **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
 - [ ] **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
   **Done when:** we have the number of repeated pairs per cohort and the correlation between first and second rating. This is our measure of how reliable a rating is.
