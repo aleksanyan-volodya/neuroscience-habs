@@ -43,6 +43,7 @@ Ask in one message where possible. Write each answer here next to the question.
 - [ ] What are the 29 held-out participants used for? Is there any final evaluation on them?
 - [ ] Is there a list of people with several participant IDs? Without it, we cannot guarantee that the same person is never in both train and test.
 - [ ] Where is the documentation of `PREPROCESSED/` (exact filters, ICA settings, what was removed)?
+  *Partial answer (Kévin, Slack, 10 Nov):* ICA = eegprep's Picard (`eeg_picard()`, a port of EEGLAB's), components labelled by ICLabel and removed above these probabilities: eye 0.75, muscle 0.90, line noise 0.90, channel noise 0.90. The components are not available for download. Still unknown: filters, reference, bad-channel interpolation, resampling, and where a written document is.
 - [ ] What does `rating_tool = default` vs `emotinder` mean in the metadata, and is it the same thing as `expected_emotion_source` in the labels?
 - [ ] ECG is labelled mV but has an offset near −9454 and a spread near 155: what is the real unit?
   **Done when (for the whole section):** every line has an answer or "no answer, we assume X" written next to it.
@@ -51,8 +52,9 @@ Ask in one message where possible. Write each answer here next to the question.
 
 Each of these is one small notebook or script and one short report. They can all be done in parallel.
 
-- [ ] **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
+- [x] (Volodya, 15 Nov) **Load the table correctly.** Read with `na_values=["TESTSUBJECT"]`, then drop rows without `final_emotion_label`.
   **Done when:** you get 27,248 trials and 317 participants, as DATASET.md says. If not, report the difference.
+  *Use `load_labels()` from `labels.py`. 263 trials have no `day`: group with `dropna=False`. See `reports/2026-11-15_load_labels.md`.*
 - [ ] **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
   **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
 - [ ] **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
@@ -204,8 +206,10 @@ Dependencies: 10.1 and 10.2 come first.
 
 ### 10.3 Step A: Do the signals respond, when, and what do they carry ? 
 
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] A1. Average response curve of each signal.** For each participant, average over trials, average over participants, with an interval from resampling participants. 
+  *output:* one figure, four panels (EEG alpha, heart rate, breathing, skin), time on the x-axis, video on/off marked.
+  *What we expect if all is well (textbook physiology):* ...
+  **Done when:** 
 - [ ] **[] ...**
   **Done when:** ...
 - [ ] **[] ...**
