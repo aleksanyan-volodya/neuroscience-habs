@@ -1,5 +1,5 @@
 # Our research question
-*What do four body signals (EEG, heart, breathing, skin) know about the emotion a person reports: do they respond to the videos and carry emotion information (step A), is that information about the video or about the person (step B), and does combining the signals, with their different timings, add anything (step C)?*
+*What do four physiological signals (EEG, heart, breathing, skin) know about the emotion a person reports: do they respond to the videos and carry emotion information (step A), is that information about the video or about the person (step B), and does combining the signals, with their different timings, add anything (step C)?*
 
 - **Step A : Do our signals respond, when, and does each one carry emotion information?**
 - **Step B : Crowd or self: how much of what we predict is the video, how much is the person, and how far can we personalise?**
