@@ -1,0 +1,9 @@
+quantity,value
+rows_in_file,29514
+held_out_rows,2266
+held_out_participants,29
+trials,27248
+participants,317
+trials_missing_day,263
+participants_missing_day,5
+duplicate_trial_keys,0
