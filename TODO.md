@@ -60,7 +60,7 @@ Each of these is one small notebook or script and one short report. They can all
   **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
 - [ ] **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
   **Done when:** we have the number of repeated pairs per cohort and the correlation between first and second rating. This is our measure of how reliable a rating is.
-- [ ] **Rating distributions.** Histograms of valence, arousal and dominance per cohort. Check the whole-number ratings of cohort 1, and how many ratings sit at 1 or 9.
+- [x] (Selima, 17 Nov) **Rating distributions.** Histograms of valence, arousal and dominance per cohort. Check the whole-number ratings of cohort 1, and how many ratings sit at 1 or 9.
   **Done when:** one figure, and a written decision on whether cohorts can be pooled as they are or need per-cohort rescaling.
 - [ ] **Where does rating variance come from?** Split the variance of arousal (and valence) into: video, participant, rest.
   **Done when:** three percentages per rating, with a confidence interval. This tells us the best score a model could reach by knowing only the video, or only the person.
