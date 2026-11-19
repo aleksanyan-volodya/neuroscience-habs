@@ -1,0 +1,7 @@
+,value
+channels_compared,65
+windows_compared,7
+windows_equal_to_load_bdf,7
+first_window_starts_before_0_s,True
+peak_python_memory_one_window_mb,6.6
+load_bdf_dataframe_mb,562.1
