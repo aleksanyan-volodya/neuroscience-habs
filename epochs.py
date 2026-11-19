@@ -17,6 +17,18 @@ SFREQ = 1000  # Hz, every non-gaze channel of the dataset
 TARGET_HZ = {"EEG": 250, "ECG": 250, "Resp": 50, "GSR": 50}
 
 
+def eeg_channels(bdf_path):
+    """Names of the EEG channels of a BDF, from its record map."""
+    record_map = json.loads(Path(bdf_path).with_suffix(".record_map").read_text(encoding="utf-8"))
+    groups = [g for stream in record_map["stream_map"].values() for g in stream.values()]
+    return [
+        channel["name"]
+        for group in groups
+        if group.get("correction", {}).get("RecordType", "").lower() == "eeg"
+        for channel in group["correction"]["Channels"]
+    ]
+
+
 def cut(bdf_path, channels, start_s, end_s):
     """Signals of `channels` from start_s to end_s (seconds in the file), at 1 kHz.
 

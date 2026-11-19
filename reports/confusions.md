@@ -23,6 +23,7 @@ Format: date found · what · source · status.
 
 ## Signals
 
+- **19 Nov · No early visual response at video onset (P001).** TODO section 3 expects one in occipital channels at 100-200 ms. Over 106 onsets (days 1-2), the occipital mean is flat until about 120 ms, first significant at 201 ms, then rises steadily to 9.9 µV at 500 ms (positive at the back, negative at the front). Random times between videos show nothing. Our pre-set rule (80-250 ms) passes only on the edge of this ramp. *Source: `section3/sanity_timing.py`, `figures/timing_sanity_P001.png`.* Open: a fixed delay between marker and screen, an eye-movement response, or a normal slow response? Not decided.
 - **11 Nov · Eye tracker out of sync with EEG.** On P001 day 1, the pupil trace kept an "eyes open" pattern about 35 s after the EEG showed the eyes closing; in the artefact task, gaze showed the instructed eye movements 6–8 s after the EEG. The offset differed between the two recordings. *Source: EDA.*
   **13 Nov · Confirmed by the organisers:** the eye data are aligned neither with the other signals nor with the video timestamps, will not be fixed in time, and must not be used. Resolved: no eye data.
 - **11 Nov · ECG unit.** Labelled mV, but with an offset near −9454 and a spread near 155, which would be implausible in mV. *Source: EDA.* Open (question to the organisers); we high-pass filter before detecting beats.
