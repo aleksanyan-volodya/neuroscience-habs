@@ -58,15 +58,15 @@ Each of these is one small notebook or script and one short report. They can all
   *Use `load_labels()` from `labels.py`. 263 trials have no `day`: group with `dropna=False`. See `reports/2026-11-15_load_labels.md`.*
 - [x] (Selima, 15 Nov) **Counts.** Participants, days and trials per cohort; trials per participant; number of distinct videos; how many participants saw each video.
   **Done when:** one table per count is in the report, and we know how many videos were seen by at least 20 participants.
-- [ ] **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
+- [x] (Selima, 19 Nov) **Repeated videos.** How often does the same participant see the same video again (same day, another day)?
   **Done when:** we have the number of repeated pairs per cohort and the correlation between first and second rating. This is our measure of how reliable a rating is.
 - [x] (Selima, 17 Nov) **Rating distributions.** Histograms of valence, arousal and dominance per cohort. Check the whole-number ratings of cohort 1, and how many ratings sit at 1 or 9.
   **Done when:** one figure, and a written decision on whether cohorts can be pooled as they are or need per-cohort rescaling.
-- [ ] **Where does rating variance come from?** Split the variance of arousal (and valence) into: video, participant, rest.
+- [x] (Selima, 19 Nov) **Where does rating variance come from?** Split the variance of arousal (and valence) into: video, participant, rest.
   **Done when:** three percentages per rating, with a confidence interval. This tells us the best score a model could reach by knowing only the video, or only the person.
-- [ ] **Emotion labels.** Class counts of the 12 emotions; agreement between `default_emotion_label`, `expected_emotion_label`, the first self-report and `final_emotion_label`.
+- [x] (Selima, 19 Nov) **Emotion labels.** Class counts of the 12 emotions; agreement between `default_emotion_label`, `expected_emotion_label`, the first self-report and `final_emotion_label`.
   **Done when:** one confusion table per pair. Reminder: `final_emotion_label` is partly computed from the ratings, so never use ratings to predict it.
-- [ ] **Missing data and flags.** Share of missing values per column and cohort; share of `flagged_outliers` trials; who has dominance.
+- [x] (Selima, 19 Nov) **Missing data and flags.** Share of missing values per column and cohort; share of `flagged_outliers` trials; who has dominance.
   **Done when:** a written rule on which trials we keep (for example "drop flagged trials: yes/no, and why").
 - [ ] **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
   **Done when:** one plot of mean arousal against position, per cohort.
