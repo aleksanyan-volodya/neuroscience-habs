@@ -13,18 +13,18 @@ import pandas as pd
 from epochs import cut
 from labels import DATA_DIR
 from starting_notebooks.bdf_loader import load_bdf
-from trials import load_trials
+from trials import load_all_events
 
 FILE = "PREPROCESSED/P001/P001_day-1_task-emotion-video_multimodal.bdf"
 OUT = Path(__file__).parent.parent / "results" / "check_epochs.csv"
 N_TRIALS = 5
 
 
-def windows(trials):
+def windows(events):
     """(start_s, end_s): one before 0 s, 1 s before to 11 s after a few onsets, one past the end."""
-    onsets = trials.loc[trials["file"] == FILE, "onset_s"].sort_values()
+    onsets = events.loc[events["file"] == FILE, "onset_s"].sort_values()
     picked = [(t - 1, t + 11) for t in onsets.iloc[:: len(onsets) // N_TRIALS][:N_TRIALS]]
-    length = trials.loc[trials["file"] == FILE, "file_length_s"].iloc[0]
+    length = events.loc[events["file"] == FILE, "file_length_s"].iloc[0]
     return [(-1, 2)] + picked + [(length - 5, length + 1)]
 
 
@@ -38,7 +38,7 @@ def peak_memory_mb(channels, start_s, end_s):
 
 
 def main():
-    spans = windows(load_trials())
+    spans = windows(load_all_events())  # onset times only, no labels
     _, data, channels = load_bdf(DATA_DIR / FILE)
     names = channels.loc[channels["modality"] != "Oculometry", "bdf_label"].tolist()
     memory = peak_memory_mb(names, *spans[1])  # one 12 s trial window
