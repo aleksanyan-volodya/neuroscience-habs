@@ -8,11 +8,12 @@ Shared list. Pick what you want :) and have fuuuun
 - A box is done only when its **Done when** condition is true and someone else could check it.
 - After each task, add a short note in `reports/` (`YYYY-MM-DD_topic.md`, 5-15 lines): what you did, what you found, what surprised you, what is still open etc etc. These notes become the "how we got there" part of the presentation.
 - Found a new task or a problem? Add it here, in the right section.
-- This list covers only what is needed **whatever direction we choose**. Experiments are added in section 10 after the choice.
+- Sections 0-9 are needed whatever the direction; section 10 holds the experiments of our chosen direction.
 
 **Rules that apply to every task**
-- **No eye-tracker data** (gaze, pupil): banned by the organisers (until a news comes up...). Usable signals: EEG, ECG, respiration, GSR.
-- **Splits are always grouped by participant.** Never a random split over trials.
+- **No eye-tracker data** (gaze, pupil): banned by the organisers (until a news comes up...). Usable signals: EEG, ECG, respiration, GSR. (17 Nov, Domenico: pupil *values* are correct but their *timing* is not, so pupil can never be linked to a trial or to another signal. Our plan does not use it.)
+- **Splits are always grouped by participant.** Never a random split over trials. (19 Nov, organisers on Slack: there are no duplicate people, the DATASET.md sentence was an error, so grouping by participant is enough.)
+- **Normalise per participant.** Signal amplitudes differ a lot between people (Domenico's example: hair changes EEG voltage), so features are z-scored within each participant before any averaging or model. See 10.1.
 - **Small, readable code.** One job per function, no classes unless needed, no options "for later".
 - GPU jobs run only from `main`, one at a time, about 1 hour maximum. We can however run a trainig that lasts 8 hours, using checkpoints, and dividing it hour per hour. Test on `sample/` or one participant first.
 - Labels come from `labels_train.csv`, not from the metadata JSON (different source).
@@ -40,13 +41,22 @@ Shared list. Pick what you want :) and have fuuuun
 
 Ask in one message where possible. Write each answer here next to the question.
 
-- [ ] Does the eye-data ban cover pupil size too? (We assume yes.)
-- [ ] What are the 29 held-out participants used for? Is there any final evaluation on them?
-- [ ] Is there a list of people with several participant IDs? Without it, we cannot guarantee that the same person is never in both train and test.
+- [x] Does the eye-data ban cover pupil size too?
+  *Answer (Domenico, 17 Nov, draft notes):* pupil values are correct, their time position is not. Pupil cannot be linked to a trial or another signal, so we do not use it.
+- [x] What are the 29 held-out participants used for? Is there any final evaluation on them?
+  *Answer (organisers, Slack, 19 Nov):* optional. If a team predicts arousal, valence or emotions, the organisers can score it on these participants. How to submit predictions is still unknown. Not part of our plan.
+- [x] Is there a list of people with several participant IDs?
+  *Answer (organisers, Slack, 19 Nov):* there are none: the DATASET.md sentence was an error and duplicates were removed. (Domenico said the opposite on 17 Nov, in draft notes; the later written answer wins.)
 - [ ] Where is the documentation of `PREPROCESSED/` (exact filters, ICA settings, what was removed)?
+  *Domenico, 17 Nov:* everything is in the document on the repo or the web page; ask in the channel if not found.
   *Partial answer (Kévin, Slack, 10 Nov):* ICA = eegprep's Picard (`eeg_picard()`, a port of EEGLAB's), components labelled by ICLabel and removed above these probabilities: eye 0.75, muscle 0.90, line noise 0.90, channel noise 0.90. The components are not available for download. Still unknown: filters, reference, bad-channel interpolation, resampling, and where a written document is.
 - [ ] What does `rating_tool = default` vs `emotinder` mean in the metadata, and is it the same thing as `expected_emotion_source` in the labels?
-- [ ] ECG is labelled mV but has an offset near −9454 and a spread near 155: what is the real unit?
+  *Partial (Domenico, 17 Nov, not sure):* "default" means the calibration was not good, and the tool then gives a default value. Link with `expected_emotion_source`: not answered.
+- [x] ECG is labelled mV but has an offset near −9454 and a spread near 155: what is the real unit?
+  *No answer on the unit (Domenico: such extreme values should be discarded or made useful). We assume the unit is unknown and use only the timing of heartbeats (heart rate), which does not depend on it.*
+- [ ] Why is `flagged_outliers` 0 for every labelled trial? Is the flag stored somewhere else? (Selima, 19 Nov)
+- [ ] How is `final_emotion_label` built for cohort 1, which has no self-reports? (Selima, 19 Nov)
+- [ ] Can HABS share the YouTube links of the videos and the time interval of each clip? (Domenico, 17 Nov: links can be given; the interval shown is not known.)
   **Done when (for the whole section):** every line has an answer or "no answer, we assume X" written next to it.
 
 ## 2. Know the labels (needs only the CSV files)
@@ -69,20 +79,22 @@ Each of these is one small notebook or script and one short report. They can all
 - [x] (Selima, 19 Nov) **Missing data and flags.** Share of missing values per column and cohort; share of `flagged_outliers` trials; who has dominance.
   **Done when:** a written rule on which trials we keep (for example "drop flagged trials: yes/no, and why").
 - [ ] **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
-  **Done when:** one plot of mean arousal against position, per cohort.
+  **Done when:** one plot of mean arousal against position, per cohort. Cohort 1 has no `video_presentation_order`: for it, use the order of video onsets from `trials.py` (section 3), or say it is missing.
+- [ ] **Redo the variance split with ratings z-scored per participant** (our pooling decision, see 10.1). The participant part should drop to about 0.
+  **Done when:** the table in `reports/2026-11-19_rating_variance.md` has a second version.
 
 ## 3. Shared code (keep it tiny plz)
 
 Target: three small files that every experiment imports, so nobody rewrites loading or splitting.
 
-- [ ] **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md).
-  **Done when:** (1) for 3 participants, the number of matched trials equals the number of rows in the labels; (2) every onset falls inside the file; (3) video durations are close to 10 s; (4) repeated videos get distinct rows (the trial key is participant + day + marker, not the filename).
+- [ ] **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md). For segment boundaries use only `source_start_s` / `source_end_s`; the `requested_*` fields are internal and must be ignored (organisers, Slack). Also recover the missing `day` of the 263 trials (P042, P103, P130, and 2 trials each of P118 and P204) by matching `start_marker` with the metadata.
+  **Done when:** (1) for 3 participants, the number of matched trials equals the number of rows in the labels; (2) every onset falls inside the file; (3) video durations are close to 10 s; (4) repeated videos get distinct rows (the trial key is participant + day + marker, not the filename); (5) no trial is left without a day, or the remaining ones are listed.
 - [ ] **`epochs.py`: cut one trial out of a file without loading everything.** Input: file, channels, start, end. Output: a small array. Read only the channels and the time window needed (a full file takes close to 1 GB in memory). Downsample: EEG to 250 Hz (it is already filtered below 48 Hz), ECG to 250 Hz, respiration and GSR to 25-50 Hz.
   **Done when:** on one file, the result equals what `load_bdf` gives for the same window, and memory stays under about 500 MB.
 - [ ] **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
   **Done when:** a test proves that no participant (and, in the second mode, no video) appears on both sides, and the same seed gives the same folds on two machines.
 - [ ] **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
-  **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted.
+  **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted. This onset response is the "flashing effect" Domenico described: something appearing on screen changes the EEG, whatever the video. Useful here as a timing check; a confound for emotion (see 10.1).
 - [ ] **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
 
@@ -90,9 +102,9 @@ Target: three small files that every experiment imports, so nobody rewrites load
 
 For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
 
-- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video.
-  **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant.
-- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
+- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
+  **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant, and the before/during PSD plot exists for these participants.
+- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
   **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
 - [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
@@ -149,115 +161,210 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 ## 9. Choose the direction (before 15 Nov)
 
 - [x] Decide on the research ropic (14 Nov) 
-- [~] Decide, and write the research question in one sentence at the top of the README.
+- [x] Decide, and write the research question in one sentence at the top of the README.
   **Done when:** the sentence is in the README and section 10 below has its first tasks.
 
 ## 10. Experiments
 
-Chosen 14 November
+Chosen 14 November. Updated 19 November with Clarisa's review, the meeting with Domenico (17 Nov), the section 2 results and the organiser answers.
 
-Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = makes it convincing; **[Stretch]** = only if the Musts are done by 23 Nov.
+Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = makes it convincing; **[Stretch]** = only if the Musts are done by the Stretch cutoff.
 
-Dependencies: 10.1 and 10.2 come first.
+**What section 2 already tells us (Selima, 15–19 Nov):**
+- *Valence is mostly the video:* the video explains 74% of its variance, the person 1%. *Arousal is personal:* video 33%, person 9%, rest 58%. So **arousal is our main target**; valence is reported as secondary, and its "deviation from the crowd" is small.
+- *Ratings are noisy:* the same person rating the same video twice gives r = 0.34 for arousal [0.01, 0.60], but only 35 pairs exist, all on neutral videos. This is a weak, probably pessimistic, measure of reliability.
+- *The video's planned emotion matches what people report only ~45% of the time*, and `final_emotion_label` is mostly the participant's own self-report.
+
+**What Domenico stressed (17 Nov, draft notes):** grand averages of these small signals show little; work participant by participant and normalise each one first; a 10 s average may hide everything, so try several windows; separate what is shared by the group from what is personal (this is step B); one script must reproduce everything.
+
+**Timeline (revised 19 Nov; Clarisa's 16 Nov plan, moved by 2–3 days because sections 3–5 are not done yet):**
+- 21 Nov: 10-participant feature table, evaluation function, participant and video split files.
+- 24 Nov: discovery results for A, B and C; gates evaluated; Stretch cutoff.
+- 25–26 Nov: freeze file, then one confirmation run.
+- 27 Nov: figures frozen. 28–29 Nov: record the talk. 30 Nov: margin.
+
+**Dependencies:** 10.1 and 10.2 come first. A1 feeds everything. B1–B3 need only the labels and can start now. Step C needs A3 and B4.
 
 ### 10.1 Rules for the experiments (to apply everywhere)
 
 - [ ] **[Must] Split participants once into "discovery" (25%) and "confirmation" (75%)**, at random with a fixed seed, balanced by cohort. Save the list in a small CSV in the repo. Every choice (windows, features, models, thresholds) is made on discovery only. Confirmation is used once, at the end, with the choices frozen. This is what lets us say our results are not the product of trying many things.
   **Done when:** the CSV is committed, both groups have every cohort and no participant ID is in both.
-- [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF
-  **Done when:** the file is committed before the first confirmation run, and git history proves the order
-- [ ] **[Must] Fix the main tests, and keep them few** Proposed (5): 
-  A: each signal's response differs from baseline
-  A: each signal's score for arousal is above chance on unseen participants.
-  B: physiology predicts the crowd rating on unseen videos
-  B: physiology predicts the personal deviation.
+- [ ] **[Must] Split the videos into fixed folds too**, once, with a fixed seed (5 folds over the 252 videos), saved as a CSV next to the participant split. Spread the 9 neutral videos that everyone sees over the folds, so that no fold is mostly neutral. Needed for every "unseen video" result in step B.
+  **Done when:** the CSV is committed, every video is in exactly one fold, and each fold has 1–2 neutral videos.
+- [ ] **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
+  **Done when:** written in the evaluation rules (section 6).
+- [ ] **[Must] Protect the confirmation group.** One keeper for the confirmation run (Volodya). The shared loader returns discovery participants by default; confirmation needs an explicit argument, and the freeze commit must exist before it is used.
+  **Done when:** a test shows the default loader never returns a confirmation participant.
+- [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF.
+  **Done when:** the file is committed before the first confirmation run, and git history proves the order.
+- [ ] **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
+  A: each signal's score is above chance on unseen participants (4 tests, one per signal);
+  B: physiology predicts the crowd rating on unseen videos;
+  B: physiology predicts the personal deviation;
   C: all signals together beat the best single signal.
-  Everything else is labelled "exploratory" in the PDF. Correct the main tests for multiple comparisons (Holm).
-  **Done when:** the list is in the evaluation rules file of section 6
-- [ ] **[Must] Two metrics for every prediction, always both.** 
+  Holm correction over these 7. Everything else (valence, timing, personalisation, ...) is labelled "exploratory" in the PDF.
+  **Done when:** the list is in the evaluation rules file of section 6.
+- [ ] **[Must] Two metrics for every prediction, always both.**
   (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
-  (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they actually disagree it can be informative.
+  (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they disagree, that is informative.
   **Done when:** one function returns both, with a participant-resampled interval.
-- [ ] **[Must] Standardising rules.** 
-  Features: z-score inside each participant-day (uses no labels, so it is allowed for unseen participants).
-  Ratings: keep raw for the main analysis; repeat with ratings z-scored per participant as a second analysis (it removes rating style).
+- [ ] **[Must] Standardising rules.**
+  *Features:* z-score inside each participant-day. This uses the whole session, including later trials, but no ratings, so it is allowed for unseen participants. Say so in Methods. (Not what a real-time system could do: see B6.)
+  *Ratings:* the main target is arousal **z-scored per participant** (Selima's pooling decision, 17 Nov): it removes rating style and the whole-number scale of cohort 1. Raw ratings are the secondary analysis, and B6 uses raw ratings because rating style is what it calibrates. The within-participant correlation is the same for both.
+  *Easy to confuse:* the *deviation* target removes the video's mean; *per-participant z-scoring* removes the person's mean and spread; *double centring* (B5) removes both.
   **Done when:** written in the evaluation rules; both variants exist for the baseline table.
-- [ ] **[Must] Leak-proof robustness check: leave one cohort out.** People with several IDs are spread *across* cohorts, so training on four cohorts and testing on the fifth guarantees no person is on both sides, even without the list of duplicates.
-  **Done when:** every main result has a leave-one-cohort-out version in a supplementary table.
+- [ ] **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
+  **Done when:** written in the evaluation rules, and A3 shows both versions.
 - [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
   (a) Shuffle ratings within participant.
-  (b) Predict the rating from the seconds *before* the video only. 
-  (c) Predict the rating of trial *n* from the signals of trial *n+1*. 
-  (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain.
+  (b) Predict the rating from the seconds *before* the video only.
+  (c) Predict the rating of trial *n* from the signals of trial *n+1*.
+  (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain. Cohort 1 has no `video_presentation_order`: use the order of onsets.
   **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
+- [ ] **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
+  **Done when:** the decision is written in the evaluation rules.
+- [ ] **[Should] Leave one cohort out** (cohorts 1–4 as test folds). No longer needed against duplicate people (there are none), but it tells whether results hold across protocols, e.g. the whole-number ratings of cohort 1.
+  **Done when:** the main results have a leave-one-cohort-out version in a supplementary table.
+- [ ] **[Should] One "confounds" paragraph kept up to date** in `reports/`: drift over the session, carry-over from the previous video, movement during the rating period (after 10 s), cohort protocol differences, muscle activity in edge EEG channels, onset response and other stimulus effects (brightness, sound) in EEG, videos chosen from each participant's preferences.
+  **Done when:** each confound has one line saying how we checked or limited it.
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
-- [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from -5s to +20s around video onset (cut at the next video's onset if it comes earlier):
-  - heart rate (from beat-to-beat intervals, interpolated)
-  - breathing rate and breathing depth
-  - skin conductance, both the slow level and the fast part (for instance after removing the slow trend)
-  - EEG power in theta (4-7 Hz), alpha (8-12 Hz) and beta (13-30 Hz), averaged over about 6 regions (frontal, central, temporal left/right, parietal, occipital). No gamma: the data are filtered below 48 Hz.
-  Rough size: 27,000 trials x 100 time points x about 25 curves in 32-bit numbers around 270 MB. Reduce to 2 points per sec if too large to retrieve.
+- [ ] **[Must] Agree on the table's columns and file format first, then ship a 10-participant version by 21 Nov**, even with some placeholder columns. Everyone builds their analysis against it while the full table is computed. Pick the 10 from discovery participants only.
+  **Done when:** the small table and its data dictionary are in the repo, and one person other than the author has loaded it.
+- [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
+  - heart rate (from beat-to-beat intervals, interpolated);
+  - breathing rate and breathing depth;
+  - skin conductance, both the slow level and the fast part (for instance after removing the slow trend);
+  - EEG power in theta (4–7 Hz), alpha (8–12 Hz) and beta (13–30 Hz), averaged over about 6 regions (frontal, central, temporal left/right, parietal, occipital). No gamma: the data are filtered below 48 Hz.
+  Rough size: 27,000 trials × 100 time points × about 25 curves in 32-bit numbers ≈ 270 MB. Reduce to 2 points per second if too large to retrieve.
   **Done when:** the size is confirmed on 10 participants, and the curves of P001 look like the plots of section 4.
-- [ ] **[Must] Window summaries per channel for EEG** (62 channels x 3 bands x 3 windows: before, early 0-3 s, late 3-10 s), for the decoding models.
+- [ ] **[Must] Window summaries per channel for EEG** (62 channels × 3 bands × 3 windows: before, early 1–3 s, late 3–10 s), for the decoding models.
   **Done when:** columns are in the data dictionary.
 - [ ] **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
   **Done when:** every analysis states how many trials it dropped and why.
+- [ ] **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
+  **Done when:** the column is in the table and the data dictionary.
+- [ ] **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
+  **Done when:** one table; if cohorts differ, the common grid is adapted and the choice is written down.
 
-### 10.3 Step A: Do the signals respond, when, and what do they carry ? 
+### 10.3 Step A: Do the signals respond, when, and what do they carry?
 
-- [ ] **[Must] A1. Average response curve of each signal.** For each participant, average over trials, average over participants, with an interval from resampling participants. 
-  *output:* one figure, four panels (EEG alpha, heart rate, breathing, skin), time on the x-axis, video on/off marked.
-  *What we expect if all is well (textbook physiology):* ...
-  **Done when:** 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] A1. Response curve of each signal, person by person first.** Z-score each participant's curves, average over that participant's trials, then average over participants with an interval from resampling participants. Because grand averages can hide responses that differ between people (Domenico), also report the share of participants whose own response is clearly different from baseline, and show 6 individual participants next to the average.
+  *Output:* one figure, four panels (EEG alpha, heart rate, breathing, skin), time on the x-axis, video on/off marked; plus the individual panels.
+  *What we expect if all is well (textbook physiology):* occipital alpha drops shortly after onset; heart rate dips in the first seconds; skin conductance rises after 1–3 s and peaks later (possibly after the 10 s video); breathing is the least certain.
+  **Done when:** for each signal we can say "responds / does not respond", from a test that compares each time point to baseline with a correction over time (permutation with sign flips over participants, keeping the largest value), and the share of responders is given. A signal that does not respond is reported as such, not dropped quietly. This is a sanity check for gate G1, not one of the main tests.
+- [ ] **[Must] A2. When does each signal respond?** Measure onset and peak time of each average curve. Peak times of noisy curves are unstable, so use a robust measure (for example the time at which the curve reaches half of its peak) and get the uncertainty by leaving participants out one at a time (jackknife; Miller, Patterson & Ulrich 1998 describe this for response latencies; to check) or by resampling participants.
+  *Output:* one table: signal, onset, peak, interval. One sentence: the order of the signals.
+  **Done when:** the order is stated with intervals, and we say which pairs are clearly separated and which are not.
+- [ ] **[Must] A3. When does each signal "know" the rating?** At each time point, inside each participant, correlate the signal's value with that trial's arousal rating (then valence); average over participants. This replaces "one 10 s average" by a curve over time, which answers Domenico's point that 10 s is too short for skin and too long for EEG.
+  *Output:* one curve per signal: information about arousal against time. This tells A4 and step C which window to use for each signal.
+  **Done when:** for each signal we have the window where the curve is above its shuffled-ratings band, or the statement that there is none, with and without the first second for EEG. Windows are chosen on discovery participants only.
+  *Watch out:* after 10 s the person is rating, so movement and the act of rating itself can create a correlation. Mark that zone on the figure and do not use it for the main result.
+- [ ] **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
+  *Output:* the first rows of the main results table, next to the trivial baselines of section 6.
+  **Done when:** each signal has a score, an interval and a chance band, on discovery.
+- [ ] **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
+  *Output:* a small table of reliabilities (same day, across days) per signal.
+  **Done when:** each number has an interval. Interpretation rule written beforehand: below 0.4 = not a trait at this trial count; above 0.7 = usable for personalisation in step B. Also report how lag relates to response size: a weak response tends to look like a late one, so an unstable lag may only reflect an unstable amplitude.
+- [ ] **[Should] A6. EEG sensitivity check for muscle activity.** Repeat A3 and A4 for EEG with central and parietal channels only (drop the outer ring: frontal-polar, temporal, the lowest row), and check whether the muscle proxy (30–45 Hz power, 10.2) predicts the rating on its own.
+  **Done when:** the two EEG scores and the proxy score are side by side. If the score comes mostly from the outer ring, or the proxy alone does as well, we say that the EEG result may reflect face and neck muscles.
+- [ ] **[Stretch] A7. Emotion categories.** Repeat A4 with the 12 emotion classes, using `default_emotion_label` (a property of the video) and the first self-report (a property of the person) as two separate targets. Not `final_emotion_label` if ratings are anywhere in the model. Cohort 1 has no self-reports.
+  **Done when:** balanced accuracy against a shuffled baseline, for both targets.
+- [ ] **[Stretch] A8. Skin conductance deconvolution.** Separate the slow level from the individual responses so that overlapping responses from consecutive videos can be told apart. Only if the simple "rise from baseline" feature turns out to be too contaminated by the previous trial.
+  **Done when:** the deconvolved feature is compared with the simple one in A4.
 
-### 10.4 Step B: Crowd or self ? 
+### 10.4 Step B: Crowd or self?
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+Vocabulary used below, for a trial where participant *p* watches video *v*:
+**own rating** = what *p* answered; **crowd rating** = the mean answer of the *other* participants for *v*; **deviation** = own − crowd.
 
-### 10.5 Step C: Do the signals add up ?
+Two facts that shape this step: (1) apart from the 9 neutral videos that everyone sees, videos were chosen from each participant's preferences (Domenico, not sure), so the crowd of a video is not a random sample of people; (2) for valence the video explains 74% of the variance, so step B is mainly about arousal.
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [~] (Ilyass) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
+  **Done when:** a test proves that changing a test participant's ratings does not change any crowd rating used for that fold.
+- [ ] **[Must] B2. How good can a prediction be? (ceilings)**
+  (1) Reliability of the crowd rating: split the raters of each video in two random halves, correlate the two means over videos (repeat 100 times).
+  (2) Reliability of the own rating: already measured from the 35 repeated pairs (arousal r = 0.34 [0.01, 0.60], valence r = 0.55; Selima, 19 Nov). Report it as a weak, probably pessimistic ceiling (neutral videos only).
+  (3) The variance split (video 33%, person 9%, rest 58% for arousal) gives the best scores of the "video only" and "person only" baselines.
+  *Output:* one small table of ceilings, drawn on the B4 figure.
+  **Done when:** (1) is computed with an interval, and the three numbers are in one table.
+- [ ] **[Must] B3. The evaluation design: unseen participants, seen or unseen videos.** Two test situations matter most:
+  - *unseen participant, seen video*: the usual setting. A model can succeed by recognising the video.
+  - *unseen participant, unseen video*: success here means the signals carry emotion information that generalises to new videos.
+  The two "seen participant" cells of the full 2 × 2 are **[Should]**.
+  **Done when:** the splits function of section 3 produces these situations from the participant and video split files, and the trivial baselines of section 6 are computed in each.
+- [ ] **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
+  *Output:* the central figure of the project: a small grid, target × situation, with baselines and ceilings drawn in.
+  *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
+  **Done when:** every cell has a score, an interval and the four negative controls.
+- [ ] **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
+  (1) *rating style only*: the crowd model shifted by this person's mean rating on the k trials, no physiology of theirs;
+  (2) *generic physiology*: the model trained on other people, plus the same shift;
+  (3) *personal physiology*: model (2) plus a small person-specific correction learnt on the k trials.
+  *Output:* one figure, score against k, three lines.
+  *How to read it:* the gap between (1) and (2) is what physiology adds; the gap between (2) and (3) is what personalising the physiology adds. Without line (1), any "personalisation works" claim is empty, because knowing someone's rating style already helps a lot.
+  **Done when:** the three lines have intervals; calibration trials are always earlier in time than test trials; feature z-scoring here uses only the calibration trials (not the whole day), so the curve reflects what a real-time system could do.
+- [ ] **[Should] B5. The cleanest test of "self": double centring.** Remove from each rating the video's mean and the participant's mean. Do the same for each physiological feature. Then ask: when a person reacts *more than others to this video, and more than their own usual*, do they also rate it higher? This is the two-way fixed-effects model of panel econometrics, with intervals from resampling participants and a null from shuffling participants within each video.
+  *Output:* one coefficient per signal with interval.
+  **Done when:** stated for arousal and valence, on discovery then confirmation. A clear zero here is a publishable negative result.
+- [ ] **[Should] B7. "Expected" answers** (Domenico found this interesting, 17 Nov). Do people report what the video is supposed to make them feel? Labels part (no physiology): agreement between `default_emotion_label` / `expected_emotion_label` and the first self-report (~45% overall, Selima), per emotion, and for personalised (`emotinder`) against default videos. Physiology part: is the B4 deviation larger, or better predicted, on trials where the self-report disagrees with the expected label?
+  **Done when:** one table (labels part) and, if B4 works, one comparison with interval. Cohort 1 has no self-reports: say so.
+- [ ] **[Should] B8. Personalisation across days.** Calibrate on day 1, test on day 2, for participants with two days.
+  **Done when:** the same three lines as B6 for this setting. This is the realistic use case and links to A5.
+- [ ] **[Should] B9. Do people differ in how their body relates to their ratings?** Allow the slope between a signal and the rating to vary per person; test whether this variation is real by comparing it with the variation obtained after shuffling, and check its stability on odd against even trials.
+  **Done when:** one sentence per signal: "slopes differ between people: yes / no / cannot tell", with the numbers.
+- [ ] **[Stretch] B10. Who deviates?** Relate each person's average distance from the crowd to age, gender, cohort and their resting-state features.
+  **Done when:** one exploratory table, clearly labelled exploratory.
 
-### 10.6 Decision gates !
-*We need this part to ensure no outcome leaves us without a story.*
+### 10.5 Step C: Do the signals add up?
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
+  **Done when:** a table with four prediction columns per target exists, and a test confirms that each prediction comes from a model that did not see that participant. When these columns feed a second model, the folds are nested (the second model is also evaluated on unseen participants).
+- [ ] **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
+  *Output:* one figure: score per subset, sorted, best single signal marked.
+  **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
+- [ ] **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
+  *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
+  **Done when:** one table, four rows, three columns, intervals.
+- [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
+  **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
+- [ ] **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
+  **Done when:** for each pair, one word (redundant / independent / complementary) backed by a number and a null. A full partial information decomposition (Williams & Beer 2010; to check) is **[Stretch]**: the definitions disagree with each other and need care.
+- [ ] **[Should] C6. Step B meets step C.** Redo C2–C3 separately for the crowd target (on unseen videos) and for the deviation target.
+  *Output:* the synthesis figure of the project: which signals carry "video" information and which carry "person" information.
+  **Done when:** the two contribution tables are side by side.
+- [ ] **[Should] C7. Synchronisation between signals as a feature.** For each trial, measure how much two signals move together during the video, at the delay found in A2: for example EEG alpha against heart rate, heart rate against breathing. Then ask (a) does this coupling change with arousal, (b) does adding it improve the full model?
+  *Watch out:* 10 s is very short to measure coupling, so each trial's value is noisy. Always compare with a null where signal 1 of a trial is paired with signal 2 of *another* trial of the same person.
+  **Done when:** coupling against its null per pair, and the change in score when coupling features are added. A null here is likely; report it plainly.
+- [ ] **[Stretch] C8. A learnt model.** A small network on the time courses (one branch per signal, joined late), trained on the GPU in 1-hour pieces with checkpoints. Only worth it if the simple models show signal, and it must be judged with exactly the same splits, metrics and controls.
+  **Done when:** it sits in the same results table. If it does not beat the simple model, that is the result.
+
+### 10.6 Decision gates
+*We need this part to ensure no outcome leaves us without a story. Each gate's outcome and decision is written in `reports/`, dated.*
+
+- [ ] **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned. *Signals respond but none predicts ratings* → the story becomes "clear physiological responses that do not track self-report"; B2, B5 and the negative controls become the centre, and step C reduces to C2. *Signals do not even respond* → stop and recheck timing (section 3 sanity test) before anything else.
+- [ ] **G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5. *Deviation predicted* → personal information exists; B6 and C6 become the centre. Because rating reliability is weak (r = 0.34 from 35 neutral pairs), a null on the deviation is reported as "not detectable at this rating reliability", not as "absent".
+- [ ] **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
+- [ ] **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
+  **Done when (all gates):** each outcome and decision is in `reports/`, dated; section 8's freeze dates hold.
 
 ### 10.7 Confirmation run and figures
 
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
-- [ ] **[] ...**
-  **Done when:** ...
+- [ ] **[Must] Run the frozen analysis once on the confirmation participants (25–26 Nov, keeper: Volodya).** No changes afterwards. If something must change, it is reported as a deviation from the plan.
+  **Done when:** every main number in the PDF comes from confirmation, with the discovery number next to it in a supplementary table, and the 7 main tests are Holm-corrected.
+- [ ] **[Must] One script reproduces everything** (Domenico: the main goal). From the feature table to every figure and number of the PDF.
+  **Done when:** the fresh-clone test of section 7 runs this script and gets the same figures.
+- [ ] **[Must] Four figures** (the PDF needs at least two): (1) response curves with timings (A1–A3); (2) ceilings and the target × situation grid (B2, B4); (3) personalisation curve (B6); (4) combinations and contributions (C2, C3; crowd against deviation if C6 is done). A fifth panel can summarise the gates.
+  **Done when:** each figure is made by one script and readable without the text.
+- [ ] **[Must] Limitations paragraph.** At least: no eye data; stimulus properties not controlled (videos not in the dataset, the exact clip interval unknown); 10 s videos; videos chosen from participants' preferences; weak rating reliability (35 repeated pairs); self-reports as the only ground truth; one dataset.
+  **Done when:** in the PDF.
+- [ ] **[Should] "What HABS could do next" paragraph**, since they may continue the work: longer videos or continuous ratings for coupling analyses; repeated videos by design to measure rating reliability; releasing video properties or links with clip intervals; fixing the eye-data timing to add pupil as the fast body signal.
+  **Done when:** in the PDF and the talk.
 
-### 10.8 Reading (2~3 hours each, before the Introduction section)
+### 10.8 Reading (2–3 hours each, before the Introduction section)
 
-- [ ] **[Must] What does the dataset paper already report ?**
-Ratings, variance between people, any decodign result, etc
-  **Done when:** a half page note. Anythinng we planned that is already done there is marked
-- [ ] **[Should] Search for prior work on our three steps**
-and note 3-5 real references each: timing of the body responses to emotoinal stimuli, predicting own rating vs group rating (also "stimulus leakage", "subject-independent emotion recognition", "ideographic"). Combining physiological signals for emotion (comparable datasets with EEG and body signals exist, ex DEAP, Koelstra et al. 2012).
-  **Done when:** each refreence was opened and read byo ne of us, NEVER TAKEN FROM AN AI TOOL'S MEMORY, and always checkde (plz)
+- [ ] **[Must] What does the dataset paper already report?** Ratings, variance between people, any decoding result, the label-refinement method (including cohort 1, which has no self-reports).
+  **Done when:** a half-page note. Anything we planned that is already done there is marked.
+- [ ] **[Should] Search for prior work on our three steps** and note 3–5 real references each: timing of body responses to emotional stimuli; predicting own rating vs group rating (also "stimulus leakage", "subject-independent emotion recognition", "idiographic"); combining physiological signals for emotion (comparable datasets with EEG and body signals exist, e.g. DEAP, Koelstra et al. 2012).
+  **Done when:** each reference was opened and read by one of us, NEVER TAKEN FROM AN AI TOOL'S MEMORY, and always checked (plz).
