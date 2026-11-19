@@ -1,0 +1,13 @@
+self_reported_emotion_1,anger,curiosity,disgust,excitement,fear,guilt,joy,neutral,relaxation,sadness,sensuality,surprise
+anger,1459,3,26,1,17,25,0,9,0,37,0,4
+curiosity,25,1525,33,68,64,25,29,98,45,54,10,28
+disgust,77,12,1806,2,31,16,1,6,0,34,2,4
+excitement,14,13,1,864,24,0,71,2,10,9,28,10
+fear,81,19,6,41,1335,9,2,5,2,32,1,29
+guilt,10,0,3,1,0,171,1,1,1,19,0,1
+joy,0,8,0,240,2,2,1816,10,103,2,13,7
+neutral,39,54,26,11,26,60,26,2124,25,49,30,24
+relaxation,1,32,1,17,8,0,20,50,1644,2,59,18
+sadness,112,3,10,0,12,60,2,4,0,1417,1,5
+sensuality,0,2,1,19,0,0,22,3,40,0,874,0
+surprise,61,47,41,61,117,15,51,27,29,39,11,849
