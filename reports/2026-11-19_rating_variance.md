@@ -14,7 +14,7 @@ rest = 1 − R²(video + participant). 95% CI from 200 bootstraps resampling par
 
 What it means:
 - **Valence is mostly the video** (74%): knowing only which video was shown already gives most of it. Personal style almost doesn't matter.
-- **Arousal is much more personal**: the video explains only one third (same as Ilyass found, ouf), the participant's style ~9%, and almost 60% is "rest" (personal reaction to that video + noise).
+- **Arousal is much more personal**: the video explains only one third, the participant's style ~9%, and almost 60% is "rest" (personal reaction to that video + noise).
 - So for arousal, a model knowing only the video can reach R² ≈ 0.33, only the person ≈ 0.09. To beat that, the signals have to catch the personal reaction.
 
 Still open: redo it with per-participant z-scored ratings (our pooling decision), the participant part should drop to ~0.
