@@ -134,7 +134,7 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
   **Done when:** the file is committed and all four of us have read it.
 - [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
-- [ ] **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
+- [~] (Volodya) **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
   **Done when:** one small function does this, and every number in our tables uses it.
 
 ## 7. Reproducibility (do it as we go, not at the end)
@@ -196,9 +196,9 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 
 ### 10.1 Rules for the experiments (to apply everywhere)
 
-- [ ] **[Must] Split participants once into "discovery" (25%) and "confirmation" (75%)**, at random with a fixed seed, balanced by cohort. Save the list in a small CSV in the repo. Every choice (windows, features, models, thresholds) is made on discovery only. Confirmation is used once, at the end, with the choices frozen. This is what lets us say our results are not the product of trying many things.
+- [~] (Volodya) **[Must] Split participants once into "discovery" (25%) and "confirmation" (75%)**, at random with a fixed seed, balanced by cohort. Save the list in a small CSV in the repo. Every choice (windows, features, models, thresholds) is made on discovery only. Confirmation is used once, at the end, with the choices frozen. This is what lets us say our results are not the product of trying many things.
   **Done when:** the CSV is committed, both groups have every cohort and no participant ID is in both.
-- [ ] **[Must] Split the videos into fixed folds too**, once, with a fixed seed (5 folds over the 252 videos), saved as a CSV next to the participant split. Spread the 9 neutral videos that everyone sees over the folds, so that no fold is mostly neutral. Needed for every "unseen video" result in step B.
+- [~] (Volodya) **[Must] Split the videos into fixed folds too**, once, with a fixed seed (5 folds over the 252 videos), saved as a CSV next to the participant split. Spread the 9 neutral videos that everyone sees over the folds, so that no fold is mostly neutral. Needed for every "unseen video" result in step B.
   **Done when:** the CSV is committed, every video is in exactly one fold, and each fold has 1–2 neutral videos.
 - [ ] **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
   **Done when:** written in the evaluation rules (section 6).
@@ -213,7 +213,7 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   C: all signals together beat the best single signal.
   Holm correction over these 7. Everything else (valence, timing, personalisation, ...) is labelled "exploratory" in the PDF.
   **Done when:** the list is in the evaluation rules file of section 6.
-- [ ] **[Must] Two metrics for every prediction, always both.**
+- [~] (Volodya) **[Must] Two metrics for every prediction, always both.**
   (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
   (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they disagree, that is informative.
   **Done when:** one function returns both, with a participant-resampled interval.
