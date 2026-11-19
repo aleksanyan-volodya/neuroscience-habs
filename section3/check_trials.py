@@ -12,7 +12,7 @@ import mne
 import pandas as pd
 
 from labels import DATA_DIR
-from trials import load_trials
+from trials import match_trials
 
 OUT = Path(__file__).parent.parent / "results"
 
@@ -87,7 +87,7 @@ def summary(trials, timing):
 
 
 def main():
-    trials = load_trials()
+    trials = match_trials()
     timing = measured_timing(trials)
     OUT.mkdir(exist_ok=True)
     pd.Series(summary(trials, timing)).to_csv(OUT / "check_trials.csv", header=["value"])

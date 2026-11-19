@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from labels import DATA_DIR, load_labels
+from splits import participants
 
 SEGMENT = "emotion-video"
 KEY = ["participant_id", "start_marker", "video"]
@@ -60,9 +61,21 @@ def load_all_events(data_dir=DATA_DIR):
     return pd.concat([load_events(p) for p in paths], ignore_index=True)
 
 
-def load_trials(data_dir=DATA_DIR):
-    """Labelled trials with their recording day and onset in the file.
+def load_trials(group="discovery", data_dir=DATA_DIR):
+    """Trials of one participant group (see splits.py); discovery by default.
 
+    Use this for every analysis. group="confirmation" is refused until the
+    freeze file exists.
+    """
+    trials = match_trials(data_dir)
+    return trials[trials["participant_id"].isin(participants(group))].reset_index(drop=True)
+
+
+def match_trials(data_dir=DATA_DIR):
+    """Labelled trials of ALL participants with their recording day and onset in the file.
+
+    Includes confirmation participants: only for data checks that use no
+    ratings (section3/check_trials.py). Analyses use load_trials().
     Trials whose session was not released have no metadata event: their
     recording_day, file and onset_s are missing (NaN) and has_recording is False.
     """
