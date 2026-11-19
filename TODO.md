@@ -95,7 +95,7 @@ Target: three small files that every experiment imports, so nobody rewrites load
   *`cut(file, channels, start_s, end_s)` at 1 kHz (NaN outside the data), then `downsample(window, TARGET_HZ[...])` (block means). See `reports/2026-11-19_epochs.md`.*
 - [ ] **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
   **Done when:** a test proves that no participant (and, in the second mode, no video) appears on both sides, and the same seed gives the same folds on two machines.
-- [ ] **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
+- [~] (Volodya) **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
   **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted. This onset response is the "flashing effect" Domenico described: something appearing on screen changes the EEG, whatever the video. Useful here as a timing check; a confound for emotion (see 10.1).
 - [ ] **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
