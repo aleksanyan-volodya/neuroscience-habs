@@ -78,7 +78,7 @@ Each of these is one small notebook or script and one short report. They can all
   **Done when:** one confusion table per pair. Reminder: `final_emotion_label` is partly computed from the ratings, so never use ratings to predict it.
 - [x] (Selima, 19 Nov) **Missing data and flags.** Share of missing values per column and cohort; share of `flagged_outliers` trials; who has dominance.
   **Done when:** a written rule on which trials we keep (for example "drop flagged trials: yes/no, and why").
-- [ ] **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
+- [~] (Volodya) **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
   **Done when:** one plot of mean arousal against position, per cohort. Cohort 1 has no `video_presentation_order`: for it, use the order of video onsets from `trials.py` (section 3), or say it is missing.
 - [ ] **Redo the variance split with ratings z-scored per participant** (our pooling decision, see 10.1). The participant part should drop to about 0.
   **Done when:** the table in `reports/2026-11-19_rating_variance.md` has a second version.
@@ -87,8 +87,9 @@ Each of these is one small notebook or script and one short report. They can all
 
 Target: three small files that every experiment imports, so nobody rewrites loading or splitting.
 
-- [~] (Volodya) **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md). For segment boundaries use only `source_start_s` / `source_end_s`; the `requested_*` fields are internal and must be ignored (organisers, Slack). Also recover the missing `day` of the 263 trials (P042, P103, P130, and 2 trials each of P118 and P204) by matching `start_marker` with the metadata.
+- [x] (Volodya, 19 Nov) **`trials.py`: one clean trial table.** One row per trial with participant, day, cohort, video, ratings, and the onset and offset of the video in seconds inside the recording file. Onset = event `onset_s` − segment `metadata_time_origin_s` (see DATASET.md). For segment boundaries use only `source_start_s` / `source_end_s`; the `requested_*` fields are internal and must be ignored (organisers, Slack). Also recover the missing `day` of the 263 trials (P042, P103, P130, and 2 trials each of P118 and P204) by matching `start_marker` with the metadata.
   **Done when:** (1) for 3 participants, the number of matched trials equals the number of rows in the labels; (2) every onset falls inside the file; (3) video durations are close to 10 s; (4) repeated videos get distinct rows (the trial key is participant + day + marker, not the filename); (5) no trial is left without a day, or the remaining ones are listed.
+  *Use `load_trials()`. Day of the file = `recording_day` (from the metadata), not `day`. Only 22,931 of 27,248 labelled trials have a recording; videos last 8-10.5 s, not 10 s. See `reports/2026-11-19_trials.md`.*
 - [ ] **`epochs.py`: cut one trial out of a file without loading everything.** Input: file, channels, start, end. Output: a small array. Read only the channels and the time window needed (a full file takes close to 1 GB in memory). Downsample: EEG to 250 Hz (it is already filtered below 48 Hz), ECG to 250 Hz, respiration and GSR to 25-50 Hz.
   **Done when:** on one file, the result equals what `load_bdf` gives for the same window, and memory stays under about 500 MB.
 - [ ] **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
