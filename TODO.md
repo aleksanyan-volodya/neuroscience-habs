@@ -185,6 +185,13 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 - 25–26 Nov: freeze file, then one confirmation run.
 - 27 Nov: figures frozen. 28–29 Nov: record the talk. 30 Nov: margin.
 
+**Who leads what (Clarisa's split, 16 Nov).** This is a suggestion, not a fixed rule. Each person leads one workstream, so that someone is responsible for it. Anyone can take tasks elsewhere, especially once their own part is done or blocked: claim the task with `[~] (Name)` first.
+- **Volodya, infrastructure:** sections 3 and 5, 10.1 (splits, evaluation function, controls), 10.2 (feature table and data dictionary), confirmation keeper. Ships the 10-participant table first: steps A, B and C depend on it.
+- **Clarisa, step A and signals:** section 4, 10.3, gate G1, the biology part of the Discussion. Needs Hugging Face access first.
+- **Ilyass, step B:** 10.4, gate G2.
+- **Selima, step C:** 10.5, gates G3–G4, and what is left of section 2.
+- **Shared:** section 7 (presentation), section 8 (report), slides for the meetings.
+
 **Dependencies:** 10.1 and 10.2 come first. A1 feeds everything. B1–B3 need only the labels and can start now. Step C needs A3 and B4.
 
 ### 10.1 Rules for the experiments (to apply everywhere)
