@@ -9,6 +9,8 @@ It writes into out_dir:
     features/P###.csv   the feature table of one participant (written as soon as it is done)
     d6_features.csv     all finished participants together
     progress.csv        one row per participant: ok, no rows, error, or not started
+    removed_sessions.csv  the sessions left out, with the reason (channel not at 1 kHz,
+                        GSR flat or nearly constant)
     d6_results.csv, d6_predictions.csv, d6_folds.csv   the models (step 2)
     The printed report of the models is in the job log (logs/).
 
@@ -17,8 +19,12 @@ Why it is built like this:
   in progress.csv, and the job goes on with the next one.
 - A job stops after about one hour. The loop stops by itself after TIME_BUDGET_S, so
   the job ends normally and keeps what is done. Set FIRST to continue in a later job.
-- If a participant is not done (error, time budget), the models are NOT run: they would
-  use an incomplete table. The features are kept; run the models later on your laptop:
+- A session whose channel is not at 1 kHz (P036 day 1), or whose GSR is flat or nearly
+  constant, is left out of the table (all signals) and written in removed_sessions.csv.
+- The models run on the participants that are in the table (status ok). The excluded
+  ones (no rows, error, WARNING) are printed with their status. If a participant was NOT STARTED (time budget),
+  the models are not run: the table would be incomplete for a reason that is not a
+  data problem. The features are kept; run the models later on your laptop:
   python d6_02_models.py --features <d6_features.csv>. An error in the models never
   removes the features.
 - A participant whose features/P###.csv already exists is skipped. This helps for a
@@ -69,6 +75,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
     print(f"labels and metadata read in {time.time() - start:.0f} s", flush=True)
 
     progress = []
+    skipped = []  # sessions left out, with the reason
     for number, participant in enumerate(chosen, start=1):
         target = per_participant / f"{participant}.csv"
         row = {"participant_id": participant, "status": "", "rows": 0, "seconds": 0.0}
@@ -80,7 +87,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
             row["status"] = "not started (time budget)"
         else:
             try:
-                table = build_table(data_dir, [participant], trials=trials)
+                table = build_table(data_dir, [participant], trials=trials, skipped=skipped)
                 table.to_csv(target, index=False)
                 row["rows"] = len(table)
                 if not len(table):
@@ -98,7 +105,15 @@ def process(data_dir: Path, out_dir: Path) -> None:
               f"{row['seconds']} s (job time {time.time() - start:.0f} s)", flush=True)
 
     pd.DataFrame(progress).to_csv(out_dir / "progress.csv", index=False)
-    tables = [pd.read_csv(p) for p in sorted(per_participant.glob("P*.csv"))]
+    removed = pd.DataFrame(skipped, columns=["participant_id", "day", "file", "trials", "reason"])
+    removed.to_csv(out_dir / "removed_sessions.csv", index=False)
+    if len(removed):
+        print(f"\n{len(removed)} session(s) left out ({int(removed['trials'].sum())} trials):", flush=True)
+        print(removed[["participant_id", "day", "trials", "reason"]].to_string(index=False), flush=True)
+    # Only participants with at least one computed feature enter d6_features.csv (and the models).
+    # A WARNING participant (BDF files missing) has rows full of NaN: it is left out.
+    usable = {r["participant_id"] for r in progress if r["status"] in ("ok", "already done")}
+    tables = [pd.read_csv(per_participant / f"{pid}.csv") for pid in sorted(usable)]
     tables = [t for t in tables if len(t)]
     if tables:
         pd.concat(tables, ignore_index=True).to_csv(out_dir / "d6_features.csv", index=False)
@@ -112,9 +127,15 @@ def process(data_dir: Path, out_dir: Path) -> None:
 
     if not RUN_MODELS:
         return
-    if not tables or not all(finished):
-        print("Models not run: some participants are not finished (see progress.csv).", flush=True)
+    not_started = [r["participant_id"] for r in progress if r["status"].startswith("not started")]
+    if not tables or not_started:
+        print(f"Models not run: no trials, or participants not started (time budget): {not_started}.", flush=True)
         return
+    excluded = [(r["participant_id"], r["status"]) for r in progress if r["participant_id"] not in usable]
+    if excluded:
+        print(f"\nModels run WITHOUT {len(excluded)} participant(s):", flush=True)
+        for participant, status in excluded:
+            print(f"  {participant}: {status}", flush=True)
     try:
         from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
 

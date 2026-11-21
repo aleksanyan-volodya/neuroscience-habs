@@ -22,8 +22,14 @@ Decisions of 21 Nov 2026:
   half of the trials are flat is removed from the table, all signals included, so
   that the EEG, physiology and fusion models use the same trials. The removal is
   done before the z-scores and is printed.
-- Not removed: a session whose GSR moves very little but not at all (P017 day 1
-  moves by about 0.015 uS in 10 s). Look at the printed GSR summary and decide.
+- A session whose GSR moves very little between trials is removed too (decided 21 Nov
+  2026): the standard deviation of its trial-mean SCL is below MIN_SCL_SPREAD
+  (0.02 uS). Such a session (P017 day 1, P024 day 2 in the first run) sits on the
+  plateau of the uV -> uS calibration around 0 V, so its GSR carries no information.
+  Valid sessions seen so far have a spread of 0.067 uS or more.
+- A session where epochs.cut refuses a channel because it is not sampled at 1 kHz
+  (P036 day 1, O1) is skipped, all signals included (option A, decided 21 Nov 2026).
+  Pass a list as `skipped` to build_table to get the removed sessions with the reason.
 
 Normalisation:
 - every feature also gets a column `<name>_z`: z-score within each participant
@@ -58,6 +64,7 @@ EEG_CHANNELS = {"alpha": ["O1", "O2"], "theta": ["Fz"], "beta": ["C3", "C4"]}
 BANDS_HZ = {"theta": (4, 7), "alpha": (8, 12), "beta": (13, 30)}  # TODO.md, 10.2
 WELCH_SEGMENT_S = 2.0
 MIN_FLAT_SHARE = 0.5  # a session is removed if at least this share of its trials has a flat GSR
+MIN_SCL_SPREAD = 0.02  # uS; a session is removed if the std of its trial-mean SCL is below this
 
 # Plausible limits for a beat-to-beat interval of a person watching videos:
 # 140 to 30 beats per minute. Band-limited noise peaks about 0.4 s apart, which
@@ -214,11 +221,14 @@ def zscore_within(frame, columns, group="participant_id"):
     return z.add_suffix("_z")
 
 
-def remove_flat_gsr_sessions(table):
-    """Drop every row of a session (one file) where at least half of the trials have a flat GSR.
+def remove_flat_gsr_sessions(table, skipped=None):
+    """Drop every row of a session (one file) whose GSR is flat or nearly constant.
 
-    Prints the GSR summary of each session (so that a nearly flat session, which is
-    NOT removed, can be seen) and the sessions that are removed.
+    A session is removed if at least MIN_FLAT_SHARE of its trials have a flat GSR, or
+    if the standard deviation of its trial-mean SCL is below MIN_SCL_SPREAD (NaN
+    spread, e.g. one trial only, never removes). Prints the GSR summary of each
+    session and the removed ones. skipped: optional list that receives one dict
+    per removed session.
     """
     inside = table[table["in_file"]]
     summary = inside.groupby("file").agg(
@@ -232,19 +242,30 @@ def remove_flat_gsr_sessions(table):
     print("\nGSR per session (flat_share = share of trials with no change at all):")
     print(summary.round(3).to_string(index=False))
 
-    removed = summary.index[summary["flat_share"] >= MIN_FLAT_SHARE]
+    flat = summary["flat_share"] >= MIN_FLAT_SHARE
+    constant = summary["scl_mean_spread"] < MIN_SCL_SPREAD
+    removed = summary.index[flat | constant]
     for file in removed:
         row = summary.loc[file]
         n = int((table["file"] == file).sum())
-        print(f"REMOVED (GSR flat): {row['participant']} day {row['day']}, {n} trials")
+        reason = (
+            "GSR flat" if flat[file] else f"GSR nearly constant (spread {row['scl_mean_spread']:.3f} uS)"
+        )
+        print(f"REMOVED ({reason}): {row['participant']} day {row['day']}, {n} trials")
+        if skipped is not None:
+            skipped.append(
+                {"participant_id": row["participant"], "day": row["day"], "file": file, "trials": n, "reason": reason}
+            )
     return table[~table["file"].isin(removed)].reset_index(drop=True)
 
 
-def build_table(data_dir, participant_ids, trials=None):
+def build_table(data_dir, participant_ids, trials=None, skipped=None):
     """Feature table of the trials of participant_ids that have a released recording.
 
     trials: the result of match_trials(data_dir), when the caller already has it
     (process.py calls this once per participant and reads the metadata only once).
+    skipped: optional list; each session that is removed (non-1 kHz channel, GSR flat
+    or nearly constant) is appended as a dict (participant_id, day, file, trials, reason).
     """
     trials = match_trials(data_dir) if trials is None else trials.copy()
     trials["arousal_z"] = zscore_within(trials.rename(columns={"rating_arousal": "arousal"}), ["arousal"])[
@@ -256,19 +277,38 @@ def build_table(data_dir, participant_ids, trials=None):
     for name in FEATURES + QUALITY:
         table[name] = np.nan
     missing_files = set()
+    unreadable_files = set()
     for file, group in table[table["in_file"]].groupby("file"):
         path = Path(data_dir) / file
         if not path.is_file():
             missing_files.add(file)
             print(f"WARNING: file not found, its {len(group)} trials stay NaN: {path}", file=sys.stderr)
             continue
-        for index, row in group.iterrows():
-            window = cut(path, CHANNELS, row["onset_s"], row["onset_s"] + WINDOW_S)
-            for name, value in trial_features(window).items():
-                table.at[index, name] = value
+        try:
+            for index, row in group.iterrows():
+                window = cut(path, CHANNELS, row["onset_s"], row["onset_s"] + WINDOW_S)
+                for name, value in trial_features(window).items():
+                    table.at[index, name] = value
+        except ValueError as error:
+            if "Hz channel" not in str(error):  # only the sampling-rate refusal of epochs.cut is skipped
+                raise
+            print(f"SKIPPED (channel not at 1 kHz): {file}: {error}", file=sys.stderr)
+            unreadable_files.add(file)
+            if skipped is not None:
+                skipped.append(
+                    {
+                        "participant_id": group["participant_id"].iloc[0],
+                        "day": group["recording_day"].iloc[0],
+                        "file": file,
+                        "trials": len(group),
+                        "reason": f"channel not at 1 kHz: {error}",
+                    }
+                )
+            continue
         print(f"{file}: {len(group)} trials done")
 
-    table = remove_flat_gsr_sessions(table)
+    table = table[~table["file"].isin(unreadable_files)].reset_index(drop=True)
+    table = remove_flat_gsr_sessions(table, skipped)
     table = table.join(zscore_within(table, FEATURES))
     columns = [
         "participant_id",
