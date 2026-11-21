@@ -52,7 +52,7 @@ from splits import participants  # noqa: E402
 from trials import match_trials  # noqa: E402
 
 FIRST = 0  # index of the first participant (discovery, sorted by id)
-LIMIT = 10  # how many participants this job processes; None = all. 10 = a first timing run.
+LIMIT = None  # how many participants this job processes; None = all 80 discovery participants.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
 RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 
