@@ -1,100 +1,125 @@
-"""The only file you need to change.
+"""The only file the platform calls: D6 feature table, then the models.
 
-This one is the notebook's example feature, run over many recordings instead
-of one: load a resting-state recording with the dataset's own loader, take the
-Welch power spectrum of every electrode, and integrate 8-12 Hz to get absolute
-alpha power in uV^2. Explore in starting_notebooks/bdf_exploration.ipynb, then
-change this file -- it is the same computation, so the numbers agree.
+1. Runs d6_01_features.build_table on the discovery participants, one at a time.
+2. When every chosen participant is done, runs d6_02_models.run on the whole table:
+   ridge on EEG, on physiology and on both (GroupKFold over participants).
 
-It is a starting point, not a suggestion about what to study.
+It writes into out_dir:
+
+    features/P###.csv   the feature table of one participant (written as soon as it is done)
+    d6_features.csv     all finished participants together
+    progress.csv        one row per participant: ok, no rows, error, or not started
+    d6_results.csv, d6_predictions.csv, d6_folds.csv   the models (step 2)
+    The printed report of the models is in the job log (logs/).
+
+Why it is built like this:
+- A failed job keeps NOTHING. So an error in one participant is printed and written
+  in progress.csv, and the job goes on with the next one.
+- A job stops after about one hour. The loop stops by itself after TIME_BUDGET_S, so
+  the job ends normally and keeps what is done. Set FIRST to continue in a later job.
+- If a participant is not done (error, time budget), the models are NOT run: they would
+  use an incomplete table. The features are kept; run the models later on your laptop:
+  python d6_02_models.py --features <d6_features.csv>. An error in the models never
+  removes the features.
+- A participant whose features/P###.csv already exists is skipped. This helps for a
+  local run that restarts; a new platform job starts with an empty out_dir.
+
+Only discovery participants (split_files/participants.csv) are processed. Participants
+whose PREPROCESSED folder is not in data_dir are skipped, so the same file runs on a
+laptop with a few participants and on the platform with all of them.
+
+Local test, then the platform:
+
+    habs run --data ./data --out ./out_test
 """
 
 import sys
+import time
+import traceback
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-#: The loader that comes with the notebook travels with your job, because
-#: `habs submit` uploads this repository. It reads the .record_map beside a
-#: recording, so it knows which of the 84 channels are electrodes and which
-#: are ECG, respiration, skin conductance or gaze -- and it puts the 166 Hz
-#: gaze samples on the same timeline as the 1 kHz signals.
-sys.path.insert(0, str(Path(__file__).resolve().parent / "starting_notebooks"))
-from bdf_loader import load_bdf  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # our modules sit next to this file
+from d6_01_features import FEATURES, build_table  # noqa: E402
+from splits import participants  # noqa: E402
+from trials import match_trials  # noqa: E402
 
-#: BDF headers do not agree on a unit. MNE wants volts.
-TO_VOLTS = {"V": 1.0, "mV": 1e-3, "uV": 1e-6, "µV": 1e-6, "μV": 1e-6, "nV": 1e-9}
-
-BAND = (8.0, 12.0)          # alpha
-RECORDINGS = 3              # raise it once you know how long yours take
-
-
-def alpha_power(bdf: Path) -> pd.DataFrame:
-    """Absolute alpha power per electrode, in uV^2. Notebook section 6."""
-    import mne
-    from scipy.integrate import trapezoid
-
-    raw, signals, channels = load_bdf(bdf)
-    electrodes = channels.loc[channels.mne_type == "eeg", "bdf_label"].tolist()
-    units = channels.set_index("bdf_label")["header_unit"].to_dict()
-    rate = float(raw.info["sfreq"])
-
-    volts = np.vstack([signals[ch].to_numpy() * TO_VOLTS[units[ch]] for ch in electrodes])
-    eeg = mne.io.RawArray(volts, mne.create_info(electrodes, rate, "eeg"), verbose="ERROR")
-
-    # A two-second window: long enough to resolve the alpha peak, short enough
-    # that Welch averages over many of them.
-    window = min(round(2 * rate), eeg.n_times)
-    spectrum = eeg.compute_psd(method="welch", fmin=0.5, fmax=min(48.0, rate / 2),
-                               n_fft=window, n_per_seg=window, n_overlap=window // 2,
-                               verbose=False)
-    psd, freqs = spectrum.get_data(return_freqs=True)
-    psd = psd * 1e12                                   # V^2/Hz -> uV^2/Hz
-    band = (freqs >= BAND[0]) & (freqs <= BAND[1])
-
-    return pd.DataFrame({
-        "channel": electrodes,
-        "alpha_uV2": trapezoid(psd[:, band], x=freqs[band], axis=1),
-        "seconds": eeg.n_times / rate,
-    })
+FIRST = 0  # index of the first participant (discovery, sorted by id)
+LIMIT = 10  # how many participants this job processes; None = all. 10 = a first timing run.
+TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
+RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 
 
 def process(data_dir: Path, out_dir: Path) -> None:
-    """Read recordings from data_dir, write your results into out_dir.
+    """Write the feature tables of the discovery participants into out_dir."""
+    start = time.time()
+    data_dir, out_dir = Path(data_dir), Path(out_dir)
+    per_participant = out_dir / "features"
+    per_participant.mkdir(parents=True, exist_ok=True)
 
-    data_dir is the dataset root, read-only and identical for every team:
-    data_dir/CURATED/P001/..., and on the platform also labels_train.csv,
-    markers.csv and participants_train.csv. Anything you write into out_dir
-    is kept.
+    present = [p for p in participants("discovery") if (data_dir / "PREPROCESSED" / p).is_dir()]
+    chosen = present[FIRST : None if LIMIT is None else FIRST + LIMIT]
+    if not chosen:
+        raise ValueError(f"No discovery participant in {data_dir / 'PREPROCESSED'} (FIRST={FIRST}).")
+    print(f"{len(present)} discovery participants found, {len(chosen)} chosen "
+          f"(FIRST={FIRST}, LIMIT={LIMIT}).", flush=True)
 
-    The same code runs against sample/, which has the same layout.
-    """
-    # Named rather than globbed over everything. The dataset is 351 GB: the
-    # emotion-video recordings are 150-280 MB each, resting-state about 20.
-    recordings = sorted(data_dir.glob("CURATED/P*/P*_task-resting-state_*.bdf"))
-    print(f"{len(recordings)} resting-state recording(s) found; "
-          f"using up to {RECORDINGS}")
+    trials = match_trials(data_dir)  # reads every metadata file once
+    print(f"labels and metadata read in {time.time() - start:.0f} s", flush=True)
 
-    per_channel, summary = [], []
-    for bdf in recordings[:RECORDINGS]:
-        table = alpha_power(bdf)
-        table.insert(0, "recording", bdf.stem)
-        per_channel.append(table)
+    progress = []
+    for number, participant in enumerate(chosen, start=1):
+        target = per_participant / f"{participant}.csv"
+        row = {"participant_id": participant, "status": "", "rows": 0, "seconds": 0.0}
+        began = time.time()
+        if target.is_file():
+            row["status"] = "already done"
+            row["rows"] = len(pd.read_csv(target))
+        elif time.time() - start > TIME_BUDGET_S:
+            row["status"] = "not started (time budget)"
+        else:
+            try:
+                table = build_table(data_dir, [participant], trials=trials)
+                table.to_csv(target, index=False)
+                row["rows"] = len(table)
+                if not len(table):
+                    row["status"] = "no rows (no recording, or sessions removed)"
+                elif not table[FEATURES].notna().any().any():
+                    row["status"] = "WARNING: no feature computed (BDF files missing?)"
+                else:
+                    row["status"] = "ok"
+            except Exception as error:  # keep the job alive: a failed job keeps nothing
+                traceback.print_exc()
+                row["status"] = f"error: {type(error).__name__}: {error}"
+        row["seconds"] = round(time.time() - began, 1)
+        progress.append(row)
+        print(f"[{number}/{len(chosen)}] {participant}: {row['status']}, {row['rows']} rows, "
+              f"{row['seconds']} s (job time {time.time() - start:.0f} s)", flush=True)
 
-        strongest = table.loc[table.alpha_uV2.idxmax()]
-        summary.append({
-            "recording": bdf.stem,
-            "participant": bdf.parent.name,
-            "seconds": round(float(table.seconds.iloc[0]), 1),
-            "electrodes": len(table),
-            "alpha_uV2_mean": float(table.alpha_uV2.mean()),
-            "strongest_channel": strongest.channel,
-            "strongest_uV2": float(strongest.alpha_uV2),
-        })
-        print(f"  {bdf.stem}: {summary[-1]['alpha_uV2_mean']:.1f} uV^2 mean, "
-              f"strongest {strongest.channel} at {strongest.alpha_uV2:.1f}")
+    pd.DataFrame(progress).to_csv(out_dir / "progress.csv", index=False)
+    tables = [pd.read_csv(p) for p in sorted(per_participant.glob("P*.csv"))]
+    tables = [t for t in tables if len(t)]
+    if tables:
+        pd.concat(tables, ignore_index=True).to_csv(out_dir / "d6_features.csv", index=False)
+    finished = [r["status"] in ("ok", "already done") or r["status"].startswith("no rows") for r in progress]
+    done = sum(finished)
+    problems = [r["participant_id"] for r in progress if r["status"].startswith(("error", "WARNING"))]
+    if problems:
+        print(f"Check these participants (see progress.csv): {problems}", flush=True)
+    print(f"\n{done}/{len(chosen)} participants done, {sum(len(t) for t in tables)} trials in "
+          f"d6_features.csv, {time.time() - start:.0f} s in total.", flush=True)
 
-    pd.DataFrame(summary).to_csv(out_dir / "alpha.tsv", sep="\t", index=False)
-    pd.concat(per_channel).to_csv(out_dir / "alpha_by_channel.tsv", sep="\t", index=False)
-    print(f"\nwrote alpha.tsv ({len(summary)} recordings) and alpha_by_channel.tsv")
+    if not RUN_MODELS:
+        return
+    if not tables or not all(finished):
+        print("Models not run: some participants are not finished (see progress.csv).", flush=True)
+        return
+    try:
+        from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
+
+        print("\n=== Models ===", flush=True)
+        run_models(out_dir / "d6_features.csv", out_dir)
+    except Exception:  # the features are already saved: never lose them to a model error
+        traceback.print_exc()
+        print("The models failed. The features are kept.", flush=True)

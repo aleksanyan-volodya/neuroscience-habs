@@ -11,3 +11,6 @@ pyedflib==0.1.42
 numpy==2.4.6
 pandas==3.0.1
 scipy==1.17.1
+# Added 21 Nov 2026: d6_02_models.py (the models step of process.py). Same version as
+# starting_notebooks/requirements.txt.
+scikit-learn==1.9.1
