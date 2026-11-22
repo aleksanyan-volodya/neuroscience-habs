@@ -128,9 +128,10 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
   *`feature_table.run(data_dir, out_dir)`: one `P###.csv.gz` per participant, written under a temporary name then renamed, skipped if present; stops starting new participants after 50 min. Killed during the 4th of 14 participants and restarted: the 3 done were skipped, only the 4th was redone. Files go to `$HABS_WORK` if set (a folder the platform keeps between jobs, seen in the habs-hack source, not yet seen on a real job), else to `out_dir`. Not yet called from `process.py`, which runs D6.*
 - [~] (Volodya) **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
   **Done when:** we know how many 1-hour jobs the full dataset needs.
-  *Locally (laptop CPU): 0.63 s per trial with a recording, median 60 s per participant, so about 64 min for discovery (6,066 trials with a recording: 2 jobs) and 4 h for all 22,931 (5 jobs). The 10-participant GPU run is left.*
-- [ ] **Run on everything and check the result.**
+  *Locally (laptop CPU): 0.63 s per trial with a recording, median 60 s per participant, so about 64 min for discovery (6,066 trials with a recording: 2 jobs) and 4 h for all 22,931 (5 jobs). A second run of P159 took 22.9 s instead of 88.6 s (files already in the disk cache, nothing else running), so these numbers are an upper bound. The 10-participant GPU run is left.*
+- [~] (Volodya) **Run on everything and check the result.**
   **Done when:** the table has a row for every labelled trial or a logged reason why not, the share of missing values per column is reported, and the features of P001 match those computed locally.
+  *Ready for the GPU: set `JOB = "feature_table"` in `process.py` (default stays `"d6"`). Tested locally with `habs run` on `sample/` (nothing to do: no labels there) and on `./data` as two jobs sharing `$HABS_WORK`: job 1 computed only the missing participant, job 2 skipped all 14. Discovery only. P001 is confirmation: P159 is the reference, compare with `python -m section5.compare_tables` (same files to the last digit locally). See `reports/2026-11-22_feature_table_gpu.md`.*
 - [~] (Volodya) **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
   **Done when:** someone who did not write the job can use the table without asking questions.
   *Written: `reports/feature_table_dictionary.md`. Waiting for a reader.*

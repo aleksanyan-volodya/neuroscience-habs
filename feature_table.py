@@ -28,6 +28,10 @@ from scipy.ndimage import median_filter
 from epochs import SFREQ, TARGET_HZ, cut, downsample, eeg_channels
 from trials import load_events, load_trials
 
+# Expected: windows outside the file or past the next video are all NaN.
+warnings.filterwarnings("ignore", message="Mean of empty slice")
+warnings.filterwarnings("ignore", message="All-NaN slice encountered")
+
 JOIN_KEY = ["participant_id", "start_marker", "video"]
 ID_COLUMNS = JOIN_KEY + ["cohort", "day", "recording_day", "has_recording", "in_file",
                          "onset_s", "prev_end_rel_s", "next_onset_rel_s"]
@@ -304,6 +308,9 @@ def run(data_dir, out_dir):
     progress.csv and the loop goes on.
     """
     start = time.time()
+    if not (Path(data_dir) / "labels_train.csv").is_file():
+        print(f"No labels_train.csv in {data_dir}: nothing to do (sample/ has none).", flush=True)
+        return
     folder = results_dir(out_dir)
     trials = load_trials(data_dir=data_dir)
     present = sorted(p for p in trials["participant_id"].unique() if has_all_files(data_dir, trials, p))
