@@ -141,10 +141,12 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 - [~] (Volodya) **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
   **Done when:** the file is committed and all four of us have read it.
   *Written: `reports/evaluation_rules.md` (22 Nov), before any result on the main targets. Left to do: each of us reads it and adds their name here: Volodya · Clarisa · Ilyass · Selima.*
-- [~] (Volodya) **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
+- [x] (Volodya, 22 Nov) **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
-- [~] (Volodya) **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
+  *`baselines.py`, table in `results/baselines.csv` (`section6/baselines_table.py`), discovery. (c) on z-scored arousal, unseen participants: within-participant r 0.55, R² 0.31. (b) can only use the test person's own ratings, so it is an oracle reference row. See `reports/2026-11-22_baselines.md`.*
+- [x] (Volodya, 22 Nov) **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
   **Done when:** one small function does this, and every number in our tables uses it.
+  *`evaluate(trials, predict, target, folds)` in `evaluate.py`: 2,000 participant resamples, 1,000 within-participant shuffles. Tested in `tests/test_evaluate.py`.*
 
 ## 7. Reproducibility (do it as we go, not at the end)
 
@@ -227,25 +229,27 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   Holm correction over these 7. Everything else (valence, timing, personalisation, ...) is labelled "exploratory" in the PDF.
   **Done when:** the list is in the evaluation rules file of section 6.
   *In `reports/evaluation_rules.md`, part 6 (metric: within-participant correlation; C tested on the participant-resampled difference).*
-- [~] (Volodya) **[Must] Two metrics for every prediction, always both.**
+- [x] (Volodya, 22 Nov) **[Must] Two metrics for every prediction, always both.**
   (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
   (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they disagree, that is informative.
   **Done when:** one function returns both, with a participant-resampled interval.
-- [~] (Volodya) **[Must] Standardising rules.**
+  *`evaluate.py`: `scores()` returns both, `evaluate()` adds intervals and chance.*
+- [x] (Volodya, 22 Nov) **[Must] Standardising rules.**
   *Features:* z-score inside each participant-day. This uses the whole session, including later trials, but no ratings, so it is allowed for unseen participants. Say so in Methods. (Not what a real-time system could do: see B6.)
   *Ratings:* the main target is arousal **z-scored per participant** (Selima's pooling decision, 17 Nov): it removes rating style and the whole-number scale of cohort 1. Raw ratings are the secondary analysis, and B6 uses raw ratings because rating style is what it calibrates. The within-participant correlation is the same for both.
   *Easy to confuse:* the *deviation* target removes the video's mean; *per-participant z-scoring* removes the person's mean and spread; *double centring* (B5) removes both.
   **Done when:** written in the evaluation rules; both variants exist for the baseline table.
-  *Rules written in `reports/evaluation_rules.md`, parts 2-3. Left: both variants in the baseline table (section 6, trivial baselines).*
+  *Rules written in `reports/evaluation_rules.md`, parts 2-3. Both variants are in `results/baselines.csv`.*
 - [~] (Volodya) **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
   **Done when:** written in the evaluation rules, and A3 shows both versions.
   *Rule written in `reports/evaluation_rules.md`, part 3. Left: A3 (Clarisa) shows both versions.*
-- [~] (Volodya) **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
+- [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
   (a) Shuffle ratings within participant.
   (b) Predict the rating from the seconds *before* the video only.
   (c) Predict the rating of trial *n* from the signals of trial *n+1*.
   (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain. Cohort 1 has no `video_presentation_order`: use the order of onsets.
   **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
+  *(a) and (d) are ready (Volodya, 22 Nov): (a) = the chance level of `evaluate()`; (d) = `position_only` in `baselines.py`, position from the onsets (cohort 1 included); both at chance without physiology, see `reports/2026-11-22_baselines.md`. Left: (b) and (c) need physiology, to do with A4.*
 - [x] (Volodya, 22 Nov) **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
   **Done when:** the decision is written in the evaluation rules.
   *In `reports/evaluation_rules.md`, part 1: kept everywhere, spread over the folds, never a test fold alone.*

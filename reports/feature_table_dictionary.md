@@ -15,7 +15,7 @@ Built by `feature_table.py` (TODO 5 and 10.2). Version of 22 Nov 2026. Methods m
 ## Time
 Time 0 = video onset (`onset_s` from `trials.py`). Video end ≈ +10.25 s (measured median; the planned 10 s is in the metadata). Signals are read from −7 s to +22 s, so that filter edges fall outside the grid.
 
-## Identity columns (11)
+## Identity columns (12)
 | Column | Meaning |
 |---|---|
 | `participant_id`, `start_marker`, `video` | join key |
@@ -23,6 +23,7 @@ Time 0 = video onset (`onset_s` from `trials.py`). Video end ≈ +10.25 s (measu
 | `recording_day` | day of the file that holds the trial (use this one to group by session) |
 | `has_recording` | False: no released session, every feature is NaN |
 | `in_file` | False: the file ends before onset + 10 s (33 trials over everyone) |
+| `not_1khz` | True: a channel of this file is not sampled at 1 kHz, so every feature is NaN (the job log lists the rates). NaN without a recording |
 | `onset_s` | onset inside the file, seconds |
 | `prev_end_rel_s` | end of the previous video of the file, relative to onset (−inf if none); planned 10 s duration |
 | `next_onset_rel_s` | onset of the next video of the file, relative to onset (+inf if none) |

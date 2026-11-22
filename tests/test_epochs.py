@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from epochs import cut, downsample
+from epochs import cut, downsample, sample_rates
 from starting_notebooks.bdf_loader import load_bdf
 
 BDF = Path(__file__).parent.parent / "sample/PREPROCESSED/P001/P001_day-1_task-artefact_multimodal.bdf"
@@ -39,3 +39,8 @@ def test_gaze_is_refused():
 def test_downsample_takes_block_means():
     window = np.arange(12.0).reshape(1, 12)
     assert np.array_equal(downsample(window, 250), [[1.5, 5.5, 9.5]])
+
+
+def test_sample_rates():
+    rates = sample_rates(BDF, ["Fp1", "ECG", "gaze_x"])
+    assert rates["Fp1"] == rates["ECG"] == 1000 and rates["gaze_x"] != 1000
