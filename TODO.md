@@ -119,16 +119,20 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 5. One feature table for everyone (the only heavy GPU job)
 
-- [~] (Volodya) **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
+- [x] (Volodya, 22 Nov) **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
   **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
-- [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
+  *Columns: `reports/feature_table_dictionary.md` (2,894 per trial). Measured on 14 discovery participants: 8.6 kB per trial as gzip CSV, so about 60 MB for discovery and 234 MB for all 27,248 labelled trials. `habs get` refuses more than 25 MB per download (habs-hack source); larger outputs go through the results link (Storage Explorer), no limit found there. See `reports/2026-11-22_feature_table.md`.*
+- [x] (Volodya, 22 Nov) **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
   **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
-- [ ] **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
+  *`feature_table.run(data_dir, out_dir)`: one `P###.csv.gz` per participant, written under a temporary name then renamed, skipped if present; stops starting new participants after 50 min. Killed during the 4th of 14 participants and restarted: the 3 done were skipped, only the 4th was redone. Files go to `$HABS_WORK` if set (a folder the platform keeps between jobs, seen in the habs-hack source, not yet seen on a real job), else to `out_dir`. Not yet called from `process.py`, which runs D6.*
+- [~] (Volodya) **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
   **Done when:** we know how many 1-hour jobs the full dataset needs.
+  *Locally (laptop CPU): 0.63 s per trial with a recording, median 60 s per participant, so about 64 min for discovery (6,066 trials with a recording: 2 jobs) and 4 h for all 22,931 (5 jobs). The 10-participant GPU run is left.*
 - [ ] **Run on everything and check the result.**
   **Done when:** the table has a row for every labelled trial or a logged reason why not, the share of missing values per column is reported, and the features of P001 match those computed locally.
-- [ ] **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
+- [~] (Volodya) **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
   **Done when:** someone who did not write the job can use the table without asking questions.
+  *Written: `reports/feature_table_dictionary.md`. Waiting for a reader.*
 
 ## 6. Baselines and evaluation rules (before any real experiment)
 
@@ -252,18 +256,21 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 
 - [~] (Volodya) **[Must] Agree on the table's columns and file format first, then ship a 10-participant version by 21 Nov**, even with some placeholder columns. Everyone builds their analysis against it while the full table is computed. Pick the 10 from discovery participants only.
   **Done when:** the small table and its data dictionary are in the repo, and one person other than the author has loaded it.
-- [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
+  *Built 22 Nov on 14 discovery participants (the 10 of `split_files/ten_participants.csv`, from `python -m section5.pick_ten`, plus 4 already on disk): 1,088 trials, 932 with a recording, 9 MB. The table is data, so it is not committed: rebuild it with `python feature_table.py ./data ./data/features`, or ask Volodya for the files. Waiting for one person to load it.*
+- [~] (Volodya) **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
   - heart rate (from beat-to-beat intervals, interpolated);
   - breathing rate and breathing depth;
   - skin conductance, both the slow level and the fast part (for instance after removing the slow trend);
   - EEG power in theta (4–7 Hz), alpha (8–12 Hz) and beta (13–30 Hz), averaged over about 6 regions (frontal, central, temporal left/right, parietal, occipital). No gamma: the data are filtered below 48 Hz.
   Rough size: 27,000 trials × 100 time points × about 25 curves in 32-bit numbers ≈ 270 MB. Reduce to 2 points per second if too large to retrieve.
   **Done when:** the size is confirmed on 10 participants, and the curves of P001 look like the plots of section 4.
-- [ ] **[Must] Window summaries per channel for EEG** (62 channels × 3 bands × 3 windows: before, early 1–3 s, late 3–10 s), for the decoding models.
+  *All 23 curves are in the table; size confirmed (11.5 kB per trial in 32-bit, 264 MB for every trial with a recording). P001 is a confirmation participant, so P159 replaces it: `figures/feature_table_P159.png`. Left: compare with the section 4 plots, which do not exist yet.*
+- [x] (Volodya, 22 Nov) **[Must] Window summaries per channel for EEG** (62 channels × 3 bands × 3 windows: before, early 1–3 s, late 3–10 s), for the decoding models.
   **Done when:** columns are in the data dictionary.
-- [ ] **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
+- [~] (Volodya) **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
   **Done when:** every analysis states how many trials it dropped and why.
-- [ ] **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
+  *Columns in the table (7, see the dictionary). The EEG threshold waits for section 4. Left: each analysis reports its drops.*
+- [x] (Volodya, 22 Nov) **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
   **Done when:** the column is in the table and the data dictionary.
 - [x] (Volodya, 22 Nov) **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
   **Done when:** one table; if cohorts differ, the common grid is adapted and the choice is written down.
