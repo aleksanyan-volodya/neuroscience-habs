@@ -29,6 +29,13 @@ def eeg_channels(bdf_path):
     ]
 
 
+def sample_rates(bdf_path, channels):
+    """Sampling rate of each channel, as {name: Hz}. cut() reads only SFREQ channels."""
+    with pyedflib.EdfReader(str(bdf_path), annotations_mode=pyedflib.DO_NOT_READ_ANNOTATIONS) as reader:
+        labels = reader.getSignalLabels()
+        return {name: reader.getSampleFrequency(labels.index(name)) for name in channels}
+
+
 def cut(bdf_path, channels, start_s, end_s):
     """Signals of `channels` from start_s to end_s (seconds in the file), at 1 kHz.
 

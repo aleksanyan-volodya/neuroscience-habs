@@ -25,7 +25,7 @@ import pandas as pd
 from scipy import signal
 from scipy.ndimage import median_filter
 
-from epochs import SFREQ, TARGET_HZ, cut, downsample, eeg_channels
+from epochs import SFREQ, TARGET_HZ, cut, downsample, eeg_channels, sample_rates
 from trials import load_events, load_trials
 
 # Expected: windows outside the file or past the next video are all NaN.
@@ -270,13 +270,22 @@ def participant_table(data_dir, trials):
     """Feature rows of one participant's trials (all of them; NaN features without a recording)."""
     trials = trials.merge(neighbours(data_dir, trials["participant_id"].iloc[0]),
                           on=["participant_id", "recording_day", "start_marker", "video"], how="left")
-    rows = []
+    rows, off_rate = [], {}  # off_rate: file -> channels not at SFREQ, checked once per file
     for _, trial in trials.iterrows():
         row = {c: trial[c] for c in ID_COLUMNS}
         bdf = Path(data_dir) / str(trial["file"])
         if trial["has_recording"] and bdf.is_file():
-            row.update(trial_features(bdf, eeg_channels(bdf), trial["onset_s"],
-                                      trial["prev_end_rel_s"], trial["next_onset_rel_s"]))
+            names = eeg_channels(bdf)
+            if bdf not in off_rate:
+                rates = sample_rates(bdf, names + ["ECG", "Resp", "GSR"])
+                off_rate[bdf] = {c: hz for c, hz in rates.items() if hz != SFREQ}
+                if off_rate[bdf]:
+                    print(f"NOT {SFREQ} Hz, features left NaN: {bdf.name}: "
+                          f"{len(off_rate[bdf])} channels, rates {sorted(set(off_rate[bdf].values()))}", flush=True)
+            row["not_1khz"] = bool(off_rate[bdf])
+            if not off_rate[bdf]:
+                row.update(trial_features(bdf, names, trial["onset_s"],
+                                          trial["prev_end_rel_s"], trial["next_onset_rel_s"]))
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -342,7 +351,12 @@ def run(data_dir, out_dir):
 
 def load_feature_table(folder):
     """All per-participant files of a folder, as one table."""
-    return pd.concat([pd.read_csv(p) for p in sorted(Path(folder).glob("P*.csv.gz"))], ignore_index=True)
+    table = pd.concat([pd.read_csv(p) for p in sorted(Path(folder).glob("P*.csv.gz"))], ignore_index=True)
+    if "not_1khz" not in table:  # every file was built before the column existed
+        table = table.assign(not_1khz=pd.NA)
+    # Files built before 22 Nov evening have no not_1khz column: their recordings were all read at 1 kHz.
+    table.loc[table["has_recording"] & table["not_1khz"].isna(), "not_1khz"] = False
+    return table
 
 
 if __name__ == "__main__":  # python feature_table.py <data_dir> <out_dir>
