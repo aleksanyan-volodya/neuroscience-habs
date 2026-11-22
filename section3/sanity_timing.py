@@ -1,11 +1,15 @@
 """Timing sanity test: is there a visual response 80-250 ms after video onset?
 
 Run from the repo root:  python -m section3.sanity_timing
-Rule fixed before looking (19 Nov): P001 days 1-2, every video onset with a
-200 ms baseline in the file; EEG average-referenced, baseline -200-0 ms; mean of
-O1, O2, POz, PO7, PO8; sign-flip permutation over trials with the maximum |t|
-over 0-500 ms. Pass if some point in 80-250 ms has p < 0.05. Control: the same
-on random times between videos, which should not pass.
+Rule fixed before looking (19 Nov): every video onset with a 200 ms baseline in
+the file; EEG average-referenced, baseline -200-0 ms; mean of O1, O2, POz, PO7,
+PO8; sign-flip permutation over trials with the maximum |t| over 0-500 ms. Pass
+if some point in 80-250 ms has p < 0.05. Control: random times between videos.
+22 Nov, fixed before looking: the same rule on one discovery participant per
+cohort (downloaded files only), and on the video's END (its end marker in the
+BDF) as a second landmark. Early end response + late onset response = gradual
+start (fade-in); both late by the same amount = constant marker-to-screen delay.
+P001 (confirmation, no ratings used) is kept as the first run.
 """
 
 from pathlib import Path
@@ -20,9 +24,10 @@ import pandas as pd
 
 from epochs import SFREQ, cut, eeg_channels
 from labels import DATA_DIR
+from section3.check_trials import bdf_markers
 from trials import load_all_events
 
-PARTICIPANT = "P001"
+PARTICIPANTS = ["P001", "P117", "P159", "P314", "P351", "P368"]  # P001, then cohorts 1-5
 OCCIPITAL = ["O1", "O2", "POz", "PO7", "PO8"]
 BEFORE_S, AFTER_S = 0.2, 0.5
 WINDOW_MS = (80, 250)
@@ -31,17 +36,33 @@ SEED = 0
 ROOT = Path(__file__).parent.parent
 
 
-def onsets_and_controls(rng):
+def fits(times, length_s):
+    """The -200 to +500 ms window lies inside the file."""
+    return (times >= BEFORE_S) & (times + AFTER_S <= length_s)
+
+
+def onsets_and_controls(participant, rng):
     """Video onsets with room for the window, and one random time in each gap."""
     events = load_all_events()
-    events = events[events["participant_id"] == PARTICIPANT].sort_values(["file", "onset_s"])
-    fits = (events["onset_s"] >= BEFORE_S) & (events["onset_s"] + AFTER_S <= events["file_length_s"])
-    real = events.loc[fits, ["file", "onset_s"]]
+    local = events["file"].map(lambda f: (DATA_DIR / f).is_file())
+    events = events[(events["participant_id"] == participant) & local].sort_values(["file", "onset_s"])
+    real = events.loc[fits(events["onset_s"], events["file_length_s"]), ["file", "onset_s"]]
     gaps = events.assign(next_onset=events.groupby("file")["onset_s"].shift(-1)).dropna()
     low, high = gaps["onset_s"] + 12 + BEFORE_S, gaps["next_onset"] - 1 - AFTER_S
     keep = high > low  # 12 s: past the video (about 10.3 s) and its end
     fake = gaps.loc[keep, ["file"]].assign(onset_s=rng.uniform(low[keep], high[keep]))
-    return real, fake
+    return real, fake, events
+
+
+def video_ends(events):
+    """Time of each video's end marker (start marker + 1), read from the BDF."""
+    ends = []
+    for file, group in events.groupby("file"):
+        markers, _ = bdf_markers(DATA_DIR / file)
+        ends += [(file, markers[m + 1]) for m in group["start_marker"] if m + 1 in markers]
+    ends = pd.DataFrame(ends, columns=["file", "onset_s"])
+    length = events.groupby("file")["file_length_s"].first()
+    return ends[fits(ends["onset_s"], ends["file"].map(length))]
 
 
 def epochs(times):
@@ -89,19 +110,21 @@ def test(data, channels, rng):
     return curve, result
 
 
-def figure(real_curve, fake_curve, data, channels, peak_ms, path):
-    """Occipital curves (mean, 95% interval over trials) and the scalp map at the peak."""
+def figure(participant, curves, data, channels, peak_ms, path):
+    """Occipital curves (mean, 95% interval over trials) and the scalp map at the onset peak."""
     fig, (ax, ax_map) = plt.subplots(1, 2, figsize=(10, 4), width_ratios=[2, 1], facecolor="#fcfcfb")
-    ms = np.arange(real_curve.shape[1]) - round(BEFORE_S * SFREQ)
-    for curve, color, name in [(real_curve, "#2a78d6", "video onset"), (fake_curve, "#eb6834", "random time")]:
+    ms = np.arange(curves["video_onset"].shape[1]) - round(BEFORE_S * SFREQ)
+    colors = {"video_onset": "#2a78d6", "video_end": "#1baf7a", "random_time": "#eb6834"}
+    for name, curve in curves.items():
+        color, name = colors[name], name.replace("_", " ")
         mean, sem = curve.mean(axis=0), curve.std(axis=0, ddof=1) / np.sqrt(len(curve))
         ax.fill_between(ms, mean - 1.96 * sem, mean + 1.96 * sem, color=color, alpha=0.2, lw=0)
         ax.plot(ms, mean, color=color, lw=2, label=f"{name} (n={len(curve)})")
         ax.annotate(name, (ms[-1], mean[-1]), xytext=(4, 0), textcoords="offset points", va="center", fontsize=9)
     ax.axvspan(*WINDOW_MS, color="#e6e5e0", zorder=0)
     ax.axvline(0, color="#7a7974", lw=1)
-    ax.set(xlabel="time from onset (ms)", ylabel="occipital EEG (µV)", facecolor="#fcfcfb",
-           title=f"{PARTICIPANT}: mean of {', '.join(OCCIPITAL)}")
+    ax.set(xlabel="time from the event (ms)", ylabel="occipital EEG (µV)", facecolor="#fcfcfb",
+           title=f"{participant}: mean of {', '.join(OCCIPITAL)}")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper left")
     info = mne.create_info(channels, SFREQ, "eeg")
@@ -115,18 +138,26 @@ def figure(real_curve, fake_curve, data, channels, peak_ms, path):
     fig.savefig(path, dpi=150)
 
 
+def run(participant):
+    """All three landmarks for one participant; saves its table and figure."""
+    rng = np.random.default_rng(SEED)  # same draws as the first P001 run
+    real, fake, events = onsets_and_controls(participant, rng)
+    curves, results, data = {}, {}, {}
+    for name, times in [("video_onset", real), ("random_time", fake), ("video_end", video_ends(events))]:
+        data[name], channels = epochs(times)
+        curves[name], results[name] = test(data[name], channels, rng)
+    table = pd.DataFrame(results)[["video_onset", "video_end", "random_time"]]
+    table.to_csv(ROOT / "results" / f"timing_sanity_{participant}.csv")
+    figure(participant, curves, data["video_onset"], channels, results["video_onset"]["peak_ms"],
+           ROOT / "figures" / f"timing_sanity_{participant}.png")
+    return table
+
+
 def main():
-    rng = np.random.default_rng(SEED)
-    real, fake = onsets_and_controls(rng)
-    real_data, channels = epochs(real)
-    fake_data, _ = epochs(fake)
-    real_curve, real_result = test(real_data, channels, rng)
-    fake_curve, fake_result = test(fake_data, channels, rng)
-    table = pd.DataFrame({"video_onset": real_result, "random_time": fake_result})
-    table.to_csv(ROOT / "results" / f"timing_sanity_{PARTICIPANT}.csv")
-    figure(real_curve, fake_curve, real_data, channels, real_result["peak_ms"],
-           ROOT / "figures" / f"timing_sanity_{PARTICIPANT}.png")
-    print(table.to_string())
+    tables = {p: run(p) for p in PARTICIPANTS}
+    summary = pd.concat(tables, names=["participant", "measure"]).unstack("measure")
+    summary.to_csv(ROOT / "results" / "timing_sanity_summary.csv")
+    print(summary.T.to_string())
 
 
 if __name__ == "__main__":
