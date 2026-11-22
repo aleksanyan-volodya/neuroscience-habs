@@ -132,8 +132,9 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 6. Baselines and evaluation rules (before any real experiment)
 
-- [ ] **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
+- [~] (Volodya) **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
   **Done when:** the file is committed and all four of us have read it.
+  *Written: `reports/evaluation_rules.md` (22 Nov), before any result on the main targets. Left to do: each of us reads it and adds their name here: Volodya · Clarisa · Ilyass · Selima.*
 - [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
 - [~] (Volodya) **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
@@ -204,39 +205,44 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 - [x] (Volodya, 19 Nov) **[Must] Split the videos into fixed folds too**, once, with a fixed seed (5 folds over the 252 videos), saved as a CSV next to the participant split. Spread the 9 neutral videos that everyone sees over the folds, so that no fold is mostly neutral. Needed for every "unseen video" result in step B.
   **Done when:** the CSV is committed, every video is in exactly one fold, and each fold has 1–2 neutral videos.
   *Changed 19 Nov: the 252 videos are 84 themes × 3 clips (e.g. `chaise_1/2/3`), so folds keep a theme's 3 clips together; otherwise an "unseen" video has its siblings in training. As a result, the 3 neutral themes sit in 3 folds (3 clips each) and 2 folds have none; no fold is close to mostly neutral (3 of about 50 videos). `split_files/video_folds.csv`.*
-- [ ] **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
+- [x] (Volodya, 22 Nov) **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
   **Done when:** written in the evaluation rules (section 6).
+  *In `reports/evaluation_rules.md`, part 4.*
 - [x] (Volodya, 19 Nov) **[Must] Protect the confirmation group.** One keeper for the confirmation run (Volodya). The shared loader returns discovery participants by default; confirmation needs an explicit argument, and the freeze commit must exist before it is used.
   **Done when:** a test shows the default loader never returns a confirmation participant.
   *`load_trials()` returns discovery by default; `load_trials("confirmation")` raises until `reports/frozen_choices.md` exists. `match_trials()` (all participants) is only for data checks without ratings. `load_labels()` still returns everyone, for section 2.*
 - [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF.
   **Done when:** the file is committed before the first confirmation run, and git history proves the order.
-- [ ] **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
+- [x] (Volodya, 22 Nov) **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
   A: each signal's score is above chance on unseen participants (4 tests, one per signal);
   B: physiology predicts the crowd rating on unseen videos;
   B: physiology predicts the personal deviation;
   C: all signals together beat the best single signal.
   Holm correction over these 7. Everything else (valence, timing, personalisation, ...) is labelled "exploratory" in the PDF.
   **Done when:** the list is in the evaluation rules file of section 6.
+  *In `reports/evaluation_rules.md`, part 6 (metric: within-participant correlation; C tested on the participant-resampled difference).*
 - [~] (Volodya) **[Must] Two metrics for every prediction, always both.**
   (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
   (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they disagree, that is informative.
   **Done when:** one function returns both, with a participant-resampled interval.
-- [ ] **[Must] Standardising rules.**
+- [~] (Volodya) **[Must] Standardising rules.**
   *Features:* z-score inside each participant-day. This uses the whole session, including later trials, but no ratings, so it is allowed for unseen participants. Say so in Methods. (Not what a real-time system could do: see B6.)
   *Ratings:* the main target is arousal **z-scored per participant** (Selima's pooling decision, 17 Nov): it removes rating style and the whole-number scale of cohort 1. Raw ratings are the secondary analysis, and B6 uses raw ratings because rating style is what it calibrates. The within-participant correlation is the same for both.
   *Easy to confuse:* the *deviation* target removes the video's mean; *per-participant z-scoring* removes the person's mean and spread; *double centring* (B5) removes both.
   **Done when:** written in the evaluation rules; both variants exist for the baseline table.
-- [ ] **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
+  *Rules written in `reports/evaluation_rules.md`, parts 2-3. Left: both variants in the baseline table (section 6, trivial baselines).*
+- [~] (Volodya) **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
   **Done when:** written in the evaluation rules, and A3 shows both versions.
+  *Rule written in `reports/evaluation_rules.md`, part 3. Left: A3 (Clarisa) shows both versions.*
 - [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
   (a) Shuffle ratings within participant.
   (b) Predict the rating from the seconds *before* the video only.
   (c) Predict the rating of trial *n* from the signals of trial *n+1*.
   (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain. Cohort 1 has no `video_presentation_order`: use the order of onsets.
   **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
-- [ ] **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
+- [x] (Volodya, 22 Nov) **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
   **Done when:** the decision is written in the evaluation rules.
+  *In `reports/evaluation_rules.md`, part 1: kept everywhere, spread over the folds, never a test fold alone.*
 - [ ] **[Should] Leave one cohort out** (cohorts 1–4 as test folds). No longer needed against duplicate people (there are none), but it tells whether results hold across protocols, e.g. the whole-number ratings of cohort 1.
   **Done when:** the main results have a leave-one-cohort-out version in a supplementary table.
 - [ ] **[Should] One "confounds" paragraph kept up to date** in `reports/`: drift over the session, carry-over from the previous video, movement during the rating period (after 10 s), cohort protocol differences, muscle activity in edge EEG channels, onset response and other stimulus effects (brightness, sound) in EEG, videos chosen from each participant's preferences.
@@ -259,8 +265,9 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   **Done when:** every analysis states how many trials it dropped and why.
 - [ ] **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
   **Done when:** the column is in the table and the data dictionary.
-- [ ] **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
+- [x] (Volodya, 22 Nov) **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
   **Done when:** one table; if cohorts differ, the common grid is adapted and the choice is written down.
+  *`results/cohort_timing.csv` (`python -m section3.cohort_timing`, discovery). Video duration is the same in every cohort (median 10.24-10.36 s), but cohort 1's videos come closer together (onset to next onset: median 18.2 s, against 24-33 s): 74% of cohort 1 trials reach the next video before +20 s. Choice: keep the -5 to +20 s grid, set the points after the next video's onset to NaN (as planned) and also those before the previous video's end (2% of cohort 1 trials). The time between video end and first rating is not in the data. See `reports/2026-11-22_cohort_timing.md`.*
 
 ### 10.3 Step A: Do the signals respond, when, and what do they carry?
 
