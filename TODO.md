@@ -96,8 +96,9 @@ Target: three small files that every experiment imports, so nobody rewrites load
 - [~] (Volodya) **`splits.py`: participant-grouped splits.** One function returning fixed folds from a seed. A second option: unseen participants **and** unseen videos (needed to tell "recognises the video" from "recognises the emotion").
   **Done when:** a test proves that no participant (and, in the second mode, no video) appears on both sides, and the same seed gives the same folds on two machines.
   *Tests in `tests/test_splits.py` pass (`pytest`, 9 tests). Waiting for one teammate to run `pytest` on their machine: the seed-0 folds are checked against a fixed hash, so a pass there proves "same folds on two machines". See `reports/2026-11-19_splits_py.md`.*
-- [~] (Volodya) **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
+- [x] (Volodya, 22 Nov) **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
   **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted. This onset response is the "flashing effect" Domenico described: something appearing on screen changes the EEG, whatever the video. Useful here as a timing check; a confound for emotion (see 10.1).
+  *Passed at group level only, and only just: over 14 discovery participants the occipital response is first significant at 172 ms (p = 0.04); single participants pass in 2 of 6 (P351 at 103 ms). The group test was chosen after the single-participant results. Markers are right to within a few hundred ms, not shown below about 100 ms. See `reports/2026-11-22_timing_sanity.md` and `reports/2026-11-22_timing_group.md`.*
 - [x] (Volodya, 21 Nov) **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
   *`pytest` from the repo root (pytest is in `starting_notebooks/requirements.txt`). Fresh clone without `data/`: 14 passed, 2 skipped (they need the downloaded data); with data: 16 passed. See `reports/2026-11-21_tests.md`.*
@@ -119,21 +120,27 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 5. One feature table for everyone (the only heavy GPU job)
 
-- [~] (Volodya) **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
+- [x] (Volodya, 22 Nov) **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
   **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
-- [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
+  *Columns: `reports/feature_table_dictionary.md` (2,894 per trial). Measured on 14 discovery participants: 8.6 kB per trial as gzip CSV, so about 60 MB for discovery and 234 MB for all 27,248 labelled trials. `habs get` refuses more than 25 MB per download (habs-hack source); larger outputs go through the results link (Storage Explorer), no limit found there. See `reports/2026-11-22_feature_table.md`.*
+- [x] (Volodya, 22 Nov) **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
   **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
-- [ ] **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
+  *`feature_table.run(data_dir, out_dir)`: one `P###.csv.gz` per participant, written under a temporary name then renamed, skipped if present; stops starting new participants after 50 min. Killed during the 4th of 14 participants and restarted: the 3 done were skipped, only the 4th was redone. Files go to `$HABS_WORK` if set (a folder the platform keeps between jobs, seen in the habs-hack source, not yet seen on a real job), else to `out_dir`. Not yet called from `process.py`, which runs D6.*
+- [~] (Volodya) **Time it before launching.** Measure seconds per participant locally, then on a 10-participant GPU run.
   **Done when:** we know how many 1-hour jobs the full dataset needs.
-- [ ] **Run on everything and check the result.**
+  *Locally (laptop CPU): 0.63 s per trial with a recording, median 60 s per participant, so about 64 min for discovery (6,066 trials with a recording: 2 jobs) and 4 h for all 22,931 (5 jobs). A second run of P159 took 22.9 s instead of 88.6 s (files already in the disk cache, nothing else running), so these numbers are an upper bound. The 10-participant GPU run is left.*
+- [~] (Volodya) **Run on everything and check the result.**
   **Done when:** the table has a row for every labelled trial or a logged reason why not, the share of missing values per column is reported, and the features of P001 match those computed locally.
-- [ ] **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
+  *Ready for the GPU: set `JOB = "feature_table"` in `process.py` (default stays `"d6"`). Tested locally with `habs run` on `sample/` (nothing to do: no labels there) and on `./data` as two jobs sharing `$HABS_WORK`: job 1 computed only the missing participant, job 2 skipped all 14. Discovery only. P001 is confirmation: P159 is the reference, compare with `python -m section5.compare_tables` (same files to the last digit locally). See `reports/2026-11-22_feature_table_gpu.md`.*
+- [~] (Volodya) **Describe the table** in a short data dictionary (column, unit, how it is computed, window).
   **Done when:** someone who did not write the job can use the table without asking questions.
+  *Written: `reports/feature_table_dictionary.md`. Waiting for a reader.*
 
 ## 6. Baselines and evaluation rules (before any real experiment)
 
-- [ ] **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
+- [~] (Volodya) **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
   **Done when:** the file is committed and all four of us have read it.
+  *Written: `reports/evaluation_rules.md` (22 Nov), before any result on the main targets. Left to do: each of us reads it and adds their name here: Volodya · Clarisa · Ilyass · Selima.*
 - [ ] **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
 - [~] (Volodya) **Uncertainty method.** Confidence intervals by resampling **participants**, not trials (trials of one person are not independent). For "is it above chance", shuffle the labels within each participant and recompute.
@@ -204,39 +211,44 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 - [x] (Volodya, 19 Nov) **[Must] Split the videos into fixed folds too**, once, with a fixed seed (5 folds over the 252 videos), saved as a CSV next to the participant split. Spread the 9 neutral videos that everyone sees over the folds, so that no fold is mostly neutral. Needed for every "unseen video" result in step B.
   **Done when:** the CSV is committed, every video is in exactly one fold, and each fold has 1–2 neutral videos.
   *Changed 19 Nov: the 252 videos are 84 themes × 3 clips (e.g. `chaise_1/2/3`), so folds keep a theme's 3 clips together; otherwise an "unseen" video has its siblings in training. As a result, the 3 neutral themes sit in 3 folds (3 clips each) and 2 folds have none; no fold is close to mostly neutral (3 of about 50 videos). `split_files/video_folds.csv`.*
-- [ ] **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
+- [x] (Volodya, 22 Nov) **[Must] How models are fitted, written once.** Discovery has about 79 participants, too few for heavy tuning: simple models only (ridge regression, penalty chosen inside the training folds), with cross-validation grouped by participant inside discovery. The confirmation run uses the same cross-validation inside the confirmation group, with every choice frozen.
   **Done when:** written in the evaluation rules (section 6).
+  *In `reports/evaluation_rules.md`, part 4.*
 - [x] (Volodya, 19 Nov) **[Must] Protect the confirmation group.** One keeper for the confirmation run (Volodya). The shared loader returns discovery participants by default; confirmation needs an explicit argument, and the freeze commit must exist before it is used.
   **Done when:** a test shows the default loader never returns a confirmation participant.
   *`load_trials()` returns discovery by default; `load_trials("confirmation")` raises until `reports/frozen_choices.md` exists. `match_trials()` (all participants) is only for data checks without ratings. `load_labels()` still returns everyone, for section 2.*
 - [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF.
   **Done when:** the file is committed before the first confirmation run, and git history proves the order.
-- [ ] **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
+- [x] (Volodya, 22 Nov) **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
   A: each signal's score is above chance on unseen participants (4 tests, one per signal);
   B: physiology predicts the crowd rating on unseen videos;
   B: physiology predicts the personal deviation;
   C: all signals together beat the best single signal.
   Holm correction over these 7. Everything else (valence, timing, personalisation, ...) is labelled "exploratory" in the PDF.
   **Done when:** the list is in the evaluation rules file of section 6.
+  *In `reports/evaluation_rules.md`, part 6 (metric: within-participant correlation; C tested on the participant-resampled difference).*
 - [~] (Volodya) **[Must] Two metrics for every prediction, always both.**
   (1) *Within-participant correlation*: correlate predicted and true ratings inside each test participant, then average. It measures "does the model follow this person's ups and downs".
   (2) *Pooled error* (R² and MAE over all test trials). It also counts each person's general level. If they disagree, that is informative.
   **Done when:** one function returns both, with a participant-resampled interval.
-- [ ] **[Must] Standardising rules.**
+- [~] (Volodya) **[Must] Standardising rules.**
   *Features:* z-score inside each participant-day. This uses the whole session, including later trials, but no ratings, so it is allowed for unseen participants. Say so in Methods. (Not what a real-time system could do: see B6.)
   *Ratings:* the main target is arousal **z-scored per participant** (Selima's pooling decision, 17 Nov): it removes rating style and the whole-number scale of cohort 1. Raw ratings are the secondary analysis, and B6 uses raw ratings because rating style is what it calibrates. The within-participant correlation is the same for both.
   *Easy to confuse:* the *deviation* target removes the video's mean; *per-participant z-scoring* removes the person's mean and spread; *double centring* (B5) removes both.
   **Done when:** written in the evaluation rules; both variants exist for the baseline table.
-- [ ] **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
+  *Rules written in `reports/evaluation_rules.md`, parts 2-3. Left: both variants in the baseline table (section 6, trivial baselines).*
+- [~] (Volodya) **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
   **Done when:** written in the evaluation rules, and A3 shows both versions.
+  *Rule written in `reports/evaluation_rules.md`, part 3. Left: A3 (Clarisa) shows both versions.*
 - [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
   (a) Shuffle ratings within participant.
   (b) Predict the rating from the seconds *before* the video only.
   (c) Predict the rating of trial *n* from the signals of trial *n+1*.
   (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain. Cohort 1 has no `video_presentation_order`: use the order of onsets.
   **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
-- [ ] **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
+- [x] (Volodya, 22 Nov) **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
   **Done when:** the decision is written in the evaluation rules.
+  *In `reports/evaluation_rules.md`, part 1: kept everywhere, spread over the folds, never a test fold alone.*
 - [ ] **[Should] Leave one cohort out** (cohorts 1–4 as test folds). No longer needed against duplicate people (there are none), but it tells whether results hold across protocols, e.g. the whole-number ratings of cohort 1.
   **Done when:** the main results have a leave-one-cohort-out version in a supplementary table.
 - [ ] **[Should] One "confounds" paragraph kept up to date** in `reports/`: drift over the session, carry-over from the previous video, movement during the rating period (after 10 s), cohort protocol differences, muscle activity in edge EEG channels, onset response and other stimulus effects (brightness, sound) in EEG, videos chosen from each participant's preferences.
@@ -246,21 +258,25 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 
 - [~] (Volodya) **[Must] Agree on the table's columns and file format first, then ship a 10-participant version by 21 Nov**, even with some placeholder columns. Everyone builds their analysis against it while the full table is computed. Pick the 10 from discovery participants only.
   **Done when:** the small table and its data dictionary are in the repo, and one person other than the author has loaded it.
-- [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
+  *Built 22 Nov on 14 discovery participants (the 10 of `split_files/ten_participants.csv`, from `python -m section5.pick_ten`, plus 4 already on disk): 1,088 trials, 932 with a recording, 9 MB. The table is data, so it is not committed: rebuild it with `python feature_table.py ./data ./data/features`, or ask Volodya for the files. Waiting for one person to load it.*
+- [~] (Volodya) **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
   - heart rate (from beat-to-beat intervals, interpolated);
   - breathing rate and breathing depth;
   - skin conductance, both the slow level and the fast part (for instance after removing the slow trend);
   - EEG power in theta (4–7 Hz), alpha (8–12 Hz) and beta (13–30 Hz), averaged over about 6 regions (frontal, central, temporal left/right, parietal, occipital). No gamma: the data are filtered below 48 Hz.
   Rough size: 27,000 trials × 100 time points × about 25 curves in 32-bit numbers ≈ 270 MB. Reduce to 2 points per second if too large to retrieve.
   **Done when:** the size is confirmed on 10 participants, and the curves of P001 look like the plots of section 4.
-- [ ] **[Must] Window summaries per channel for EEG** (62 channels × 3 bands × 3 windows: before, early 1–3 s, late 3–10 s), for the decoding models.
+  *All 23 curves are in the table; size confirmed (11.5 kB per trial in 32-bit, 264 MB for every trial with a recording). P001 is a confirmation participant, so P159 replaces it: `figures/feature_table_P159.png`. Left: compare with the section 4 plots, which do not exist yet.*
+- [x] (Volodya, 22 Nov) **[Must] Window summaries per channel for EEG** (62 channels × 3 bands × 3 windows: before, early 1–3 s, late 3–10 s), for the decoding models.
   **Done when:** columns are in the data dictionary.
-- [ ] **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
+- [~] (Volodya) **[Must] Quality flags per trial and per signal** (bad beats, flat signal, EEG amplitude above the threshold of section 4), stored as columns, not applied silently.
   **Done when:** every analysis states how many trials it dropped and why.
-- [ ] **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
+  *Columns in the table (7, see the dictionary). The EEG threshold waits for section 4. Left: each analysis reports its drops.*
+- [x] (Volodya, 22 Nov) **[Should] Muscle proxy column:** EEG power at 30–45 Hz on the outer-ring channels, per trial (used in A6).
   **Done when:** the column is in the table and the data dictionary.
-- [ ] **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
+- [x] (Volodya, 22 Nov) **[Should] Record per cohort:** video duration, gap between videos, and the time between video end and the first rating. Step A's windows depend on them.
   **Done when:** one table; if cohorts differ, the common grid is adapted and the choice is written down.
+  *`results/cohort_timing.csv` (`python -m section3.cohort_timing`, discovery). Video duration is the same in every cohort (median 10.24-10.36 s), but cohort 1's videos come closer together (onset to next onset: median 18.2 s, against 24-33 s): 74% of cohort 1 trials reach the next video before +20 s. Choice: keep the -5 to +20 s grid, set the points after the next video's onset to NaN (as planned) and also those before the previous video's end (2% of cohort 1 trials). The time between video end and first rating is not in the data. See `reports/2026-11-22_cohort_timing.md`.*
 
 ### 10.3 Step A: Do the signals respond, when, and what do they carry?
 

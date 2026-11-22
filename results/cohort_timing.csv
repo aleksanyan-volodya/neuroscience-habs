@@ -1,0 +1,6 @@
+cohort,participants,sessions,videos_per_session_median,onset_to_next_median_s,onset_to_next_p05_s,onset_to_next_min_s,share_next_onset_before_20_s,share_baseline_inside_previous_video,duration_files,duration_median_s,duration_min_s,duration_max_s
+1,26,35,72.0,18.198,15.753,13.512,0.741,0.021,1,10.263,9.103,10.343
+2,29,54,54.0,24.258,19.026,14.672,0.111,0.0,1,10.251,8.956,10.278
+3,8,21,36.0,25.883,18.898,14.753,0.124,0.001,1,10.355,7.789,10.41
+4,13,26,53.0,26.542,20.503,17.446,0.027,0.0,1,10.34,7.724,10.413
+5,4,4,24.0,33.482,25.998,24.402,0.0,0.0,1,10.237,9.919,10.288

@@ -1,5 +1,10 @@
-"""The only file the platform calls: D6 feature table, then the models.
+"""The only file the platform calls. JOB picks what it runs:
 
+- "d6": the D6 feature table, then the models (below).
+- "feature_table": the shared feature table of TODO section 5 (feature_table.run;
+  columns in reports/feature_table_dictionary.md). Nothing below applies to it.
+
+D6:
 1. Runs d6_01_features.build_table on the discovery participants, one at a time.
 2. When every chosen participant is done, runs d6_02_models.run on the whole table:
    ridge on EEG, on physiology and on both (GroupKFold over participants).
@@ -51,6 +56,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participants  # noqa: E402
 from trials import match_trials  # noqa: E402
 
+JOB = "d6"  # "d6" or "feature_table" (see the top of this file)
 FIRST = 0  # index of the first participant (discovery, sorted by id)
 LIMIT = None  # how many participants this job processes; None = all 80 discovery participants.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
@@ -59,6 +65,10 @@ RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 
 def process(data_dir: Path, out_dir: Path) -> None:
     """Write the feature tables of the discovery participants into out_dir."""
+    if JOB == "feature_table":
+        from feature_table import run
+
+        return run(Path(data_dir), Path(out_dir))
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     per_participant = out_dir / "features"
