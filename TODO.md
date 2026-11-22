@@ -98,8 +98,9 @@ Target: three small files that every experiment imports, so nobody rewrites load
   *Tests in `tests/test_splits.py` pass (`pytest`, 9 tests). Waiting for one teammate to run `pytest` on their machine: the seed-0 folds are checked against a fixed hash, so a pass there proves "same folds on two machines". See `reports/2026-11-19_splits_py.md`.*
 - [~] (Volodya) **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
   **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted. This onset response is the "flashing effect" Domenico described: something appearing on screen changes the EEG, whatever the video. Useful here as a timing check; a confound for emotion (see 10.1).
-- [~] (Volodya) **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
+- [x] (Volodya, 21 Nov) **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
+  *`pytest` from the repo root (pytest is in `starting_notebooks/requirements.txt`). Fresh clone without `data/`: 14 passed, 2 skipped (they need the downloaded data); with data: 16 passed. See `reports/2026-11-21_tests.md`.*
 
 ## 4. Know each signal (one person per signal, 3-5 participants)
 
