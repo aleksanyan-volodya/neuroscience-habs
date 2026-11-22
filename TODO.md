@@ -98,8 +98,9 @@ Target: three small files that every experiment imports, so nobody rewrites load
   *Tests in `tests/test_splits.py` pass (`pytest`, 9 tests). Waiting for one teammate to run `pytest` on their machine: the seed-0 folds are checked against a fixed hash, so a pass there proves "same folds on two machines". See `reports/2026-11-19_splits_py.md`.*
 - [~] (Volodya) **Sanity test of the timing.** Average the EEG over all trials of one participant around video onset.
   **Done when:** a visual response appears in occipital channels within about 100-200 ms after onset. If it does not, our timing is wrong and nothing downstream can be trusted. This onset response is the "flashing effect" Domenico described: something appearing on screen changes the EEG, whatever the video. Useful here as a timing check; a confound for emotion (see 10.1).
-- [ ] **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
+- [x] (Volodya, 21 Nov) **Three tests, run with one command.** Trial count, no-leak split, epoch equality.
   **Done when:** `pytest` passes on a fresh clone with the sample data.
+  *`pytest` from the repo root (pytest is in `starting_notebooks/requirements.txt`). Fresh clone without `data/`: 14 passed, 2 skipped (they need the downloaded data); with data: 16 passed. See `reports/2026-11-21_tests.md`.*
 
 ## 4. Know each signal (one person per signal, 3-5 participants)
 
@@ -118,7 +119,7 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 5. One feature table for everyone (the only heavy GPU job)
 
-- [ ] **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
+- [~] (Volodya) **Decide the content.** Per trial: (1) the summary features from section 4 per window (before the video, early, late); (2) the time course of each signal on a coarse common grid (for example 4 points per second, from −5 s to +20 s around onset, cut at the next video); (3) quality flags per signal as columns, never applied silently. Estimate the size first (27,000 trials x 100 points x about 25 curves in 32-bit floats around 270 MB).
   **Done when:** the list of columns is written and the estimated size is below what we can retrieve from a job.
 - [ ] **Write the job as a loop that can resume.** Process one participant at a time, save one small file per participant, skip those already done. With a 1-hour limit and one job at a time, a job that restarts from zero will never finish.
   **Done when:** the job runs locally on 3 participants, and killing and restarting it loses at most one participant.
@@ -243,7 +244,7 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 
 ### 10.2 What the direction adds to the shared feature table (section 5)
 
-- [ ] **[Must] Agree on the table's columns and file format first, then ship a 10-participant version by 21 Nov**, even with some placeholder columns. Everyone builds their analysis against it while the full table is computed. Pick the 10 from discovery participants only.
+- [~] (Volodya) **[Must] Agree on the table's columns and file format first, then ship a 10-participant version by 21 Nov**, even with some placeholder columns. Everyone builds their analysis against it while the full table is computed. Pick the 10 from discovery participants only.
   **Done when:** the small table and its data dictionary are in the repo, and one person other than the author has loaded it.
 - [ ] **[Must] Time courses and not only one number per trial.** Per trial, on a common grid of 4 points per second from −5 s to +20 s around video onset (cut at the next video's onset if it comes earlier):
   - heart rate (from beat-to-beat intervals, interpolated);
