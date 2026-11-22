@@ -56,7 +56,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participants  # noqa: E402
 from trials import match_trials  # noqa: E402
 
-JOB = "d6"  # "d6" or "feature_table" (see the top of this file)
+JOB = "feature_table"  # "d6" or "feature_table" (see the top of this file)
 FIRST = 0  # index of the first participant (discovery, sorted by id)
 LIMIT = None  # how many participants this job processes; None = all 80 discovery participants.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
