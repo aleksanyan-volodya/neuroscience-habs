@@ -89,7 +89,7 @@ RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 # time to read 62 channels for every trial and about 0.5 GB while the job runs; needs pyriemann.
 COVARIANCES = True
 KEEP_COVARIANCES = False  # True: keep d6b_covariances.npy (about 0.5 GB) in out_dir after the models
-RUN_AB_MODELS = True  # False: skip the models of experiments A and B (steps 2 and 3), to save time
+RUN_AB_MODELS = False  # False: skip the models of experiments A and B (steps 2 and 3), to save time
 RUN_C = True  # experiment C (step 4); needs COVARIANCES = True
 N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix)
 
