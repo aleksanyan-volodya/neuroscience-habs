@@ -14,3 +14,6 @@ scipy==1.17.1
 # Added 21 Nov 2026: d6_02_models.py (the models step of process.py). Same version as
 # starting_notebooks/requirements.txt.
 scikit-learn==1.9.1
+# Added 23 Nov 2026: d6b_01_covariances.py and d6b_02_models.py (experiment B, Riemannian EEG).
+# Tested with the versions above (numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1).
+pyriemann==0.12
