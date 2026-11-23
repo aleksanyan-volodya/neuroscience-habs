@@ -5,7 +5,7 @@
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
 D6:
-1. Runs d6_01_features.build_table on the discovery participants, one at a time.
+1. Runs d6_01_features.build_table on the chosen participants (ALL_PARTICIPANTS), one at a time.
 2. When every chosen participant is done, runs d6_02_models.run on the whole table:
    ridge on EEG, on physiology and on both (GroupKFold over participants).
 
@@ -35,7 +35,9 @@ Why it is built like this:
 - A participant whose features/P###.csv already exists is skipped. This helps for a
   local run that restarts; a new platform job starts with an empty out_dir.
 
-Only discovery participants (split_files/participants.csv) are processed. Participants
+With ALL_PARTICIPANTS = True, every labelled participant of split_files/participants.csv
+is processed (exploratory run, see the constant below); with False, only the discovery
+participants. Participants
 whose PREPROCESSED folder is not in data_dir are skipped, so the same file runs on a
 laptop with a few participants and on the platform with all of them.
 
@@ -53,18 +55,23 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # our modules sit next to this file
 from d6_01_features import FEATURES, build_table  # noqa: E402
-from splits import participants  # noqa: E402
+from splits import participant_table, participants  # noqa: E402
 from trials import match_trials  # noqa: E402
 
-JOB = "feature_table"  # "d6" or "feature_table" (see the top of this file)
-FIRST = 0  # index of the first participant (discovery, sorted by id)
-LIMIT = None  # how many participants this job processes; None = all 80 discovery participants.
+JOB = "d6"  # "d6" or "feature_table" (see the top of this file)
+# D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
+# (317), discovery and confirmation together; the choices are not frozen and the numbers must
+# be reported as exploratory. False: the 80 discovery participants only.
+# The confirmation lock of splits.participants() is not used by this switch.
+ALL_PARTICIPANTS = True
+FIRST = 0  # index of the first participant (sorted by id)
+LIMIT = None  # how many participants this job processes; None = all of the chosen group.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
 RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 
 
 def process(data_dir: Path, out_dir: Path) -> None:
-    """Write the feature tables of the discovery participants into out_dir."""
+    """Write the feature tables of the chosen participants into out_dir."""
     if JOB == "feature_table":
         from feature_table import run
 
@@ -74,11 +81,15 @@ def process(data_dir: Path, out_dir: Path) -> None:
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
-    present = [p for p in participants("discovery") if (data_dir / "PREPROCESSED" / p).is_dir()]
+    group = "labelled (all)" if ALL_PARTICIPANTS else "discovery"
+    ids = sorted(participant_table().index) if ALL_PARTICIPANTS else participants("discovery")
+    present = [p for p in ids if (data_dir / "PREPROCESSED" / p).is_dir()]
     chosen = present[FIRST : None if LIMIT is None else FIRST + LIMIT]
     if not chosen:
-        raise ValueError(f"No discovery participant in {data_dir / 'PREPROCESSED'} (FIRST={FIRST}).")
-    print(f"{len(present)} discovery participants found, {len(chosen)} chosen "
+        raise ValueError(f"No {group} participant in {data_dir / 'PREPROCESSED'} (FIRST={FIRST}).")
+    if ALL_PARTICIPANTS:
+        print("EXPLORATORY RUN: all labelled participants, choices not frozen.", flush=True)
+    print(f"{len(present)} {group} participants found, {len(chosen)} chosen "
           f"(FIRST={FIRST}, LIMIT={LIMIT}).", flush=True)
 
     trials = match_trials(data_dir)  # reads every metadata file once
