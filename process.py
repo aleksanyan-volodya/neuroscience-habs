@@ -3,6 +3,8 @@
 - "d6": the D6 feature table, then the models (below).
 - "labram_embeddings": one frozen-LaBraM embedding per labelled trial (d6_labram_embeddings.run;
   task T7). Nothing below applies to it. FIRST, LIMIT and TIME_BUDGET_S are used.
+- "labram_models": task T8 in one job: the D6 feature table (no covariances, no d6c models), then the
+  LaBraM embeddings, then d6l_models.run (ridge on the embeddings). See d6l_models.run_in_job.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
@@ -77,7 +79,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "labram_embeddings"  # "d6", "feature_table" or "labram_embeddings" (see the top of this file)
+JOB = "labram_models"  # "d6", "feature_table", "labram_embeddings" or "labram_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -157,6 +159,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
+    covariances = COVARIANCES and JOB != "labram_models"  # T8 does not need experiment B
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
@@ -188,7 +191,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
         else:
             try:
                 table = build_table(data_dir, [participant], trials=trials, skipped=skipped)
-                if COVARIANCES and len(table):
+                if covariances and len(table):
                     save_covariances(data_dir, table, trials, per_participant / f"{participant}_cov.npy")
                 table.to_csv(target, index=False)
                 row["rows"] = len(table)
@@ -222,7 +225,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
     if tables:
         pd.concat(tables, ignore_index=True).to_csv(out_dir / "d6_features.csv", index=False)
     covariances_file = None
-    if COVARIANCES and tables:
+    if covariances and tables:
         try:
             covariances_file = join_covariances(per_participant, [pid for pid, _ in with_rows], tables, out_dir)
         except Exception:  # the features are already saved: never lose them to a covariance error
@@ -248,6 +251,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         print(f"\nModels run WITHOUT {len(excluded)} participant(s):", flush=True)
         for participant, status in excluded:
             print(f"  {participant}: {status}", flush=True)
+    if JOB == "labram_models":
+        from d6l_models import run_in_job
+
+        return run_in_job(data_dir, out_dir, TIME_BUDGET_S - (time.time() - start))
     if RUN_AB_MODELS:
         try:
             from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
