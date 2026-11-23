@@ -11,6 +11,11 @@ D6:
 3. Experiment B (COVARIANCES = True): for every trial, the 62x62 covariance matrix of the EEG
    window (d6b_01_covariances.py), then d6b_02_models.run: the same models with the EEG as a
    Riemannian tangent-space vector instead of 5 band powers. Experiment A is not changed.
+4. Experiment C (RUN_C = True, needs the covariance matrices of step 3): d6c_models.run, the
+   models of A and B again with an inner GroupKFold for the ridge strength, one penalty per
+   block in the fusion, and the same trials and folds for A and B.
+   RUN_AB_MODELS = False skips the models of steps 2 and 3 (the features and matrices are
+   still computed); their results of 23 Nov 2026 are in the project documents.
 
 It writes into out_dir:
 
@@ -22,8 +27,9 @@ It writes into out_dir:
     d6_results.csv, d6_predictions.csv, d6_folds.csv   the models (step 2)
     d6b_covariances_index.csv   the trial keys of the covariance matrices (step 3)
     d6b_results.csv, d6b_predictions.csv, d6b_folds.csv   the models of experiment B (step 3)
+    d6c_results.csv, d6c_predictions.csv, d6c_folds.csv   the models of experiment C (step 4)
     d6b_covariances.npy   the matrices (about 0.5 GB), kept only if KEEP_COVARIANCES is True
-                        or if the models of experiment B failed
+                        or if the models of experiment B or C failed
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -83,6 +89,8 @@ RUN_MODELS = True  # step 2; needs at least 5 participants with trials
 # time to read 62 channels for every trial and about 0.5 GB while the job runs; needs pyriemann.
 COVARIANCES = True
 KEEP_COVARIANCES = False  # True: keep d6b_covariances.npy (about 0.5 GB) in out_dir after the models
+RUN_AB_MODELS = False  # False: skip the models of experiments A and B (steps 2 and 3), to save time
+RUN_C = True  # experiment C (step 4); needs COVARIANCES = True
 N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix)
 
 
@@ -234,24 +242,33 @@ def process(data_dir: Path, out_dir: Path) -> None:
         print(f"\nModels run WITHOUT {len(excluded)} participant(s):", flush=True)
         for participant, status in excluded:
             print(f"  {participant}: {status}", flush=True)
-    try:
-        from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
-
-        print("\n=== Models ===", flush=True)
-        run_models(out_dir / "d6_features.csv", out_dir)
-    except Exception:  # the features are already saved: never lose them to a model error
-        traceback.print_exc()
-        print("The models failed. The features are kept.", flush=True)
-
-    if covariances_file is not None:  # experiment B, after experiment A
+    if RUN_AB_MODELS:
         try:
-            from d6b_02_models import run as run_models_b  # needs pyriemann (requirements.txt)
+            from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
 
-            print("\n=== Experiment B models ===", flush=True)
-            run_models_b(out_dir / "d6_features.csv", covariances_file, out_dir)
-            if not KEEP_COVARIANCES:  # about 0.5 GB: the job recomputes it, and a big out_dir is a risk
-                covariances_file.unlink()
-                print(f"{covariances_file.name} deleted (KEEP_COVARIANCES = False).", flush=True)
-        except (Exception, SystemExit):  # SystemExit: d6b_02_models stops itself if the files do not go together
+            print("\n=== Models ===", flush=True)
+            run_models(out_dir / "d6_features.csv", out_dir)
+        except Exception:  # the features are already saved: never lose them to a model error
             traceback.print_exc()
-            print("The experiment B models failed. The features and the covariance matrices are kept.", flush=True)
+            print("The models failed. The features are kept.", flush=True)
+
+    if covariances_file is None:
+        return
+    all_ok = True
+    steps = []
+    if RUN_AB_MODELS:
+        steps.append(("Experiment B models", "d6b_02_models"))  # after experiment A
+    if RUN_C:
+        steps.append(("Experiment C models", "d6c_models"))
+    for title, module in steps:
+        try:
+            run_step = __import__(module).run  # needs pyriemann (requirements.txt)
+            print(f"\n=== {title} ===", flush=True)
+            run_step(out_dir / "d6_features.csv", covariances_file, out_dir)
+        except (Exception, SystemExit):  # SystemExit: the script stops itself if the files do not go together
+            traceback.print_exc()
+            print(f"The {title.lower()} failed. The features and the covariance matrices are kept.", flush=True)
+            all_ok = False
+    if all_ok and not KEEP_COVARIANCES:  # about 0.5 GB: the job recomputes it, and a big out_dir is a risk
+        covariances_file.unlink()
+        print(f"{covariances_file.name} deleted (KEEP_COVARIANCES = False).", flush=True)
