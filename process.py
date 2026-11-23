@@ -1,6 +1,8 @@
 """The only file the platform calls. JOB picks what it runs:
 
 - "d6": the D6 feature table, then the models (below).
+- "labram_embeddings": one frozen-LaBraM embedding per labelled trial (d6_labram_embeddings.run;
+  task T7). Nothing below applies to it. FIRST, LIMIT and TIME_BUDGET_S are used.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
@@ -75,7 +77,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "d6"  # "d6" or "feature_table" (see the top of this file)
+JOB = "d6"  # "d6", "feature_table" or "labram_embeddings" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -149,6 +151,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from feature_table import run
 
         return run(Path(data_dir), Path(out_dir))
+    if JOB == "labram_embeddings":
+        from d6_labram_embeddings import run as run_embeddings
+
+        return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     per_participant = out_dir / "features"

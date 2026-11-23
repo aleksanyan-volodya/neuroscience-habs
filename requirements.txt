@@ -17,3 +17,6 @@ scikit-learn==1.9.1
 # Added 23 Nov 2026: d6b_01_covariances.py and d6b_02_models.py (experiment B, Riemannian EEG).
 # Tested with the versions above (numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1).
 pyriemann==0.12
+# Added 23 Nov 2026: d6_labram_embeddings.py (task T7, frozen LaBraM). Do NOT add torch or torchaudio here:
+# the image already has PyTorch. Tested locally with torch 2.11.0 and torchaudio 2.11.1 (CPU builds).
+braindecode[hub]==2.1.0
