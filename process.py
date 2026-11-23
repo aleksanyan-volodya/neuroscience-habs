@@ -8,6 +8,9 @@ D6:
 1. Runs d6_01_features.build_table on the chosen participants (ALL_PARTICIPANTS), one at a time.
 2. When every chosen participant is done, runs d6_02_models.run on the whole table:
    ridge on EEG, on physiology and on both (GroupKFold over participants).
+3. Experiment B (COVARIANCES = True): for every trial, the 62x62 covariance matrix of the EEG
+   window (d6b_01_covariances.py), then d6b_02_models.run: the same models with the EEG as a
+   Riemannian tangent-space vector instead of 5 band powers. Experiment A is not changed.
 
 It writes into out_dir:
 
@@ -17,6 +20,10 @@ It writes into out_dir:
     removed_sessions.csv  the sessions left out, with the reason (channel not at 1 kHz,
                         GSR flat or nearly constant)
     d6_results.csv, d6_predictions.csv, d6_folds.csv   the models (step 2)
+    d6b_covariances_index.csv   the trial keys of the covariance matrices (step 3)
+    d6b_results.csv, d6b_predictions.csv, d6b_folds.csv   the models of experiment B (step 3)
+    d6b_covariances.npy   the matrices (about 0.5 GB), kept only if KEEP_COVARIANCES is True
+                        or if the models of experiment B failed
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -34,6 +41,9 @@ Why it is built like this:
   removes the features.
 - A participant whose features/P###.csv already exists is skipped. This helps for a
   local run that restarts; a new platform job starts with an empty out_dir.
+  Such a participant has no covariance file: experiment B is then not run (a message says so).
+- An error in the covariances of one participant never removes his features: his matrices
+  stay NaN (a WARNING is printed) and his trials are dropped from experiment B only.
 
 With ALL_PARTICIPANTS = True, every labelled participant of split_files/participants.csv
 is processed (exploratory run, see the constant below); with False, only the discovery
@@ -51,12 +61,13 @@ import time
 import traceback
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # our modules sit next to this file
 from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
-from trials import match_trials  # noqa: E402
+from trials import KEY, match_trials  # noqa: E402
 
 JOB = "d6"  # "d6" or "feature_table" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
@@ -68,6 +79,60 @@ FIRST = 0  # index of the first participant (sorted by id)
 LIMIT = None  # how many participants this job processes; None = all of the chosen group.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
 RUN_MODELS = True  # step 2; needs at least 5 participants with trials
+# D6 only. True: experiment B too (62-channel covariance matrices, then their models). Adds the
+# time to read 62 channels for every trial and about 0.5 GB while the job runs; needs pyriemann.
+COVARIANCES = True
+KEEP_COVARIANCES = False  # True: keep d6b_covariances.npy (about 0.5 GB) in out_dir after the models
+N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix)
+
+
+def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
+    """Experiment B: save the covariance matrix of each trial of `table` (row i = row i of the table).
+
+    An error here must not remove the features of the participant: the matrices stay NaN.
+    """
+    try:
+        from d6b_01_covariances import build_covariances  # needs pyriemann (requirements.txt)
+
+        covs = build_covariances(data_dir, table, trials)
+    except Exception:
+        traceback.print_exc()
+        print(f"WARNING: no covariance matrix for this participant, {len(table)} trials stay NaN.", flush=True)
+        covs = np.full((len(table), N_CHANNELS, N_CHANNELS), np.nan)
+    np.save(path, covs)
+
+
+def join_covariances(per_participant: Path, ids: list, tables: list, out_dir: Path):
+    """Put the matrices of all participants in out_dir/d6b_covariances.npy, in the order of d6_features.csv.
+
+    Returns the path of the file, or None if experiment B cannot be run (a message says why).
+    The per-participant files are deleted once the joint file is written.
+    """
+    from d6b_01_covariances import index_path
+
+    paths = [per_participant / f"{pid}_cov.npy" for pid in ids]
+    missing = [path.name for path in paths if not path.is_file()]
+    if missing:
+        print(f"Experiment B not run: {len(missing)} participant(s) without a covariance file "
+              f"(for example {missing[:3]}).", flush=True)
+        return None
+    covs = np.empty((sum(len(t) for t in tables), N_CHANNELS, N_CHANNELS))
+    start = 0
+    for path, table in zip(paths, tables):
+        part = np.load(path)
+        if len(part) != len(table):
+            print(f"Experiment B not run: {path.name} has {len(part)} matrices for {len(table)} trials.", flush=True)
+            return None
+        covs[start : start + len(part)] = part
+        start += len(part)
+    target = out_dir / "d6b_covariances.npy"
+    np.save(target, covs)
+    pd.concat([t[KEY] for t in tables], ignore_index=True).to_csv(index_path(target), index=False)
+    for path in paths:
+        path.unlink()
+    done = int(np.isfinite(covs).all(axis=(1, 2)).sum())
+    print(f"Covariance matrices: {done} of {len(covs)} trials have one ({target.name}).", flush=True)
+    return target
 
 
 def process(data_dir: Path, out_dir: Path) -> None:
@@ -109,6 +174,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
         else:
             try:
                 table = build_table(data_dir, [participant], trials=trials, skipped=skipped)
+                if COVARIANCES and len(table):
+                    save_covariances(data_dir, table, trials, per_participant / f"{participant}_cov.npy")
                 table.to_csv(target, index=False)
                 row["rows"] = len(table)
                 if not len(table):
@@ -134,10 +201,20 @@ def process(data_dir: Path, out_dir: Path) -> None:
     # Only participants with at least one computed feature enter d6_features.csv (and the models).
     # A WARNING participant (BDF files missing) has rows full of NaN: it is left out.
     usable = {r["participant_id"] for r in progress if r["status"] in ("ok", "already done")}
-    tables = [pd.read_csv(per_participant / f"{pid}.csv") for pid in sorted(usable)]
-    tables = [t for t in tables if len(t)]
+    usable_ids = sorted(usable)
+    loaded = [(pid, pd.read_csv(per_participant / f"{pid}.csv")) for pid in usable_ids]
+    with_rows = [(pid, t) for pid, t in loaded if len(t)]
+    tables = [t for _, t in with_rows]
     if tables:
         pd.concat(tables, ignore_index=True).to_csv(out_dir / "d6_features.csv", index=False)
+    covariances_file = None
+    if COVARIANCES and tables:
+        try:
+            covariances_file = join_covariances(per_participant, [pid for pid, _ in with_rows], tables, out_dir)
+        except Exception:  # the features are already saved: never lose them to a covariance error
+            traceback.print_exc()
+            print("The covariance matrices could not be joined. Experiment B is not run. The features are kept.",
+                  flush=True)
     finished = [r["status"] in ("ok", "already done") or r["status"].startswith("no rows") for r in progress]
     done = sum(finished)
     problems = [r["participant_id"] for r in progress if r["status"].startswith(("error", "WARNING"))]
@@ -165,3 +242,16 @@ def process(data_dir: Path, out_dir: Path) -> None:
     except Exception:  # the features are already saved: never lose them to a model error
         traceback.print_exc()
         print("The models failed. The features are kept.", flush=True)
+
+    if covariances_file is not None:  # experiment B, after experiment A
+        try:
+            from d6b_02_models import run as run_models_b  # needs pyriemann (requirements.txt)
+
+            print("\n=== Experiment B models ===", flush=True)
+            run_models_b(out_dir / "d6_features.csv", covariances_file, out_dir)
+            if not KEEP_COVARIANCES:  # about 0.5 GB: the job recomputes it, and a big out_dir is a risk
+                covariances_file.unlink()
+                print(f"{covariances_file.name} deleted (KEEP_COVARIANCES = False).", flush=True)
+        except (Exception, SystemExit):  # SystemExit: d6b_02_models stops itself if the files do not go together
+            traceback.print_exc()
+            print("The experiment B models failed. The features and the covariance matrices are kept.", flush=True)
