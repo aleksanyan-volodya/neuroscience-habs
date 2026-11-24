@@ -8,6 +8,10 @@
 - "d6_residual": task T6 in one job: the D6 feature table and the covariance matrices, then the LaBraM
   embeddings, then d6r_models.run (ridge on arousal_z - video_mean, and Holm for 3 tests). See
   d6r_models.run_in_job. The big files are removed at the end so that `habs get` can work.
+- "e1_models": experiment E1 in one job: the D6 feature table (no covariances), then the 310 EEG band
+  powers of each trial (62 channels x 5 bands, d6e_features.py), then d6e1_models.run (ridge on the 310
+  numbers and on the 5 EEG features, two targets, video_mean). See d6e1_models.run_in_job. The big files
+  are removed at the end so that `habs get` can work.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
@@ -37,6 +41,9 @@ It writes into out_dir:
     d6c_results.csv, d6c_predictions.csv, d6c_folds.csv   the models of experiment C (step 4)
     d6b_covariances.npy   the matrices (about 0.5 GB), kept only if KEEP_COVARIANCES is True
                         or if the models of experiment B or C failed
+    d6e_eeg310.npy      (JOB "e1_models") the 310 z-scored EEG numbers of each trial, with d6e_eeg310_index.csv
+                        and d6e_eeg310_columns.csv; removed after the models unless KEEP_EEG310 is True
+    d6e1_results.csv, d6e1_comparisons.csv, d6e1_folds.csv, d6e1_predictions.csv   experiment E1
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -82,7 +89,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "d6_residual"  # "d6", "feature_table", "labram_embeddings", "labram_models" or "d6_residual" (see the top of this file)
+JOB = "e1_models"  # "d6", "feature_table", "labram_embeddings", "labram_models", "d6_residual" or "e1_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -99,6 +106,8 @@ KEEP_COVARIANCES = False  # True: keep d6b_covariances.npy (about 0.5 GB) in out
 RUN_AB_MODELS = False  # False: skip the models of experiments A and B (steps 2 and 3), to save time
 RUN_C = True  # experiment C (step 4); needs COVARIANCES = True
 N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix)
+N_EEG310 = 310  # JOB "e1_models": 62 channels x 5 bands per trial (d6e_features.py)
+KEEP_EEG310 = False  # True: keep d6e_eeg310.npy (40 to 70 MB) in out_dir after E1; then `habs get` may refuse the output
 
 
 def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
@@ -150,6 +159,59 @@ def join_covariances(per_participant: Path, ids: list, tables: list, out_dir: Pa
     return target
 
 
+def save_eeg310(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
+    """JOB "e1_models": the 310 z-scored EEG numbers of each trial of `table` (row i = row i of the table).
+
+    An error here must not remove the features of the participant: the numbers stay NaN.
+    """
+    try:
+        from d6e_features import build_features
+
+        values = build_features(data_dir, table, trials)
+    except Exception:
+        traceback.print_exc()
+        print(f"WARNING: no EEG band powers for this participant, {len(table)} trials stay NaN.", flush=True)
+        values = np.full((len(table), N_EEG310), np.nan)
+    np.save(path, values)
+
+
+def join_eeg310(per_participant: Path, ids: list, tables: list, out_dir: Path):
+    """Put the 310 numbers of all participants in out_dir/d6e_eeg310.npy, in the order of d6_features.csv.
+
+    Returns the path of the file, or None if E1 cannot be run (a message says why).
+    The per-participant files are deleted once the joint file is written.
+    """
+    from d6e_features import channel_names_read, column_names, columns_path, index_path
+
+    paths = [per_participant / f"{pid}_eeg310.npy" for pid in ids]
+    missing = [path.name for path in paths if not path.is_file()]
+    if missing:
+        print(f"E1 not run: {len(missing)} participant(s) without a file of 310 numbers "
+              f"(for example {missing[:3]}).", flush=True)
+        return None
+    values = np.empty((sum(len(t) for t in tables), N_EEG310))
+    start = 0
+    for path, table in zip(paths, tables):
+        part = np.load(path)
+        if part.shape != (len(table), N_EEG310):
+            print(f"E1 not run: {path.name} has shape {part.shape} for {len(table)} trials "
+                  f"(expected {(len(table), N_EEG310)}).", flush=True)
+            return None
+        values[start : start + len(part)] = part
+        start += len(part)
+    target = out_dir / "d6e_eeg310.npy"
+    np.save(target, values)
+    pd.concat([t[KEY] for t in tables], ignore_index=True).to_csv(index_path(target), index=False)
+    channels = channel_names_read()
+    if channels:
+        pd.Series(column_names(channels), name="column").to_csv(columns_path(target), index=False)
+    for path in paths:
+        path.unlink()
+    done = int(np.isfinite(values).any(axis=1).sum())
+    print(f"EEG band powers: {done} of {len(values)} trials have the 310 numbers ({target.name}).", flush=True)
+    return target
+
+
 def process(data_dir: Path, out_dir: Path) -> None:
     """Write the feature tables of the chosen participants into out_dir."""
     if JOB == "feature_table":
@@ -162,7 +224,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB != "labram_models"  # T8 does not need experiment B
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models")  # T8 and E1 do not need experiment B
+    eeg310 = JOB == "e1_models"
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
@@ -196,6 +259,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
                 table = build_table(data_dir, [participant], trials=trials, skipped=skipped)
                 if covariances and len(table):
                     save_covariances(data_dir, table, trials, per_participant / f"{participant}_cov.npy")
+                if eeg310 and len(table):
+                    save_eeg310(data_dir, table, trials, per_participant / f"{participant}_eeg310.npy")
                 table.to_csv(target, index=False)
                 row["rows"] = len(table)
                 if not len(table):
@@ -235,6 +300,13 @@ def process(data_dir: Path, out_dir: Path) -> None:
             traceback.print_exc()
             print("The covariance matrices could not be joined. Experiment B is not run. The features are kept.",
                   flush=True)
+    eeg310_file = None
+    if eeg310 and tables:
+        try:
+            eeg310_file = join_eeg310(per_participant, [pid for pid, _ in with_rows], tables, out_dir)
+        except Exception:  # the features are already saved: never lose them to an error here
+            traceback.print_exc()
+            print("The 310 numbers could not be joined. E1 is not run. The features are kept.", flush=True)
     finished = [r["status"] in ("ok", "already done") or r["status"].startswith("no rows") for r in progress]
     done = sum(finished)
     problems = [r["participant_id"] for r in progress if r["status"].startswith(("error", "WARNING"))]
@@ -262,6 +334,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6r_models import run_in_job as run_residual
 
         return run_residual(data_dir, out_dir, covariances_file, TIME_BUDGET_S - (time.time() - start))
+    if JOB == "e1_models":
+        from d6e1_models import run_in_job as run_e1
+
+        return run_e1(out_dir, eeg310_file, KEEP_EEG310)
     if RUN_AB_MODELS:
         try:
             from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
