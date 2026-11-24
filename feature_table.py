@@ -15,6 +15,7 @@ detection, GSR fast part, EEG thresholds, baseline window).
 """
 
 import os
+import shutil
 import time
 import traceback
 import warnings
@@ -314,7 +315,8 @@ def run(data_dir, out_dir):
     One participant at a time; a participant whose file exists is skipped, so a
     killed job loses at most the participant it was writing (the file is written
     under a temporary name and renamed when complete). Errors are logged in
-    progress.csv and the loop goes on.
+    progress.csv and the loop goes on. At the end, the files kept in $HABS_WORK
+    (all jobs so far) are copied to out_dir, where they can be downloaded.
     """
     start = time.time()
     if not (Path(data_dir) / "labels_train.csv").is_file():
@@ -324,7 +326,7 @@ def run(data_dir, out_dir):
     trials = load_trials(data_dir=data_dir)
     present = sorted(p for p in trials["participant_id"].unique() if has_all_files(data_dir, trials, p))
     print(f"{len(present)} discovery participants with all their files in {data_dir}; "
-          f"writing to {folder}", flush=True)
+          f"writing to {folder} ({len(list(folder.glob('P*.csv.gz')))} files already there)", flush=True)
     progress = []
     for participant in present:
         target = folder / f"{participant}.csv.gz"
@@ -347,6 +349,24 @@ def run(data_dir, out_dir):
         progress.append({"participant_id": participant, "status": status, "seconds": seconds})
         print(f"{participant}: {status} ({seconds} s)", flush=True)
     pd.DataFrame(progress).to_csv(Path(out_dir) / "feature_table_progress.csv", index=False)
+    copy_to_out(folder, out_dir)
+
+
+def copy_to_out(folder, out_dir):
+    """Copy every participant file of $HABS_WORK into out_dir/feature_table/.
+
+    `habs get` and the results link only show a job's out_dir, not $HABS_WORK.
+    Nothing to do when the files are already in out_dir (local runs).
+    """
+    target = Path(out_dir) / "feature_table"
+    if target.resolve() == folder.resolve():
+        return
+    target.mkdir(parents=True, exist_ok=True)
+    files = sorted(folder.glob("P*.csv.gz"))
+    for path in files:
+        shutil.copy2(path, target / path.name)
+    megabytes = sum(p.stat().st_size for p in files) / 1e6
+    print(f"copied {len(files)} participant files ({megabytes:.1f} MB) to {target}", flush=True)
 
 
 def load_feature_table(folder):
