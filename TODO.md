@@ -220,8 +220,9 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 - [x] (Volodya, 19 Nov) **[Must] Protect the confirmation group.** One keeper for the confirmation run (Volodya). The shared loader returns discovery participants by default; confirmation needs an explicit argument, and the freeze commit must exist before it is used.
   **Done when:** a test shows the default loader never returns a confirmation participant.
   *`load_trials()` returns discovery by default; `load_trials("confirmation")` raises until `reports/frozen_choices.md` exists. `match_trials()` (all participants) is only for data checks without ratings. `load_labels()` still returns everyone, for section 2.*
-- [ ] **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF.
+- [~] (Volodya) **[Must] Freeze file.** Before touching confirmation, write `reports/frozen_choices.md`: features, windows, models, metrics, the list of main tests. Commit it. The commit hash goes in the PDF.
   **Done when:** the file is committed before the first confirmation run, and git history proves the order.
+  *Draft: `reports/frozen_choices_draft.md` (25 Nov): rules copied from the evaluation rules, every open choice marked TO DECIDE (windows and columns per signal from A3, quality drops, the C combination), and the deviation of the all-participant runs to confirm with Ilyass. Renaming it to `frozen_choices.md` is the freeze: that name opens confirmation in `splits.py`.*
 - [x] (Volodya, 22 Nov) **[Must] Fix the main tests, and keep them few.** "Each signal responds to the video" is a sanity check that decides gate G1, not a main test. The main tests are the prediction claims, all on arousal (7):
   A: each signal's score is above chance on unseen participants (4 tests, one per signal);
   B: physiology predicts the crowd rating on unseen videos;
@@ -387,8 +388,9 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 ### 10.7 Confirmation run and figures
 
-- [ ] **[Must] Run the frozen analysis once on the confirmation participants (25–26 Nov, keeper: Volodya).** No changes afterwards. If something must change, it is reported as a deviation from the plan.
+- [~] (Volodya) **[Must] Run the frozen analysis once on the confirmation participants (25–26 Nov, keeper: Volodya).** No changes afterwards. If something must change, it is reported as a deviation from the plan.
   **Done when:** every main number in the PDF comes from confirmation, with the discovery number next to it in a supplementary table, and the 7 main tests are Holm-corrected.
+  *Prepared (25 Nov): `JOB = "feature_table_confirmation"` builds the confirmation feature table (same code, folder `feature_table_confirmation/`); refused until the freeze file exists (test `tests/test_feature_table.py`). About 16,900 trials with a recording, about 20 minutes of GPU. Left: the one script that runs the frozen analysis.*
 - [ ] **[Must] One script reproduces everything** (Domenico: the main goal). From the feature table to every figure and number of the PDF.
   **Done when:** the fresh-clone test of section 7 runs this script and gets the same figures.
 - [ ] **[Must] Four figures** (the PDF needs at least two): (1) response curves with timings (A1–A3); (2) ceilings and the target × situation grid (B2, B4); (3) personalisation curve (B6); (4) combinations and contributions (C2, C3; crowd against deviation if C6 is done). A fifth panel can summarise the gates.
