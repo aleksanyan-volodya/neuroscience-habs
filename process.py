@@ -10,8 +10,8 @@
   d6r_models.run_in_job. The big files are removed at the end so that `habs get` can work.
 - "e1_models": experiment E1 in one job: the D6 feature table (no covariances), then the 310 EEG band
   powers of each trial (62 channels x 5 bands, d6e_features.py), then d6e1_models.run (ridge on the 310
-  numbers and on the 5 EEG features, two targets, video_mean). See d6e1_models.run_in_job. The big files
-  are removed at the end so that `habs get` can work.
+  numbers, on the 5 EEG features, on physiology and on the fusions, two targets, video_mean). See
+  d6e1_models.run_in_job. The big files are removed at the end so that `habs get` can work.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 

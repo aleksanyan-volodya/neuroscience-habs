@@ -81,6 +81,7 @@ def test_e1_job_end_to_end(job, capsys):
     results = pd.read_csv(out_dir / "d6e1_results.csv").set_index(["target", "model"])["R2"]
     assert results["t2", "e1"] > 0.2
     assert abs(results["t2", "ref_eeg"]) < 0.05
+    assert {"physio", "ref_both_2", "e1_both_1", "e1_both_2"} <= set(results.loc["t2"].index)  # the fusions are in the job
     assert len(pd.read_csv(out_dir / "d6e1_predictions.csv")) == len(table)
 
 
