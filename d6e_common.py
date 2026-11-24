@@ -35,7 +35,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from d6_02_models import EEG, TARGET, interval, r2
+from d6_02_models import EEG, PHYSIO, TARGET, interval, r2
 from d6e_features import index_path
 from trials import KEY
 
@@ -51,7 +51,7 @@ def load(features_path, eeg310_path):
     Reads out/d6_features.csv (d6_01_features.py) and out/d6e_eeg310.npy (d6e_features.py).
     """
     table = pd.read_csv(features_path)
-    missing = [c for c in [TARGET_1, RAW_RATING, "in_file", "video", *KEY, *EEG] if c not in table.columns]
+    missing = [c for c in [TARGET_1, RAW_RATING, "in_file", "video", *KEY, *EEG, *PHYSIO] if c not in table.columns]
     if missing:
         sys.exit(f"Columns not found in {features_path}: {missing}. Run d6_01_features.py again.")
     values = np.load(eeg310_path)

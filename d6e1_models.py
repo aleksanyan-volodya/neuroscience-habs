@@ -1,29 +1,41 @@
-"""D6 experiment E1: ridge on the 310 EEG numbers (62 channels x 5 bands), on two targets.
+"""D6 experiment E1: ridge on the 310 EEG numbers (62 channels x 5 bands), alone and fused with physiology.
 
 Question of E1-E3: is the low R2 of the EEG due to its representation (5 features) or to the
 model (ridge)? E1 changes the representation and keeps the model: the same ridge as the earlier
 experiments, on the 310 numbers of d6e_features.py instead of the 5 EEG features of d6_01_features.py.
 E2 (kernel model) and E3 (XGBoost) will change the model on the same 310 numbers.
 
-Models, each fitted and scored on each target (t1 and t2, see d6e_common.py):
-    ref_eeg     Reference: the 5 EEG features of experiment A + ridge (a_eeg of experiment C)
-    e1          the 310 numbers + ridge
-    video_mean  control, no signal: mean target of the same video in the training trials
+The three blocks of the question (EEG, physiology, fusion) are all fitted here, on each target
+(t1 and t2, see d6e_common.py). They are the models of experiment C (d6c_models.py), with the 310 numbers:
+    ref_eeg      Reference: the 5 EEG features of experiment A + ridge (a_eeg of experiment C)
+    physio       the 5 physiology features + ridge (physio of experiment C)
+    ref_both_2   Reference: the 5 EEG features + physiology, one penalty per block (a_both_2 of experiment C)
+    e1           the 310 numbers + ridge
+    e1_both_1    the 310 numbers + physiology, one shared penalty
+    e1_both_2    the 310 numbers + physiology, one penalty per block
+    video_mean   control, no signal: mean target of the same video in the training trials
 
-Protocol (the one of d6c_models.py, without the physiology block):
+Protocol: exactly the one of d6c_models.py (its inner_search, choose and TwoBlockRidge are used as they are):
 - outer GroupKFold, 5 folds, groups = participants: a test fold holds participants the model never saw;
-- the ridge penalty is chosen by an INNER GroupKFold (5 folds) over the training participants,
-  on the same grid of 37 penalties (d6c_models.PENALTIES), the one with the smallest summed squared error;
+- the ridge penalties are chosen by an INNER GroupKFold (5 folds) over the training participants, on the
+  grid of 37 penalties (d6c_models.PENALTIES), the pair (or the single penalty) with the smallest summed
+  squared error; the fusion "_2" has one penalty per block, the fusion "_1" one shared penalty;
 - on each training set, NaN -> median, then mean and standard deviation of each column, from the training
   rows only (d6c_models.Prep); y is centred on its training mean; the intercept is not penalised;
 - nothing is adjusted on the test fold. The target t2 uses the training ratings only (d6e_common.target_t2);
 - R2 on all out-of-fold predictions together; 95 % interval: bootstrap over participants (2 000 draws).
 
-With the same trials and the same folds as experiment C, ref_eeg on t1 must give the R2 of a_eeg of
-d6c_results.csv (0.0029 in the job of 23 Nov 2026) [to check at the next job].
+Checks with the same trials and the same folds as experiment C (results of the jobs of 23 and 24 Nov 2026,
+target t1) [to check at the next job]: ref_eeg 0.0029, physio 0.0176, ref_both_2 0.0206, video_mean 0.3316.
+The first run of E1 (ridge on the 310 numbers only) gave e1 = 0.0093 on t1 and 0.0091 on t2.
 
-Descriptive only: R2 with its interval, and the difference e1 - ref_eeg with its interval. No p-value,
-no Holm (decided 24 Nov 2026). Status: EXPLORATORY.
+Descriptive only: R2 with its interval, and the differences below with their interval. No p-value,
+no Holm (decided 24 Nov 2026). Status: EXPLORATORY. The differences are:
+    e1 - ref_eeg            a richer EEG representation, alone
+    e1_both_2 - ref_both_2  a richer EEG representation, in the fusion
+    e1_both_2 - physio      does the 310-number EEG add to physiology?
+    e1_both_2 - e1          does physiology add to the 310-number EEG?
+    e1_both_2 - e1_both_1   one penalty per block against one shared penalty
 
 Limits (see d6e_features.py and d6e_common.py): the 310 numbers are z-scored within each participant over
 all his trials, those of the test fold included (no rating used); t1 uses the mean and standard deviation
@@ -45,51 +57,29 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
 
-from d6_02_models import EEG
-from d6c_models import INNER_FOLDS, JITTER, MIN_PARTICIPANTS, PENALTIES, Prep
+from d6_02_models import EEG, PHYSIO
+from d6c_models import (INNER_FOLDS, MIN_PARTICIPANTS, PENALTIES, TwoBlockRidge, choose, inner_search,
+                        penalty_columns)
 from d6e_common import (TARGET_KEYS, TARGET_LABELS, difference, fold_targets, load, score,
                         video_mean_prediction)
 
-MODELS = ["ref_eeg", "e1", "video_mean"]
-COMPARISONS = [("e1", "ref_eeg")]  # (model, reference), descriptive
-
-
-class OneBlockRidge:
-    """Ridge with one penalty, fitted once on a training set (x, y); then any penalty is cheap.
-
-    The columns are prepared by Prep (NaN -> median, mean, std of the training rows). Z'Z is split once
-    into eigenvalues and eigenvectors: beta(lam) = V diag(1 / (s + lam)) V' Z'yc.
-    A tiny JITTER (times the number of rows) is added to the diagonal, as in d6c_models.TwoBlockRidge.
-    """
-
-    def __init__(self, x, y):
-        self.prep = Prep(x)
-        z = self.prep(x)
-        self.y_mean = float(np.mean(y))
-        yc = np.asarray(y, dtype=float) - self.y_mean
-        self.jitter = JITTER * len(yc)
-        s, self.v = np.linalg.eigh(z.T @ z)
-        self.s = np.clip(s, 0.0, None)  # tiny negative values are rounding errors
-        self.u = self.v.T @ (z.T @ yc)
-
-    def predict(self, x, lam):
-        beta = self.v @ (self.u / (self.s + lam + self.jitter))
-        return self.y_mean + self.prep(x) @ beta
-
-    def sse_grid(self, x, y):
-        """Sum of squared errors on (x, y) for every penalty of PENALTIES."""
-        beta = self.u[:, None] / (self.s[:, None] + PENALTIES[None, :] + self.jitter)  # (p, n penalties), rotated
-        pred = self.y_mean + (self.prep(x) @ self.v) @ beta  # (rows, n penalties)
-        return np.sum((np.asarray(y, dtype=float)[:, None] - pred) ** 2, axis=0)
-
-
-def choose_penalty(x, y, groups):
-    """Penalty with the smallest validation error, summed over the inner GroupKFold."""
-    total = np.zeros(len(PENALTIES))
-    for fit_idx, val_idx in GroupKFold(n_splits=INNER_FOLDS).split(x, groups=groups):
-        assert set(groups[fit_idx]).isdisjoint(groups[val_idx])  # no participant in both
-        total += OneBlockRidge(x[fit_idx], y[fit_idx]).sse_grid(x[val_idx], y[val_idx])
-    return float(PENALTIES[np.argmin(total)])
+# (EEG block, name of the model, mode of TwoBlockRidge, key of d6c_models.choose)
+SPECS = [
+    ("ref", "ref_eeg", "eeg", "eeg"),
+    ("ref", "physio", "physio", "physio"),
+    ("ref", "ref_both_2", "both", "both_2"),
+    ("e1", "e1", "eeg", "eeg"),
+    ("e1", "e1_both_1", "both", "both_1"),
+    ("e1", "e1_both_2", "both", "both_2"),
+]
+MODELS = [name for _, name, _, _ in SPECS] + ["video_mean"]
+COMPARISONS = [  # (model, reference), descriptive
+    ("e1", "ref_eeg"),
+    ("e1_both_2", "ref_both_2"),
+    ("e1_both_2", "physio"),
+    ("e1_both_2", "e1"),
+    ("e1_both_2", "e1_both_1"),
+]
 
 
 def cross_validate(table, eeg310, n_folds):
@@ -100,7 +90,8 @@ def cross_validate(table, eeg310, n_folds):
     """
     groups = table["participant_id"].to_numpy()
     videos = table["video"].to_numpy()
-    inputs = {"ref_eeg": table[EEG].to_numpy(dtype=float), "e1": eeg310}
+    blocks = {"ref": table[EEG].to_numpy(dtype=float), "e1": eeg310}  # the two EEG blocks
+    xp = table[PHYSIO].to_numpy(dtype=float)  # the physiology block, the same for all fusions
     pred = {t: pd.DataFrame({"participant_id": groups, "y": np.nan, **{m: np.nan for m in MODELS}}) for t in TARGET_KEYS}
     folds = []
     for fold, (train_idx, test_idx) in enumerate(GroupKFold(n_splits=n_folds).split(table, groups=groups)):
@@ -113,10 +104,16 @@ def cross_validate(table, eeg310, n_folds):
             row = {"fold": fold, "target": t, "test_participants": ",".join(sorted(set(groups[test_idx]))),
                    "n_train": len(train_idx), "n_test": len(test_idx),
                    "t2_train_mean": t2_mean if t == "t2" else np.nan, "t2_train_std": t2_std if t == "t2" else np.nan}
-            for name, x in inputs.items():
-                lam = choose_penalty(x[train_idx], y_train, groups[train_idx])
-                pred[t].loc[test_idx, name] = OneBlockRidge(x[train_idx], y_train).predict(x[test_idx], lam)
-                row[f"lam_{name}"] = lam
+            for block, xe in blocks.items():
+                # one inner search gives the penalties of the three models of this block (and of physio)
+                chosen = choose(inner_search(xe[train_idx], xp[train_idx], y_train, groups[train_idx]))
+                ridge = TwoBlockRidge(xe[train_idx], xp[train_idx], y_train)
+                for spec_block, name, mode, key in SPECS:
+                    if spec_block != block:
+                        continue
+                    lam_e, lam_p = chosen[key]
+                    pred[t].loc[test_idx, name] = ridge.predict(xe[test_idx], xp[test_idx], mode, lam_e, lam_p)
+                    row.update(penalty_columns(name, lam_e, lam_p))
             pred[t].loc[test_idx, "video_mean"], row["video_known_share"] = video_mean_prediction(
                 videos[train_idx], y_train, videos[test_idx])
             row["seconds"] = round(time.time() - began, 1)
@@ -127,10 +124,12 @@ def cross_validate(table, eeg310, n_folds):
 
 def report(target, result, draws, fold_table):
     print(f"\n=== Target {target}: {TARGET_LABELS[target]} ===")
-    lam = fold_table.loc[fold_table["target"] == target, ["lam_ref_eeg", "lam_e1"]].to_numpy()
-    print("Penalties chosen by the inner folds, one row per fold:")
-    print(fold_table.loc[fold_table["target"] == target, ["fold", "n_test", "lam_ref_eeg", "lam_e1"]].to_string(index=False))
-    if np.any(np.isin(lam, [PENALTIES.min(), PENALTIES.max()])):
+    rows = fold_table[fold_table["target"] == target]
+    lam_columns = [c for c in fold_table.columns if c.startswith("lam_")]
+    print("Penalties chosen by the inner folds, one row per fold (lam_eeg_<model>, lam_physio_<model>):")
+    print(rows[["fold", "n_test", *lam_columns]].dropna(axis=1, how="all").round(1).to_string(index=False))
+    values = rows[lam_columns].to_numpy(dtype=float)
+    if np.any(np.isin(values[np.isfinite(values)], [PENALTIES.min(), PENALTIES.max()])):
         print(f"Note: a penalty is at the edge of the grid ({PENALTIES.min():g} or {PENALTIES.max():g}).")
     print("Out-of-fold results (R2 interval: 95 % bootstrap over participants):")
     print(result.round(4).to_string())
@@ -147,7 +146,8 @@ def run(features_path, eeg310_path, out_dir, folds=5, n_boot=2000, seed=0):
     if n_people < max(folds, MIN_PARTICIPANTS):
         raise ValueError(f"Only {n_people} participants for {folds} outer and {INNER_FOLDS} inner folds: too few.")
     print(f"{len(table)} trials, {n_people} participants, {folds} outer x {INNER_FOLDS} inner folds, "
-          f"{eeg310.shape[1]} numbers per trial, {len(PENALTIES)} penalties ({PENALTIES.min():g} to {PENALTIES.max():g})")
+          f"{eeg310.shape[1]} numbers per trial, {len(PENALTIES)} penalties per block "
+          f"({PENALTIES.min():g} to {PENALTIES.max():g})")
 
     pred, fold_table = cross_validate(table, eeg310, folds)
     results, comparisons = [], []
