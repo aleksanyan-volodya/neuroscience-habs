@@ -1,0 +1,15 @@
+participant_id,same_rows,only_in_a,only_in_b,same_nan,max_abs_difference
+P015,True,,,True,0.0
+P089,True,,,True,0.0
+P117,True,,,True,0.0
+P130,True,,,True,0.0
+P159,True,,,True,0.0
+P203,True,,,True,0.0
+P207,True,,,True,0.0
+P287,True,,,True,0.0
+P319,True,,,True,0.0
+P351,True,,,True,0.0
+P355,True,,,True,0.0
+P356,True,,,True,0.0
+P368,True,,,True,0.0
+P381,True,,,True,0.0
