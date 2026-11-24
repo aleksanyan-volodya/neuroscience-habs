@@ -7,6 +7,9 @@ the results link (the job's out_dir is what the link shows in Storage Explorer):
     export HABS_SAS='<results link>'
     python -m section5.download_table <job_id> data/features
 
+<job_id> is <team key>--<time stamp>, as `habs status` and the workflow log show it
+(the team key is also the container name in the link).
+
 Writes <dest>/feature_table/P###.csv.gz and <dest>/feature_table_progress.csv,
 the layout section5/check_feature_table.py reads. Existing files are overwritten.
 """

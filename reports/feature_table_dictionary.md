@@ -5,6 +5,7 @@ Built by `feature_table.py` (TODO 5 and 10.2). Version of 22 Nov 2026. Methods m
 ## Files and loading
 - One file per participant: `feature_table/P###.csv.gz` (gzip CSV, pandas reads it directly). Discovery participants only.
 - GPU build: `JOB = "feature_table"` in `process.py`; the files go to `$HABS_WORK/feature_table/` (kept between jobs) when the platform sets it, else to the job's `out_dir/feature_table/`; the first line of the job log says which. `feature_table_progress.csv` (time and status per participant) is always in `out_dir`.
+- **Get the discovery table (24 Nov, 80 participants, 59 MB):** `export HABS_SAS='<results link from the @HABS Bot DM>'`, then `python -m section5.download_table <job_id> data/features`, where `<job_id>` is `<team key>--20261124T223025-00d534` (the team key is the container name in the link). `habs get` refuses it (above 25 MB).
 - Local build: `python feature_table.py ./data ./data/features` writes `data/features/feature_table/` (git-ignored, never committed) and `data/features/feature_table_progress.csv`. Only participants with **all** their emotion-video BDF files in `data/` are built.
 - Load all files: `from feature_table import load_feature_table; t = load_feature_table("data/features/feature_table")`.
 - **No rating is in the table.** Join the ratings with `load_trials()` on `JOIN_KEY = ["participant_id", "start_marker", "video"]` (unique in discovery):
