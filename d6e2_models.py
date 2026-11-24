@@ -53,7 +53,7 @@ no Holm (decided 24 Nov 2026). Status: EXPLORATORY. The differences are:
 
 Limits (see d6e_features.py and d6e_common.py): the 310 numbers are z-scored within each participant over
 all his trials, those of the test fold included (no rating used); t1 uses the mean and standard deviation
-of all ratings of a participant; one person can have several participant ids. The grids are coarse (3 values
+of all ratings of a participant; one person can have several participant ids. The grids are coarse (5 values
 of s, 9 values of alpha): a choice at the edge of a grid is printed.
 
 Run from the repository root, after d6_01_features.py and d6e_features.py:
@@ -77,7 +77,7 @@ from d6c_models import INNER_FOLDS, MIN_PARTICIPANTS, PENALTIES, Prep, TwoBlockR
 from d6e1_models import clean
 from d6e_common import TARGET_KEYS, TARGET_LABELS, difference, fold_targets, load, score, video_mean_prediction
 
-GAMMA_SCALES = np.array([0.1, 0.3, 1.0])  # s: gamma = s / (number of columns of the block)
+GAMMA_SCALES = np.array([0.03, 0.1, 0.3, 1.0, 3.0])  # s: gamma = s / (number of columns of the block); 0.1 to 1 in the first job, widened because choices sat at the edges
 ALPHAS = np.logspace(-1, 3, 9)  # 0.1 to 1000, two values per decade
 DTYPE = torch.float64
 MODES = ("eeg", "physio", "both")

@@ -73,8 +73,9 @@ def test_grids_are_the_squared_errors_of_predict():
     y, y_v = rng.normal(size=(120, 2)), rng.normal(size=(15, 2))
     model = m.RbfModel(xe, xp, y)
     grids = model.sse_grids(xe_v, xp_v, y_v)
-    assert grids["eeg"].shape == (3, 9, 2) and grids["physio"].shape == (3, 9, 2) and grids["both"].shape == (3, 3, 9, 2)
-    for i, j, a in [(0, 0, 0), (1, 2, 4), (2, 1, 8)]:
+    n_s = len(m.GAMMA_SCALES)
+    assert grids["eeg"].shape == (n_s, 9, 2) and grids["physio"].shape == (n_s, 9, 2) and grids["both"].shape == (n_s, n_s, 9, 2)
+    for i, j, a in [(0, 0, 0), (1, 4, 4), (4, 1, 8)]:
         s_e, s_p, alpha = m.GAMMA_SCALES[i], m.GAMMA_SCALES[j], m.ALPHAS[a]
         for mode, cell in (("eeg", grids["eeg"][i, a]), ("physio", grids["physio"][j, a]), ("both", grids["both"][i, j, a])):
             err = ((y_v - model.predict(xe_v, xp_v, mode, s_e, s_p, alpha)) ** 2).sum(axis=0)
@@ -82,7 +83,8 @@ def test_grids_are_the_squared_errors_of_predict():
 
 
 def test_choose_takes_the_smallest_error_per_target():
-    grids = {"eeg": np.ones((3, 9, 2)), "physio": np.ones((3, 9, 2)), "both": np.ones((3, 3, 9, 2))}
+    n_s = len(m.GAMMA_SCALES)
+    grids = {"eeg": np.ones((n_s, 9, 2)), "physio": np.ones((n_s, 9, 2)), "both": np.ones((n_s, n_s, 9, 2))}
     grids["eeg"][1, 4, 0] = 0.0  # target 0
     grids["eeg"][2, 7, 1] = 0.0  # target 1
     grids["physio"][0, 2, 1] = 0.0
