@@ -20,3 +20,8 @@ pyriemann==0.12
 # Added 23 Nov 2026: d6_labram_embeddings.py (task T7, frozen LaBraM). Do NOT add torch or torchaudio here:
 # the image already has PyTorch. Tested locally with torch 2.11.0 and torchaudio 2.11.1 (CPU builds).
 braindecode[hub]==2.1.0
+# Added 24 Nov 2026: d6e3_models.py (experiment E3, XGBoost). The Linux wheel has the GPU algorithms
+# (device="cuda"), built with CUDA 13; it also installs nvidia-nccl-cu13. If the platform driver supports
+# CUDA 12 only, use xgboost-cu12==3.4.1 instead. Tested on CPU with numpy 2.4.6, pandas 3.0.1, scipy 1.17.1
+# and scikit-learn 1.9.1. Do NOT add torch here: the image already has PyTorch.
+xgboost==3.4.1
