@@ -11,6 +11,7 @@ Methods marked PLACEHOLDER wait for the section 4 reports (beat and breath
 detection, GSR fast part, EEG thresholds, baseline window).
 
     run(data_dir, out_dir)   one file per participant, skips those already written
+    run(data_dir, out_dir, "confirmation")   the same for confirmation, after the freeze
     python feature_table.py ./data ./data/features   the same, from a terminal
 """
 
@@ -64,6 +65,7 @@ FLAT_UV = 0.5  # an EEG channel with a std below this in pre..late is counted as
 BEAT_MIN_S, BEAT_MAX_S = 0.4, 1.5  # beat intervals outside 40-150 bpm count as bad
 BREATH_MIN_S = 2.0  # at most 30 breaths per minute
 GSR_TREND_S = 8.0  # PLACEHOLDER: width of the median filter that gives the slow level
+FOLDERS = {"discovery": "feature_table", "confirmation": "feature_table_confirmation"}
 TIME_BUDGET_S = 50 * 60  # stop starting new participants after this (1-hour jobs)
 
 
@@ -291,10 +293,10 @@ def participant_table(data_dir, trials):
     return pd.DataFrame(rows)
 
 
-def results_dir(out_dir):
+def results_dir(out_dir, name):
     """Where per-participant files go: $HABS_WORK (kept between GPU jobs) if set, else out_dir."""
     root = Path(os.environ["HABS_WORK"]) if os.environ.get("HABS_WORK") else Path(out_dir)
-    folder = root / "feature_table"
+    folder = root / name
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 
@@ -309,8 +311,11 @@ def has_all_files(data_dir, trials, participant):
     return all((Path(data_dir) / f).is_file() for f in files.unique())
 
 
-def run(data_dir, out_dir):
-    """Write feature_table/P###.csv.gz for every discovery participant with files in data_dir.
+def run(data_dir, out_dir, group="discovery"):
+    """Write <FOLDERS[group]>/P###.csv.gz for every participant of the group with files in data_dir.
+
+    group="confirmation" is refused by load_trials until reports/frozen_choices.md
+    exists (the freeze commit); its files go to a separate folder.
 
     One participant at a time; a participant whose file exists is skipped, so a
     killed job loses at most the participant it was writing (the file is written
@@ -322,10 +327,10 @@ def run(data_dir, out_dir):
     if not (Path(data_dir) / "labels_train.csv").is_file():
         print(f"No labels_train.csv in {data_dir}: nothing to do (sample/ has none).", flush=True)
         return
-    folder = results_dir(out_dir)
-    trials = load_trials(data_dir=data_dir)
+    trials = load_trials(group, data_dir=data_dir)  # confirmation: PermissionError before the freeze
+    folder = results_dir(out_dir, FOLDERS[group])
     present = sorted(p for p in trials["participant_id"].unique() if has_all_files(data_dir, trials, p))
-    print(f"{len(present)} discovery participants with all their files in {data_dir}; "
+    print(f"{len(present)} {group} participants with all their files in {data_dir}; "
           f"writing to {folder} ({len(list(folder.glob('P*.csv.gz')))} files already there)", flush=True)
     progress = []
     for participant in present:
@@ -348,17 +353,17 @@ def run(data_dir, out_dir):
         seconds = round(time.time() - began, 1)
         progress.append({"participant_id": participant, "status": status, "seconds": seconds})
         print(f"{participant}: {status} ({seconds} s)", flush=True)
-    pd.DataFrame(progress).to_csv(Path(out_dir) / "feature_table_progress.csv", index=False)
+    pd.DataFrame(progress).to_csv(Path(out_dir) / f"{folder.name}_progress.csv", index=False)
     copy_to_out(folder, out_dir)
 
 
 def copy_to_out(folder, out_dir):
-    """Copy every participant file of $HABS_WORK into out_dir/feature_table/.
+    """Copy every participant file of the $HABS_WORK folder into the same folder name in out_dir.
 
     `habs get` and the results link only show a job's out_dir, not $HABS_WORK.
     Nothing to do when the files are already in out_dir (local runs).
     """
-    target = Path(out_dir) / "feature_table"
+    target = Path(out_dir) / folder.name
     if target.resolve() == folder.resolve():
         return
     target.mkdir(parents=True, exist_ok=True)

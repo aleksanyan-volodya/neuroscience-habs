@@ -24,6 +24,8 @@
   E3_JOB_LIMIT_S, it stops and SAVES the finished folds (PARTIAL in the log). See d6e3_models.run_in_job.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
+- "feature_table_confirmation": the same table for the confirmation participants. Refused
+  (PermissionError) until reports/frozen_choices.md exists; for the confirmation run only.
 
 D6:
 1. Runs d6_01_features.build_table on the chosen participants (ALL_PARTICIPANTS), one at a time.
@@ -101,7 +103,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "feature_table"  # "d6", "feature_table", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3a_models" or "e3b_models" (see the top of this file)
+JOB = "feature_table"  # "d6", "feature_table", "feature_table_confirmation", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3a_models" or "e3b_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -228,10 +230,10 @@ def join_eeg310(per_participant: Path, ids: list, tables: list, out_dir: Path):
 
 def process(data_dir: Path, out_dir: Path) -> None:
     """Write the feature tables of the chosen participants into out_dir."""
-    if JOB == "feature_table":
+    if JOB in ("feature_table", "feature_table_confirmation"):
         from feature_table import run
 
-        return run(Path(data_dir), Path(out_dir))
+        return run(Path(data_dir), Path(out_dir), "confirmation" if JOB.endswith("confirmation") else "discovery")
     if JOB == "labram_embeddings":
         from d6_labram_embeddings import run as run_embeddings
 
