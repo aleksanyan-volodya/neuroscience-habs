@@ -12,6 +12,11 @@
   powers of each trial (62 channels x 5 bands, d6e_features.py), then d6e1_models.run (ridge on the 310
   numbers, on the 5 EEG features, on physiology and on the fusions, two targets, video_mean). See
   d6e1_models.run_in_job. The big files are removed at the end so that `habs get` can work.
+- "e2_models": experiment E2 in one job, built like "e1_models": the D6 feature table (no covariances), the 310
+  EEG band powers of each trial, then d6e2_models.run (RBF kernel model on the 310 numbers, on physiology and on
+  the sum of the two kernels, with the ridge models of E1 in the same job, two targets, video_mean). It needs a GPU
+  (PyTorch is in the image). It stops by itself, with a message, if it would run past E2_JOB_LIMIT_S. See
+  d6e2_models.run_in_job.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
@@ -44,6 +49,7 @@ It writes into out_dir:
     d6e_eeg310.npy      (JOB "e1_models") the 310 z-scored EEG numbers of each trial, with d6e_eeg310_index.csv
                         and d6e_eeg310_columns.csv; removed after the models unless KEEP_EEG310 is True
     d6e1_results.csv, d6e1_comparisons.csv, d6e1_folds.csv, d6e1_predictions.csv   experiment E1
+    d6e2_results.csv, d6e2_comparisons.csv, d6e2_folds.csv, d6e2_predictions.csv   experiment E2
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -89,7 +95,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "e1_models"  # "d6", "feature_table", "labram_embeddings", "labram_models", "d6_residual" or "e1_models" (see the top of this file)
+JOB = "e2_models"  # "d6", "feature_table", "labram_embeddings", "labram_models", "d6_residual", "e1_models" or "e2_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -107,7 +113,8 @@ RUN_AB_MODELS = False  # False: skip the models of experiments A and B (steps 2 
 RUN_C = True  # experiment C (step 4); needs COVARIANCES = True
 N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix)
 N_EEG310 = 310  # JOB "e1_models": 62 channels x 5 bands per trial (d6e_features.py)
-KEEP_EEG310 = False  # True: keep d6e_eeg310.npy (40 to 70 MB) in out_dir after E1; then `habs get` may refuse the output
+KEEP_EEG310 = False  # True: keep d6e_eeg310.npy (40 to 70 MB) in out_dir after E1 or E2; then `habs get` may refuse the output
+E2_JOB_LIMIT_S = 55 * 60  # JOB "e2_models": the platform stops a job after 1 hour; E2 stops itself before this (time since the start)
 
 
 def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
@@ -224,8 +231,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models")  # T8 and E1 do not need experiment B
-    eeg310 = JOB == "e1_models"
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models")  # T8, E1 and E2 do not need experiment B
+    eeg310 = JOB in ("e1_models", "e2_models")
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
@@ -338,6 +345,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6e1_models import run_in_job as run_e1
 
         return run_e1(out_dir, eeg310_file, KEEP_EEG310)
+    if JOB == "e2_models":
+        from d6e2_models import run_in_job as run_e2  # needs torch (in the image, not in requirements.txt)
+
+        return run_e2(out_dir, eeg310_file, KEEP_EEG310, E2_JOB_LIMIT_S - (time.time() - start))
     if RUN_AB_MODELS:
         try:
             from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
