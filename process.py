@@ -5,6 +5,9 @@
   task T7). Nothing below applies to it. FIRST, LIMIT and TIME_BUDGET_S are used.
 - "labram_models": task T8 in one job: the D6 feature table (no covariances, no d6c models), then the
   LaBraM embeddings, then d6l_models.run (ridge on the embeddings). See d6l_models.run_in_job.
+- "d6_residual": task T6 in one job: the D6 feature table and the covariance matrices, then the LaBraM
+  embeddings, then d6r_models.run (ridge on arousal_z - video_mean, and Holm for 3 tests). See
+  d6r_models.run_in_job. The big files are removed at the end so that `habs get` can work.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 
@@ -79,7 +82,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "labram_models"  # "d6", "feature_table", "labram_embeddings" or "labram_models" (see the top of this file)
+JOB = "d6_residual"  # "d6", "feature_table", "labram_embeddings", "labram_models" or "d6_residual" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -255,6 +258,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6l_models import run_in_job
 
         return run_in_job(data_dir, out_dir, TIME_BUDGET_S - (time.time() - start))
+    if JOB == "d6_residual":
+        from d6r_models import run_in_job as run_residual
+
+        return run_residual(data_dir, out_dir, covariances_file, TIME_BUDGET_S - (time.time() - start))
     if RUN_AB_MODELS:
         try:
             from d6_02_models import run as run_models  # needs scikit-learn (requirements.txt)
