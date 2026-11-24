@@ -1,7 +1,8 @@
 """Compare two builds of the feature table, participant by participant (TODO 5).
 
-For the participants present in both folders: same rows, same columns, same NaN
-positions, and the largest absolute difference of the numeric values. Used to check
+For the participants present in both folders: same rows, columns found in one file only,
+and on the shared columns the same NaN positions and the largest absolute difference
+of the numeric values. Used to check
 that a GPU build matches the local one. Writes results/feature_table_compare.csv.
 
     python -m section5.compare_tables data/features/feature_table <downloaded GPU folder>
@@ -19,10 +20,12 @@ ROOT = Path(__file__).resolve().parent.parent
 def compare(file_a, file_b):
     """One row of the comparison for one participant."""
     a, b = pd.read_csv(file_a), pd.read_csv(file_b)
-    row = {"participant_id": file_a.name.split(".")[0], "same_shape": a.shape == b.shape,
-           "same_columns": list(a.columns) == list(b.columns)}
-    if row["same_shape"] and row["same_columns"]:
-        numeric = a.select_dtypes("number").columns
+    shared = [c for c in a.columns if c in b.columns]  # e.g. not_1khz exists only in files built after 22 Nov
+    row = {"participant_id": file_a.name.split(".")[0], "same_rows": len(a) == len(b),
+           "only_in_a": " ".join(c for c in a.columns if c not in b.columns),
+           "only_in_b": " ".join(c for c in b.columns if c not in a.columns)}
+    if row["same_rows"]:
+        numeric = a[shared].select_dtypes("number").columns
         x, y = a[numeric].to_numpy(float), b[numeric].to_numpy(float)
         row["same_nan"] = bool((np.isnan(x) == np.isnan(y)).all())
         finite = np.isfinite(x) & np.isfinite(y)
