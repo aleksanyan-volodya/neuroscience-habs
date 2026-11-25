@@ -163,9 +163,9 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 8. Deliverables (skeletons now, content later)
 
-- [ ] **PDF summary skeleton** (2-5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2-6 as soon as they are done.
+- [~] (Volodya) **PDF summary skeleton** (2-5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2-6 as soon as they are done.
   **Done when:** the template compiles and the dataset and split paragraphs are drafted.
-- [ ] **Presentation skeleton** with the required parts: how we got there, what confused us, where AI helped or failed, what we would do with 4 more weeks.
+- [~] (Volodya) **Presentation skeleton** with the required parts: how we got there, what confused us, where AI helped or failed, what we would do with 4 more weeks.
   **Done when:** the slide titles exist and each has an owner for its content.
 - [ ] **Final README** (the 1-2 key documents the judges will open).
   **Done when:** it states the question, the main result with one figure, and how to reproduce it.
@@ -395,7 +395,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   **Done when:** the fresh-clone test of section 7 runs this script and gets the same figures.
 - [ ] **[Must] Four figures** (the PDF needs at least two): (1) response curves with timings (A1–A3); (2) ceilings and the target × situation grid (B2, B4); (3) personalisation curve (B6); (4) combinations and contributions (C2, C3; crowd against deviation if C6 is done). A fifth panel can summarise the gates.
   **Done when:** each figure is made by one script and readable without the text.
-- [ ] **[Must] Limitations paragraph.** At least: no eye data; stimulus properties not controlled (videos not in the dataset, the exact clip interval unknown); 10 s videos; videos chosen from participants' preferences; weak rating reliability (35 repeated pairs); self-reports as the only ground truth; one dataset.
+- [~] (Volodya) **[Must] Limitations paragraph.** At least: no eye data; stimulus properties not controlled (videos not in the dataset, the exact clip interval unknown); 10 s videos; videos chosen from participants' preferences; weak rating reliability (35 repeated pairs); self-reports as the only ground truth; one dataset.
   **Done when:** in the PDF.
 - [ ] **[Should] "What HABS could do next" paragraph**, since they may continue the work: longer videos or continuous ratings for coupling analyses; repeated videos by design to measure rating reliability; releasing video properties or links with clip intervals; fixing the eye-data timing to add pupil as the fast body signal.
   **Done when:** in the PDF and the talk.
