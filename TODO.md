@@ -245,7 +245,7 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
 - [~] (Volodya) **[Must] Handle the onset ("flashing") response.** Any image appearing on screen changes the EEG in the first few hundred ms, whatever the video (Domenico). It carries no emotion, but its size can differ between videos (brightness, motion), which a model could use to recognise videos. Rule: EEG emotion windows start 1 s after onset, and A3 checks what changes when the first second is included.
   **Done when:** written in the evaluation rules, and A3 shows both versions.
   *Rule written in `reports/evaluation_rules.md`, part 3. Left: A3 (Clarisa) shows both versions.*
-- [ ] **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
+- [~] (Volodya) **[Must] Four negative controls, run with every model.** They should all give chance; if one does not, we have a leak or a confound.
   (a) Shuffle ratings within participant.
   (b) Predict the rating from the seconds *before* the video only.
   (c) Predict the rating of trial *n* from the signals of trial *n+1*.
@@ -298,7 +298,7 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   *Output:* one curve per signal: information about arousal against time. This tells A4 and step C which window to use for each signal.
   **Done when:** for each signal we have the window where the curve is above its shuffled-ratings band, or the statement that there is none, with and without the first second for EEG. Windows are chosen on discovery participants only.
   *Watch out:* after 10 s the person is rating, so movement and the act of rating itself can create a correlation. Mark that zone on the figure and do not use it for the main result.
-- [ ] **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
+- [~] (Volodya) **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
   *Output:* the first rows of the main results table, next to the trivial baselines of section 6.
   **Done when:** each signal has a score, an interval and a chance band, on discovery.
 - [ ] **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
@@ -356,12 +356,12 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 ### 10.5 Step C: Do the signals add up?
 
-- [ ] **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
+- [~] (Volodya) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
   **Done when:** a table with four prediction columns per target exists, and a test confirms that each prediction comes from a model that did not see that participant. When these columns feed a second model, the folds are nested (the second model is also evaluated on unseen participants).
-- [ ] **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
+- [~] (Volodya) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
   *Output:* one figure: score per subset, sorted, best single signal marked.
   **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
-- [ ] **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
+- [~] (Volodya) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.
 - [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
