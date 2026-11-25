@@ -25,9 +25,9 @@ def subsets(signals):
 
 
 def stacked_predictions(trials, columns, target, person_fold):
-    """Per test trial: y, each signal's opinion (C1) and every subset's prediction (C2).
-
-    columns = {signal: feature columns}. Unseen participants only.
+    """Per test trial: y, each signal's opinion (C1, column '<signal> opinion') and every
+    subset's prediction (C2, column 'EEG+GSR' etc.; a single signal's subset is the second
+    ridge on its opinion alone). columns = {signal: feature columns}. Unseen participants only.
     """
     out = []
     for fold in sorted(person_fold.unique()):
@@ -39,9 +39,12 @@ def stacked_predictions(trials, columns, target, person_fold):
         for signal, cols in columns.items():
             train_op[signal] = cross_val_predict(train, ridge_on(cols), target, inner)["pred"]
             test_op[signal] = ridge_on(cols)(train, test, target)
+        # a separate frame: a single-signal subset has its signal's name and must not
+        # overwrite the raw opinion that the larger subsets take as input
+        pred = test_op.rename(columns={signal: f"{signal} opinion" for signal in columns})
         for name in subsets(list(columns)):
-            test_op[name] = ridge_predict(train_op, test_op, target, name.split("+"))
-        out.append(test_op)
+            pred[name] = ridge_predict(train_op, test_op, target, name.split("+"))
+        out.append(pred)
     return pd.concat(out).rename(columns={target: "y"})
 
 

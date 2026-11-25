@@ -34,13 +34,14 @@ Consequences: these results are **exploratory** (one sentence in the PDF). None 
 
 ## 4. Models
 Ridge as in part 1, one model per signal (A4, B4). Combination of signals for C: **PROPOSED (25 Nov, Volodya)**: the four out-of-fold "opinions" of C1 fed to a second ridge (same penalty search), nested: inside each outer fold the opinions of the training participants are themselves out-of-fold (inner `participant_folds(training participants, 5, seed=0)`); test opinions come from models fitted on all training participants. "Best single signal" = the single-signal subset with the highest observed score; test C = one-sided share of 2,000 paired participant resamples where all four minus best single is ≤ 0. Shapley values take the empty set as r = 0. `section10/combine.py`.
+Step B targets and model: **PROPOSED (25 Nov, Volodya; fixed before any B result)**. In each outer fold, crowd rating of a video = mean z-scored arousal of that fold's training participants (each once per video, repeated views averaged; a training trial's own participant left out of its crowd), only for videos rated by at least 20 training participants (rules part 1); deviation = own − crowd; built from all labelled trials of the group, cohorts pooled. Trials whose video has fewer raters are dropped from all three targets, so own, crowd and deviation are scored on the same trials. "Physiology" in the B tests = all four signals through the second ridge of C2 (same columns, same nesting; inner opinions from unseen-participant folds in both situations). Chance: 1,000 within-participant shuffles of the fold's target with refit, drawn inside each outer fold among its kept trials. `section10/crowd.py`.
 
 ## 5. Main tests (7, z-scored arousal, metric = within-participant r, Holm over the 7)
 | Test | Prediction | Situation | Discovery analysis |
 |---|---|---|---|
 | A-EEG, A-ECG, A-Resp, A-GSR | each signal alone | unseen participant | A4 done (`reports/2026-11-25_models_discovery.md`) |
-| B-crowd | crowd rating (B1, training participants only) | unseen participant + video | B4: not done |
-| B-deviation | own − crowd | unseen participant | B4: not done |
+| B-crowd | crowd rating (B1, training participants only), all four signals | unseen participant + video | B4: `section10/crowd.py` |
+| B-deviation | own − crowd, all four signals | unseen participant | B4: `section10/crowd.py` |
 | C | all four beat the best single one (one-sided, paired participant resamples) | unseen participant | C2 done (same report) |
 
 ## 6. Exploratory (labelled so in the PDF)
@@ -49,7 +50,7 @@ Everything not in part 5: valence, raw ratings, timing (A1–A3, A5), personalis
 ## 7. Confirmation run (keeper: Volodya)
 1. Freeze commit (this file renamed); hash: **TO FILL**.
 2. One GPU job with `JOB = "feature_table_confirmation"` (about 16,900 trials with a recording; at 0.06 s per trial, about 20 minutes). Download with `python -m section5.download_table`.
-3. One script runs part 5 on confirmation with every choice above: `python -m section10.models confirmation` for the A and C tests (**PROPOSED**; the B tests wait for B1/B4). The 1,000 shuffle refits use `section10/ridge.py`, the same ridge solved for all shuffles at once (tested equal to `evaluate.chance` with `baselines.ridge_predict`).
+3. One script runs part 5 on confirmation with every choice above: `python -m section10.models confirmation` for the A and C tests and `python -m section10.crowd confirmation` for the B tests (**PROPOSED**). The 1,000 shuffle refits use `section10/ridge.py`, the same ridge solved for all shuffles at once (tested equal to `evaluate.chance` with `baselines.ridge_predict`).
 4. Results go next to their discovery values (supplementary table).
 
 ## 8. Deviations after the freeze

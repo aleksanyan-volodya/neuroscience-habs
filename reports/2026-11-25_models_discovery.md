@@ -10,7 +10,7 @@
 | A-Resp | 0.038 [0.011, 0.065] | 0.017 | 0.002 |
 | A-GSR | 0.107 [0.071, 0.146] | < 0.001 | 0.013 |
 | B-crowd, B-deviation | not run: wait for B1/B4 (Ilyass) | | |
-| C: all four − best single (GSR) | +0.006 [−0.011, 0.021] | 0.242 (one-sided) | |
+| C: all four − best single (GSR) | **wrong, see correction below** | | |
 
 Controls (arousal): (c) at chance for all four signals (p ≥ 0.16); (b) at chance for EEG, ECG, GSR, but **not for Resp: r = 0.035, p = 0.028**, as large as Resp's own A4 score. Valence: every signal above chance (r 0.036–0.063), all (b) and (c) controls at chance. C3, arousal (Shapley share of r): GSR 0.070, EEG 0.033, Resp 0.008, ECG 0.002; only GSR (0.057 [0.020, 0.093]) and EEG (0.009 [0.001, 0.019]) lose something when removed.
 
@@ -19,3 +19,5 @@ Controls (arousal): (c) at chance for all four signals (p ≥ 0.16); (b) at chan
 **What surprised me.** (1) Physiology is far below the video mean (0.11 against 0.55). (2) The ECG model points the wrong way on unseen people (r < 0); the second ridge flips its sign, so the ECG single-signal subset in C2 is +0.023, not −0.041. (3) EEG has a positive within-participant r but a negative pooled R²: it follows a person's ups and downs a little, but gets the level wrong. (4) GSR: 4 participants have a constant prediction (all GSR features NaN, flat sensor → training median), so they are left out of its r.
 
 **Still open.** Resp control (b) is above chance: the rules (part 7) ask for a second version with trial position and the previous trial's rating as covariates. Not done; until then Resp's A4 result cannot be told apart from a pre-video effect. B tests and C6 after B1/B4. One EEG refit takes 58 s on a laptop, so the chance level uses `section10/ridge.py` (the same ridge solved for all shuffles at once).
+
+**Correction (25 Nov, evening).** The C2 subsets of 2–4 signals, C3 and test C above came from a bug in `section10/combine.py` (see `reports/2026-11-25_crowd_b4.md`); they will be replaced after the rerun. A4 and the controls are unchanged.

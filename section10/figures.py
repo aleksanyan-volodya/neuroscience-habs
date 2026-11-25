@@ -4,6 +4,7 @@
     python -m section10.figures confirmation
 figures/models_<group>_signals.png: each signal alone (A4) and controls (b), (c), against baseline (c).
 figures/models_<group>_subsets.png: the 15 subsets of signals (C2), best single signal marked.
+figures/crowd_<group>.png: own, crowd and deviation in the two situations (B4, section10/crowd.py).
 Within-participant r with 95% participant-resampled intervals.
 """
 
@@ -75,11 +76,40 @@ def subsets_figure(results, path):
     fig.savefig(path, dpi=200)
 
 
+def crowd_figure(results, path):
+    """B4: own, crowd and deviation; each signal alone and all four, in the two situations of B3."""
+    targets = {"own": "own rating", "crowd": "crowd rating", "deviation": "deviation (own − crowd)"}
+    models = SIGNALS + ["+".join(SIGNALS)]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5.4), sharey=True)
+    for ax, situation in zip(axes, ["unseen participant", "unseen participant + video"]):
+        rows = results[results["situation"] == situation]
+        ticks = []
+        for t, (target, label) in enumerate(targets.items()):
+            top = (len(targets) - t) * (len(models) + 1.5)
+            base = rows[(rows["target"] == target) & (rows["analysis"] == "baseline (c) video mean")].iloc[0]
+            ax.plot(base["r_within"], top, "|", color=MUTED, markersize=12, markeredgewidth=2,
+                    label="video mean (c)" if t == 0 else None)
+            ax.text(-0.25, top, label, fontsize=9, color=INK, va="center", fontweight="bold")
+            for i, model in enumerate(models):
+                row = rows[(rows["target"] == target) & (rows["signal"] == model)].iloc[0]
+                color = INK if model == models[-1] else SERIES["A4"]
+                interval_dot(ax, row["r_within"], row["r_within_low"], row["r_within_high"], top - 1 - i, color)
+                ticks.append((top - 1 - i, "all four" if model == models[-1] else model))
+        ax.set_yticks([y for y, _ in ticks], [name for _, name in ticks], fontsize=8)
+        ax.set_xlim(-0.25, 1.05)
+        axis_style(ax, situation)
+        ax.set_xlabel("within-participant r", fontsize=9, color=INK)
+    axes[0].legend(frameon=False, fontsize=8, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+
+
 def main(group="discovery"):
     results = pd.read_csv(ROOT / "results" / f"models_{group}.csv")
     (ROOT / "figures").mkdir(exist_ok=True)
     signals_figure(results, ROOT / "figures" / f"models_{group}_signals.png")
     subsets_figure(results, ROOT / "figures" / f"models_{group}_subsets.png")
+    crowd_figure(pd.read_csv(ROOT / "results" / f"crowd_{group}.csv"), ROOT / "figures" / f"crowd_{group}.png")
 
 
 if __name__ == "__main__":

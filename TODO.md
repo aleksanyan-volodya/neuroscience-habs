@@ -321,7 +321,7 @@ Vocabulary used below, for a trial where participant *p* watches video *v*:
 
 Two facts that shape this step: (1) apart from the 9 neutral videos that everyone sees, videos were chosen from each participant's preferences (Domenico, not sure), so the crowd of a video is not a random sample of people; (2) for valence the video explains 74% of the variance, so step B is mainly about arousal.
 
-- [~] (Ilyass) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
+- [~] (Volodya; exploration by Ilyass, handed over 25 Nov) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
   **Done when:** a test proves that changing a test participant's ratings does not change any crowd rating used for that fold.
 - [ ] **[Must] B2. How good can a prediction be? (ceilings)**
   (1) Reliability of the crowd rating: split the raters of each video in two random halves, correlate the two means over videos (repeat 100 times).
@@ -329,12 +329,12 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   (3) The variance split (video 33%, person 9%, rest 58% for arousal) gives the best scores of the "video only" and "person only" baselines.
   *Output:* one small table of ceilings, drawn on the B4 figure.
   **Done when:** (1) is computed with an interval, and the three numbers are in one table.
-- [ ] **[Must] B3. The evaluation design: unseen participants, seen or unseen videos.** Two test situations matter most:
+- [~] (Volodya) **[Must] B3. The evaluation design: unseen participants, seen or unseen videos.** Two test situations matter most:
   - *unseen participant, seen video*: the usual setting. A model can succeed by recognising the video.
   - *unseen participant, unseen video*: success here means the signals carry emotion information that generalises to new videos.
   The two "seen participant" cells of the full 2 × 2 are **[Should]**.
   **Done when:** the splits function of section 3 produces these situations from the participant and video split files, and the trivial baselines of section 6 are computed in each.
-- [ ] **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
+- [~] (Volodya) **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
   *Output:* the central figure of the project: a small grid, target × situation, with baselines and ceilings drawn in.
   *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
   **Done when:** every cell has a score, an interval and the four negative controls.
@@ -365,7 +365,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 - [x] (Volodya, 25 Nov) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
   *Output:* one figure: score per subset, sorted, best single signal marked.
   **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
-  *Own arousal and valence (`reports/2026-11-25_models_discovery.md`): all four − GSR = +0.006 [−0.011, 0.021], p = 0.24. Crowd and deviation are C6, after B4.*
+  *Own arousal and valence (`reports/2026-11-25_models_discovery.md`): first numbers wrong (bug in `combine.py`, fixed 25 Nov), rerun pending. Crowd and deviation are C6, after B4.*
 - [x] (Volodya, 25 Nov) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.

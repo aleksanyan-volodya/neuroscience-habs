@@ -27,13 +27,27 @@ def ridge_all_alphas(X, Y, X_test):
     return np.stack([projected_test @ (projected_y / (eigenvalues + a)[:, None]) for a in ALPHAS]) + mean_y
 
 
-def ridge_many(X, Y, groups, X_test):
+def ridge_each_x(X, Y, X_test):
+    """As ridge_all_alphas, but column k of Y has its own features X[:, :, k] (few features).
+
+    Used for the second ridge of C2 under shuffles: each shuffle has its own opinions.
+    """
+    mean_x, mean_y = X.mean(axis=0), Y.mean(axis=0)
+    centred = X - mean_x
+    gram = np.einsum("nfk,ngk->kfg", centred, centred)
+    cross = np.einsum("nfk,nk->kf", centred, Y - mean_y)
+    eye = np.eye(X.shape[1])
+    weights = [np.linalg.solve(gram + a * eye, cross[..., None])[..., 0] for a in ALPHAS]
+    return np.stack([np.einsum("nfk,kf->nk", X_test - mean_x, w) for w in weights]) + mean_y
+
+
+def ridge_many(X, Y, groups, X_test, solve=ridge_all_alphas):
     """Predictions (test rows, columns of Y); each column's penalty from the inner grouped CV."""
     errors = np.zeros((len(ALPHAS), Y.shape[1]))
     for fit, check in GroupKFold(INNER_FOLDS).split(X, groups=groups):
-        errors += ((ridge_all_alphas(X[fit], Y[fit], X[check]) - Y[check]) ** 2).mean(axis=1)
+        errors += ((solve(X[fit], Y[fit], X[check]) - Y[check]) ** 2).mean(axis=1)
     best = errors.argmin(axis=0)
-    return ridge_all_alphas(X, Y, X_test)[best, :, np.arange(Y.shape[1])].T
+    return solve(X, Y, X_test)[best, :, np.arange(Y.shape[1])].T
 
 
 def filled(train, test, columns):
