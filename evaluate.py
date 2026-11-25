@@ -60,14 +60,19 @@ def scores(df, target="y", pred="pred"):
                                          "n_left_out_of_r": int(sums["r"].isna().sum())}
 
 
+def participant_weights(n_participants, seed=0):
+    """(N_RESAMPLES, n) array: how many times each participant is drawn in each resample."""
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, n_participants, size=(N_RESAMPLES, n_participants))
+    weights = np.zeros((N_RESAMPLES, n_participants))
+    np.add.at(weights, (np.arange(N_RESAMPLES)[:, None], draws), 1)
+    return weights
+
+
 def interval(df, target="y", pred="pred", seed=0):
     """95% intervals of the three metrics from resampling participants (not trials)."""
     sums = per_participant(df, target, pred)
-    rng = np.random.default_rng(seed)
-    draws = rng.integers(0, len(sums), size=(N_RESAMPLES, len(sums)))
-    weights = np.zeros((N_RESAMPLES, len(sums)))
-    np.add.at(weights, (np.arange(N_RESAMPLES)[:, None], draws), 1)
-    values = metrics_from_sums(weights, sums)
+    values = metrics_from_sums(participant_weights(len(sums), seed), sums)
     low, high = np.nanpercentile(values, [2.5, 97.5], axis=0)
     return {f"{m}_low": lo for m, lo in zip(METRICS, low)} | {f"{m}_high": hi for m, hi in zip(METRICS, high)}
 
@@ -110,9 +115,15 @@ def evaluate(trials, predict, target, person_fold, unseen_videos=False, with_cha
     oof = cross_val_predict(trials, predict, target, person_fold, unseen_videos)
     row = scores(oof) | interval(oof)
     if with_chance:
-        null = chance(trials, predict, target, person_fold, unseen_videos)
-        for m in METRICS:
-            better = null[m] <= row[m] if m == "mae" else null[m] >= row[m]
-            row[f"{m}_chance"] = null[m].mean()
-            row[f"{m}_p"] = better.mean() if not np.isnan(row[m]) else np.nan
+        row |= chance_columns(row, chance(trials, predict, target, person_fold, unseen_videos))
     return row
+
+
+def chance_columns(row, null):
+    """Chance mean and p of each metric, from the shuffle scores `null` (one row per shuffle)."""
+    out = {}
+    for m in METRICS:
+        better = null[m] <= row[m] if m == "mae" else null[m] >= row[m]
+        out[f"{m}_chance"] = null[m].mean()
+        out[f"{m}_p"] = better.mean() if not np.isnan(row[m]) else np.nan
+    return out

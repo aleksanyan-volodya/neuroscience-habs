@@ -163,10 +163,12 @@ For each signal: plot raw traces, find what is broken, propose the simplest feat
 
 ## 8. Deliverables (skeletons now, content later)
 
-- [~] (Volodya) **PDF summary skeleton** (2-5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2-6 as soon as they are done.
+- [x] (Volodya, 25 Nov) **PDF summary skeleton** (2-5 pages: Abstract, Introduction, Methods, Results, Discussion, at least 2 figures). Write Methods for sections 2-6 as soon as they are done.
   **Done when:** the template compiles and the dataset and split paragraphs are drafted.
+  *`paper/main.tex` (`pdflatex main.tex`, twice). Methods drafted from the reports (dataset, signals, trial timing, splits, features, targets, evaluation, the all-participant deviation); Results and Discussion are [TODO] with the planned figures and tests; discovery baselines table in. Every number carries its source file in grey. 7 pages now: Methods must shrink or move to a supplement. See `reports/2026-11-25_paper_skeleton.md`.*
 - [~] (Volodya) **Presentation skeleton** with the required parts: how we got there, what confused us, where AI helped or failed, what we would do with 4 more weeks.
   **Done when:** the slide titles exist and each has an owner for its content.
+  *`slides/outline.md`: 12 slides, one line each. Owners are proposals by workstream: each of us confirms or swaps their name.*
 - [ ] **Final README** (the 1-2 key documents the judges will open).
   **Done when:** it states the question, the main result with one figure, and how to reproduce it.
 - [ ] **Plan the last week backwards.** Freeze experiments on 25 Nov, figures on 27 Nov, record the talk on 28-29 Nov, keep 30 Nov as margin.
@@ -251,7 +253,7 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   (c) Predict the rating of trial *n* from the signals of trial *n+1*.
   (d) Predict from trial position alone (no physiology): this measures how much drift and fatigue explain. Cohort 1 has no `video_presentation_order`: use the order of onsets.
   **Done when:** a table with the four controls sits next to each main result. If (b), (c) or (d) are above chance, add trial position and the previous trial's rating as covariates and report both versions.
-  *(a) and (d) are ready (Volodya, 22 Nov): (a) = the chance level of `evaluate()`; (d) = `position_only` in `baselines.py`, position from the onsets (cohort 1 included); both at chance without physiology, see `reports/2026-11-22_baselines.md`. Left: (b) and (c) need physiology, to do with A4.*
+  *(b) and (c) run with A4 (25 Nov, `reports/2026-11-25_models_discovery.md`): at chance except **Resp (b) on arousal, r = 0.035, p = 0.03**. Left: the covariate version (position, previous rating) for Resp.*
 - [x] (Volodya, 22 Nov) **[Must] Decide what to do with cohort 5** (14 participants, about 22 trials each; Domenico: some cohorts are just small). Proposal: keep it in every analysis, but never use it alone as a test fold.
   **Done when:** the decision is written in the evaluation rules.
   *In `reports/evaluation_rules.md`, part 1: kept everywhere, spread over the folds, never a test fold alone.*
@@ -298,9 +300,10 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   *Output:* one curve per signal: information about arousal against time. This tells A4 and step C which window to use for each signal.
   **Done when:** for each signal we have the window where the curve is above its shuffled-ratings band, or the statement that there is none, with and without the first second for EEG. Windows are chosen on discovery participants only.
   *Watch out:* after 10 s the person is rating, so movement and the act of rating itself can create a correlation. Mark that zone on the figure and do not use it for the main result.
-- [~] (Volodya) **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
+- [x] (Volodya, 25 Nov) **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
   *Output:* the first rows of the main results table, next to the trivial baselines of section 6.
   **Done when:** each signal has a score, an interval and a chance band, on discovery.
+  *`python -m section10.models`, `reports/2026-11-25_models_discovery.md`: arousal r = 0.08 (EEG), −0.04 (ECG), 0.04 (Resp), 0.11 (GSR); features of the freeze draft part 3, not A3 windows (A3 not done).*
 - [ ] **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
   *Output:* a small table of reliabilities (same day, across days) per signal.
   **Done when:** each number has an interval. Interpretation rule written beforehand: below 0.4 = not a trait at this trial count; above 0.7 = usable for personalisation in step B. Also report how lag relates to response size: a weak response tends to look like a late one, so an unstable lag may only reflect an unstable amplitude.
@@ -356,14 +359,17 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 ### 10.5 Step C: Do the signals add up?
 
-- [~] (Volodya) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
+- [x] (Volodya, 25 Nov) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
   **Done when:** a table with four prediction columns per target exists, and a test confirms that each prediction comes from a model that did not see that participant. When these columns feed a second model, the folds are nested (the second model is also evaluated on unseen participants).
-- [~] (Volodya) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
+  *`data/models/opinions_<group>_<target>.csv.gz` (own arousal and valence); test in `tests/test_section10.py`. Crowd and deviation after B4.*
+- [x] (Volodya, 25 Nov) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
   *Output:* one figure: score per subset, sorted, best single signal marked.
   **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
-- [~] (Volodya) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
+  *Own arousal and valence (`reports/2026-11-25_models_discovery.md`): all four − GSR = +0.006 [−0.011, 0.021], p = 0.24. Crowd and deviation are C6, after B4.*
+- [x] (Volodya, 25 Nov) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.
+  *`results/models_discovery_contributions.csv`.*
 - [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
   **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
 - [ ] **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
@@ -395,8 +401,9 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   **Done when:** the fresh-clone test of section 7 runs this script and gets the same figures.
 - [ ] **[Must] Four figures** (the PDF needs at least two): (1) response curves with timings (A1–A3); (2) ceilings and the target × situation grid (B2, B4); (3) personalisation curve (B6); (4) combinations and contributions (C2, C3; crowd against deviation if C6 is done). A fifth panel can summarise the gates.
   **Done when:** each figure is made by one script and readable without the text.
-- [~] (Volodya) **[Must] Limitations paragraph.** At least: no eye data; stimulus properties not controlled (videos not in the dataset, the exact clip interval unknown); 10 s videos; videos chosen from participants' preferences; weak rating reliability (35 repeated pairs); self-reports as the only ground truth; one dataset.
+- [x] (Volodya, 25 Nov) **[Must] Limitations paragraph.** At least: no eye data; stimulus properties not controlled (videos not in the dataset, the exact clip interval unknown); 10 s videos; videos chosen from participants' preferences; weak rating reliability (35 repeated pairs); self-reports as the only ground truth; one dataset.
   **Done when:** in the PDF.
+  *In `paper/main.tex`, section 4.1: the list above, plus placeholder signal methods, timing shown only at group level to a few hundred ms, missing recordings, session-wide z-scoring, and the all-participant exploratory runs. Update it when section 4 or the freeze changes the methods.*
 - [ ] **[Should] "What HABS could do next" paragraph**, since they may continue the work: longer videos or continuous ratings for coupling analyses; repeated videos by design to measure rating reliability; releasing video properties or links with clip intervals; fixing the eye-data timing to add pupil as the fast body signal.
   **Done when:** in the PDF and the talk.
 
