@@ -25,7 +25,7 @@ Shared list. Pick what you want :) and have fuuuun
 - [x] Team registered, team key in the workflow, first GPU run works. (Volodya, 9 Nov)
 - [ ] **Hugging Face access for each member.** One line per person below.
   **Done when:** each person can download `labels_train.csv` on their own machine.
-  - [x] Volodya · [x] Ilyass (17 Nov) · [ ] Clarisa · [x] Selima
+  - [x] Volodya · [x] Ilyass (17 Nov) · [x] Clarisa · [x] Selima
 - [ ] **Repo access for each member** (Selima).
   **Done when:** each person has pushed one small commit (for example their name on this list).
   - [x] Volodya · [x] Ilyass (17 Nov) · [ ] Clarisa · [x] Selima (15 Nov)
