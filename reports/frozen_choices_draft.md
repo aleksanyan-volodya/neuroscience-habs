@@ -4,15 +4,20 @@ Draft of 25 Nov 2026 (Volodya). **This file freezes nothing.** Freezing = renami
 
 ## 0. Checklist before the freeze commit
 - [ ] Every **TO DECIDE** filled, with who decided it and on which data (discovery only).
-- [ ] Part 2 (deviation) confirmed with Ilyass.
+- [x] Part 2 (deviation) confirmed with Ilyass (25 Nov).
 - [ ] `reports/evaluation_rules.md` copied unchanged into part 1, or its changes dated.
 - [ ] The analysis script of part 7 exists and runs on discovery.
 
 ## 1. Rules (from `reports/evaluation_rules.md`, commit c47ed2b; copied in full at the freeze)
 Choices made on the 80 discovery participants only. Main target: arousal z-scored within participant; secondary: raw arousal, valence. Features z-scored within participant-day. EEG windows start 1 s after onset; no window after the video's end (≈ 10.25 s). Ridge regression, penalty from `ALPHAS = logspace(-3, 3, 7)` by an inner 5-fold CV grouped by participant inside the training folds (`baselines.py`); missing values = median of the training fold. Outer folds `participant_folds(participants(group), 5, seed=0)`; two situations: unseen participant, unseen participant + unseen video. Both metrics (within-participant r, pooled R² and MAE), 95% intervals from 2,000 participant resamples, chance from 1,000 within-participant shuffles with refit (`evaluate.py`). Baselines (a), (b), (c) and controls (a)–(d) next to every main result. Cohort 5 never a test fold alone.
 
-## 2. Deviation: confirmation ratings already used (TO CONFIRM with Ilyass)
-Since 23 Nov (commit `ff3dc6a`), the jobs that build the D6 table (`JOB` = `d6`, `labram_models`, `d6_residual`, `e1_models`, `e2_models`, `e3a_models`, `e3b_models`) ran with `ALL_PARTICIPANTS = True`: models fitted and scored on the ratings of all 317 participants, confirmation included. Their results are **exploratory**. Rule: no choice below may come from them. Choices made after seeing them (for example the E2 grid widened in `338eff5`): **TO DECIDE / list**.
+## 2. Deviation: confirmation ratings already used (confirmed with Ilyass, 25 Nov)
+From 23 Nov (`ff3dc6a`) to 25 Nov, the jobs that build the D6 table (`JOB` = `d6`, `labram_models`, `d6_residual`, `e1_models`, `e2_models`, `e3a_models`, `e3b_models`) ran with `ALL_PARTICIPANTS = True`: models fitted and scored on the ratings of all 317 participants, confirmation included. No train/test leak inside a run (a test participant is never in its fold's training set; penalties chosen on training participants only), but three choices were made after seeing these results:
+1. fusion by a ridge with one penalty per block (EEG, body signals) instead of one common penalty;
+2. the EEG representation: 62-channel covariance, then LaBraM embeddings, then band power (5 bands × 62 channels);
+3. the model types: ridge, RBF kernel, XGBoost.
+
+Consequences: these results are **exploratory** (one sentence in the PDF). None of the three choices may be frozen as "chosen on discovery": if one is used below, it is marked "seen on confirmation" and its confirmation result is not a confirmation. The 7 main tests (part 5) keep the rules written on 22 Nov (`c47ed2b`), before these runs. `ALL_PARTICIPANTS = False` is the default on main from 25 Nov.
 
 ## 3. Features
 - Source: the feature table (`feature_table.py`, `reports/feature_table_dictionary.md`) at the freeze commit. Confirmation is built by the same code (`JOB = "feature_table_confirmation"`) only after the freeze.

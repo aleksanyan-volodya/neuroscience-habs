@@ -108,7 +108,7 @@ JOB = "feature_table"  # "d6", "feature_table", "feature_table_confirmation", "l
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
 # The confirmation lock of splits.participants() is not used by this switch.
-ALL_PARTICIPANTS = True
+ALL_PARTICIPANTS = False  # default from 25 Nov (agreed with Ilyass): discovery only
 FIRST = 0  # index of the first participant (sorted by id)
 LIMIT = None  # how many participants this job processes; None = all of the chosen group.
 TIME_BUDGET_S = 45 * 60  # stop starting new participants after this many seconds
