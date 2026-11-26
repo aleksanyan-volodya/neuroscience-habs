@@ -17,10 +17,12 @@
   the sum of the two kernels, with the ridge models of E1 in the same job, two targets, video_mean). It needs a GPU
   (PyTorch is in the image). It stops by itself, with a message, if it would run past E2_JOB_LIMIT_S. See
   d6e2_models.run_in_job.
-- "e3a_models" and "e3b_models": experiment E3 (XGBoost on the GPU), built like "e2_models", one job per set of
-  blocks. "e3a_models": XGBoost on the 310 EEG numbers and on physiology, with the ridge controls. "e3b_models":
-  XGBoost on the fusion (315 columns), with its ridge control. Two targets, video_mean. Each job saves its own
-  files (prefix d6e3a or d6e3b). It needs xgboost (requirements.txt). If the next fold could run past
+- "e3_models", "e3a_models" and "e3b_models": experiment E3 (XGBoost on the GPU), built like "e2_models".
+  "e3_models": all the blocks in one job (XGBoost on the 310 EEG numbers, on physiology and on the fusion of
+  315 columns, with the three ridge controls). "e3a_models": XGBoost on the 310 EEG numbers and on physiology,
+  with the ridge controls. "e3b_models": XGBoost on the fusion (315 columns), with its ridge control. Two
+  targets, video_mean. Each job saves its own files (prefix d6e3, d6e3a or d6e3b). It needs xgboost
+  (requirements.txt). If the next fold could run past
   E3_JOB_LIMIT_S, it stops and SAVES the finished folds (PARTIAL in the log). See d6e3_models.run_in_job.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
@@ -57,7 +59,7 @@ It writes into out_dir:
                         and d6e_eeg310_columns.csv; removed after the models unless KEEP_EEG310 is True
     d6e1_results.csv, d6e1_comparisons.csv, d6e1_folds.csv, d6e1_predictions.csv   experiment E1
     d6e2_results.csv, d6e2_comparisons.csv, d6e2_folds.csv, d6e2_predictions.csv   experiment E2
-    d6e3a_*.csv (JOB "e3a_models") or d6e3b_*.csv (JOB "e3b_models"): results, comparisons, folds, predictions   experiment E3
+    d6e3_*.csv (JOB "e3_models"), d6e3a_*.csv (JOB "e3a_models") or d6e3b_*.csv (JOB "e3b_models"): results, comparisons, folds, predictions   experiment E3
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -103,7 +105,7 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "e2_models"  # "d6", "feature_table", "feature_table_confirmation", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3a_models" or "e3b_models" (see the top of this file)
+JOB = "e3_models"  # "d6", "feature_table", "feature_table_confirmation", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models" or "e3b_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -123,7 +125,7 @@ N_CHANNELS = 62  # EEG channels of PREPROCESSED (the size of a covariance matrix
 N_EEG310 = 310  # JOB "e1_models": 62 channels x 5 bands per trial (d6e_features.py)
 KEEP_EEG310 = False  # True: keep d6e_eeg310.npy (40 to 70 MB) in out_dir after E1 or E2; then `habs get` may refuse the output
 E2_JOB_LIMIT_S = 55 * 60  # JOB "e2_models": the platform stops a job after 1 hour; E2 stops itself before this (time since the start)
-E3_JOB_LIMIT_S = 55 * 60  # JOBS "e3a_models" and "e3b_models": same limit; E3 stops after a finished fold and saves the finished folds
+E3_JOB_LIMIT_S = 55 * 60  # JOBS "e3_models", "e3a_models" and "e3b_models": same limit; E3 stops after a finished fold and saves the finished folds
 
 
 def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
@@ -240,8 +242,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3a_models", "e3b_models")  # T8, E1, E2 and E3 do not need experiment B
-    eeg310 = JOB in ("e1_models", "e2_models", "e3a_models", "e3b_models")
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models")  # T8, E1, E2 and E3 do not need experiment B
+    eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models")
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
@@ -358,7 +360,7 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6e2_models import run_in_job as run_e2  # needs torch (in the image, not in requirements.txt)
 
         return run_e2(out_dir, eeg310_file, KEEP_EEG310, E2_JOB_LIMIT_S - (time.time() - start))
-    if JOB in ("e3a_models", "e3b_models"):
+    if JOB in ("e3_models", "e3a_models", "e3b_models"):
         from d6e3_models import run_in_job as run_e3  # needs xgboost (requirements.txt) and a GPU
 
         return run_e3(JOB.split("_")[0], out_dir, eeg310_file, KEEP_EEG310, E3_JOB_LIMIT_S - (time.time() - start))

@@ -4,8 +4,12 @@ Question of E1-E3: is the low R2 of the EEG due to its representation (5 feature
 model (ridge)? E1 changed the representation and kept ridge. E2 kept the 310 numbers and used a
 kernel model. E3 keeps the 310 numbers and uses gradient-boosted trees (XGBoost, on the GPU).
 
-Two jobs, one set of blocks each (process.py, JOB = "e3a_models" or "e3b_models"). Every job fits
-both targets (t1 and t2, see d6e_common.py) and writes its own files (prefix d6e3a or d6e3b):
+Three jobs (process.py, JOB = "e3_models", "e3a_models" or "e3b_models"). Every job fits
+both targets (t1 and t2, see d6e_common.py) and writes its own files (prefix d6e3, d6e3a or d6e3b):
+    job e3:  all the blocks of e3a and e3b in ONE job (added 26 Nov 2026, for the rerun on the discovery group):
+             xgb_eeg, xgb_physio, xgb_both, the three ridge controls, video_mean. The three differences
+             xgb_X - ridge_X are in this job. xgb_both - xgb_physio and xgb_both - xgb_eeg are NOT computed here
+             either (the R2 are subtracted by hand and have NO interval: write it in the report).
     job e3a: xgb_eeg     the 310 numbers + XGBoost
              xgb_physio  the 5 physiology features + XGBoost
              ridge_eeg, ridge_physio   the ridge controls of E1 and E2, fitted again in this job
@@ -43,6 +47,7 @@ could pass the budget, and SAVES the finished folds (unlike E2). The files then 
 
 Descriptive only: R2 with its interval, and the differences below with their interval. No p-value,
 no Holm (decided 24 Nov 2026). Status: EXPLORATORY. The differences in one job:
+    job e3:  xgb_eeg - ridge_eeg, xgb_physio - ridge_physio, xgb_both - ridge_both
     job e3a: xgb_eeg - ridge_eeg, xgb_physio - ridge_physio
     job e3b: xgb_both - ridge_both
 
@@ -53,7 +58,7 @@ of all ratings of a participant; one person can have several participant ids. Th
 
 Run from the repository root, after d6_01_features.py and d6e_features.py:
 
-    python d6e3_models.py --job e3a --features out/d6_features.csv --eeg310 out/d6e_eeg310.npy --out-dir out
+    python d6e3_models.py --job e3 --features out/d6_features.csv --eeg310 out/d6e_eeg310.npy --out-dir out
 """
 
 import argparse
@@ -97,6 +102,8 @@ COMBOS_ALL = [dict(zip(GRID, values)) for values in itertools.product(*GRID.valu
 COMBOS = [COMBOS_ALL[i] for i in sorted(np.random.default_rng(COMBO_SEED).choice(len(COMBOS_ALL), N_COMBOS, replace=False))]
 
 JOBS = {
+    "e3": {"modes": ("eeg", "physio", "both"),
+           "comparisons": [("xgb_eeg", "ridge_eeg"), ("xgb_physio", "ridge_physio"), ("xgb_both", "ridge_both")]},
     "e3a": {"modes": ("eeg", "physio"), "comparisons": [("xgb_eeg", "ridge_eeg"), ("xgb_physio", "ridge_physio")]},
     "e3b": {"modes": ("both",), "comparisons": [("xgb_both", "ridge_both")]},
 }
@@ -304,7 +311,7 @@ def run(job, features_path, eeg310_path, out_dir, folds=5, n_boot=2000, seed=0, 
 
 
 def run_in_job(job, out_dir, eeg310_file, keep_eeg310=False, budget_s=None):
-    """process.py, JOB = "e3a_models" or "e3b_models", after d6_features.csv and d6e_eeg310.npy are written. Never raises."""
+    """process.py, JOB = "e3_models", "e3a_models" or "e3b_models", after d6_features.csv and d6e_eeg310.npy are written. Never raises."""
     out_dir = Path(out_dir)
     if eeg310_file is None:
         print(f"E3 ({job}) not run: no file of 310 numbers (see the messages above). The features are kept.", flush=True)
