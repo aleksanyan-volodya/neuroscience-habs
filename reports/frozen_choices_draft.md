@@ -40,8 +40,8 @@ Step B targets and model: **PROPOSED (25 Nov, Volodya; fixed before any B result
 | Test | Prediction | Situation | Discovery analysis |
 |---|---|---|---|
 | A-EEG, A-ECG, A-Resp, A-GSR | each signal alone | unseen participant | A4 done (`reports/2026-11-25_models_discovery.md`) |
-| B-crowd | crowd rating (B1, training participants only), all signals together | unseen participant + video | B4: `section10/crowd.py` |
-| B-deviation | own − crowd, all signals together | unseen participant | B4: `section10/crowd.py` |
+| B-crowd | crowd rating (B1, training participants only), all signals together | unseen participant + video | B4 done with controls (`reports/2026-11-26_b4_discovery.md`) |
+| B-deviation | own − crowd, all signals together | unseen participant | B4 done with controls (same report) |
 | C | all available signals (three for arousal: no heart-rate window) beat the best single one (one-sided, paired participant resamples) | unseen participant | C2 done on A4 features (`reports/2026-11-26_step_c.md`) |
 
 ## 6. Exploratory (labelled so in the PDF)

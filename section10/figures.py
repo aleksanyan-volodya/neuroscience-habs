@@ -77,9 +77,9 @@ def subsets_figure(results, path):
 
 
 def crowd_figure(results, path):
-    """B4: own, crowd and deviation; each signal alone and all four, in the two situations of B3."""
+    """B4: own, crowd and deviation; each signal alone and all together, in the two situations of B3."""
     targets = {"own": "own rating", "crowd": "crowd rating", "deviation": "deviation (own − crowd)"}
-    models = SIGNALS + ["+".join(SIGNALS)]
+    models = list(dict.fromkeys(results.loc[results["analysis"] == "B4", "signal"]))  # signals, then all
     fig, axes = plt.subplots(1, 2, figsize=(10, 5.4), sharey=True)
     for ax, situation in zip(axes, ["unseen participant", "unseen participant + video"]):
         rows = results[results["situation"] == situation]
@@ -89,12 +89,12 @@ def crowd_figure(results, path):
             base = rows[(rows["target"] == target) & (rows["analysis"] == "baseline (c) video mean")].iloc[0]
             ax.plot(base["r_within"], top, "|", color=MUTED, markersize=12, markeredgewidth=2,
                     label="video mean (c)" if t == 0 else None)
-            ax.text(-0.25, top, label, fontsize=9, color=INK, va="center", fontweight="bold")
+            ax.text(-0.25, top + 0.7, label, fontsize=9, color=INK, va="center", fontweight="bold")
             for i, model in enumerate(models):
                 row = rows[(rows["target"] == target) & (rows["signal"] == model)].iloc[0]
                 color = INK if model == models[-1] else SERIES["A4"]
                 interval_dot(ax, row["r_within"], row["r_within_low"], row["r_within_high"], top - 1 - i, color)
-                ticks.append((top - 1 - i, "all four" if model == models[-1] else model))
+                ticks.append((top - 1 - i, "all together" if model == models[-1] else model))
         ax.set_yticks([y for y, _ in ticks], [name for _, name in ticks], fontsize=8)
         ax.set_xlim(-0.25, 1.05)
         axis_style(ax, situation)

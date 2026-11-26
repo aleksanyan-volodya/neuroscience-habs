@@ -335,10 +335,12 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   - *unseen participant, unseen video*: success here means the signals carry emotion information that generalises to new videos.
   The two "seen participant" cells of the full 2 × 2 are **[Should]**.
   **Done when:** the splits function of section 3 produces these situations from the participant and video split files, and the trivial baselines of section 6 are computed in each.
-- [~] (Volodya) **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
+  *`splits.fold_roles(unseen_videos=True)` + `split_files/video_folds.csv`, used by `section10/crowd.py`; baseline (c) in both situations (`results/crowd_discovery.csv`). Left: baselines (a) and (b), constant within a person, so only their pooled R² is meaningful.*
+- [x] (Volodya, 26 Nov) **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
   *Output:* the central figure of the project: a small grid, target × situation, with baselines and ceilings drawn in.
   *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
   **Done when:** every cell has a score, an interval and the four negative controls.
+  *Discovery, 26 Nov (`reports/2026-11-26_b4_discovery.md`, `figures/crowd_discovery.png`): Clarisa's A4 features, all signals together: B-crowd (unseen video) r = 0.066 [−0.016, 0.149], p = 0.055; B-deviation r = −0.008 [−0.049, 0.033], p = 0.67. Controls (b)–(d) in every cell: at chance on seen videos; on unseen videos B-crowd's control (b) pre-video only is as large as B-crowd itself (0.072, p = 0.053).*
 - [ ] **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
   (1) *rating style only*: the crowd model shifted by this person's mean rating on the k trials, no physiology of theirs;
   (2) *generic physiology*: the model trained on other people, plus the same shift;

@@ -5,9 +5,11 @@ training participants: each counts once per video (repeated views averaged first
 trial's own participant is left out of its crowd. Only videos rated by at least MIN_RATERS
 training participants are kept, for all three targets. deviation = own - crowd. Ratings come
 from all labelled trials of the group, cohorts pooled (cohort_check says whether that is fair).
-B4. Each signal alone (the A4 ridge on the same columns) and all four together (the second ridge
-of C2 on the four out-of-fold opinions), in the two situations of B3. Chance: 1,000 shuffles of
+B4. Each signal alone (ridge on Clarisa's A4 feature: A3 window, section10/a4_features.py; only
+signals with an arousal window) and all of them together (the second ridge of C2 on their
+out-of-fold opinions), in the two situations of B3. Folds as in step_a4.py. Chance: 1,000 shuffles of
 the fold's target inside each participant, with refit, all solved at once (section10/ridge.py).
+Negative controls (b)-(d) with the same model and shuffles, for the signals together.
 Choices: reports/frozen_choices_draft.md, part 4.
     python -m section10.crowd                discovery
     python -m section10.crowd confirmation   refused until reports/frozen_choices.md exists
@@ -21,18 +23,18 @@ import numpy as np
 import pandas as pd
 
 import evaluate
-from baselines import video_mean
+from baselines import trial_position, video_mean
 from evaluate import chance_columns, interval, scores
-from section10.models import SIGNALS, model_trials, zscore
+from section10.a4_features import a4_data
+from section10.models import zscore
 from section10.ridge import filled, ridge_each_x, ridge_many
-from splits import fold_roles, participant_folds, participant_table, participants
+from splits import fold_roles, participant_folds, participant_table
 from trials import load_trials
 
 ROOT = Path(__file__).resolve().parent.parent
 MIN_RATERS = 20
 TARGETS = ["own", "crowd", "deviation"]
 SITUATIONS = {"unseen participant": False, "unseen participant + video": True}
-ALL = "+".join(SIGNALS)
 
 
 def person_video_means(group="discovery"):
@@ -92,9 +94,12 @@ def opinions(train, test, columns, Y):
 
 def fold_predictions(trials, columns, targets, person_fold, unseen_videos, target, seed=0):
     """Out-of-fold targets (real in column 0, then shuffled) and the predictions of each signal,
-    of all four together and of baseline (c) (real target only). targets = {fold: fold_targets}."""
+    of all signals together ('EEG+Resp+...') and of baseline (c) (real target only).
+    columns = {signal: feature columns}; targets = {fold: fold_targets}."""
     rng = np.random.default_rng(seed)
-    out = {"people": [], "y": [], "video mean": [], "n_test_trials": 0} | {name: [] for name in [*columns, ALL]}
+    together = "+".join(columns)
+    out = {"people": [], "y": [], "video mean": [], "n_test_trials": 0} | {name: [] for name in [*columns, together]}
+    # one signal: 'together' is that signal's own prediction, no second ridge
     for fold in sorted(person_fold.unique()):
         roles = fold_roles(trials, person_fold, fold, unseen_videos)
         y = targets[fold][target]
@@ -106,7 +111,8 @@ def fold_predictions(trials, columns, targets, person_fold, unseen_videos, targe
         train_op, test_op = opinions(rows[train], rows[test], columns, Y[train])
         for j, name in enumerate(columns):
             out[name].append(test_op[:, j])
-        out[ALL].append(ridge_many(train_op, Y[train], rows["participant_id"][train], test_op, ridge_each_x))
+        if len(columns) > 1:
+            out[together].append(ridge_many(train_op, Y[train], rows["participant_id"][train], test_op, ridge_each_x))
         ratings = rows[["participant_id", "video"]].assign(t=Y[:, 0])
         out["video mean"].append(video_mean(ratings[train], ratings[test], "t"))
         out["people"].append(rows["participant_id"].to_numpy()[test])
@@ -150,11 +156,29 @@ def cohort_check(means, n_permutations=1000, seed=0):
             "videos_with_enough_raters_in_one_cohort": int((per_cohort >= MIN_RATERS).sum())}
 
 
+def with_controls(trials, columns, features):
+    """trials with the columns of negative controls (b)-(d) added, and {control: {name: columns}}.
+
+    (b) each signal's pre-video feature (-3 to 0 s); (c) the next rated trial's features in the
+    same recording (NaN for the last one: training median); (d) trial position alone.
+    """
+    ordered = trials.sort_values(["participant_id", "recording_day", "onset_s"])
+    used = [c for cols in columns.values() for c in cols]
+    following = ordered.groupby(["participant_id", "recording_day"])[used].shift(-1).add_prefix("next|")
+    extra = following.reindex(trials.index).assign(position=trial_position(trials))
+    controls = {"control (b) pre-video only": {s: [features["pre"][s]] for s in columns},
+                "control (c) trial n+1": {s: [f"next|{c}" for c in cols] for s, cols in columns.items()},
+                "control (d) position only": {"position": ["position"]}}
+    return pd.concat([trials, extra], axis=1), controls
+
+
 def main(group="discovery"):
-    trials, columns, _ = model_trials(group)
-    columns = {signal: columns[("main", signal)] for signal in SIGNALS}
+    data, features = a4_data(group)
+    trials = data[data["arousal_z"].notna()].reset_index(drop=True)
+    columns = {signal: [column] for signal, column in features["arousal_z"].items()}
+    trials, controls = with_controls(trials, columns, features)
     means = person_video_means(group)
-    folds = participant_folds(participants(group), 5, seed=0)
+    folds = participant_folds(sorted(trials["participant_id"].unique()), 5, seed=0)
     targets = {k: fold_targets(trials, means, folds.index[folds != k]) for k in sorted(folds.unique())}
     rows = []
     for situation, unseen_videos in SITUATIONS.items():
@@ -163,9 +187,15 @@ def main(group="discovery"):
             head = {"situation": situation, "target": target, "n_test_trials_before_rater_rule": out["n_test_trials"]}
             base = out["video mean"][:, None]
             rows.append(head | {"analysis": "baseline (c) video mean"} | result_row(out["people"], out["y"][:, :1], base))
-            for name in [*columns, ALL]:
+            for name in [*columns, "+".join(columns)]:
                 rows.append(head | {"analysis": "B4", "signal": name} | result_row(out["people"], out["y"], out[name]))
                 print(situation, target, name, round(rows[-1]["r_within"], 3), rows[-1]["r_within_p"], flush=True)
+            for control, control_columns in controls.items():
+                together = "+".join(control_columns)
+                out = fold_predictions(trials, control_columns, targets, folds, unseen_videos, target)
+                rows.append(head | {"analysis": control, "signal": together}
+                            | result_row(out["people"], out["y"], out[together]))
+                print(situation, target, control, round(rows[-1]["r_within"], 3), rows[-1]["r_within_p"], flush=True)
     pd.DataFrame(rows).to_csv(ROOT / "results" / f"crowd_{group}.csv", index=False)
     pd.DataFrame([cohort_check(means)]).to_csv(ROOT / "results" / f"crowd_{group}_cohorts.csv", index=False)
 
