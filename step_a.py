@@ -62,7 +62,7 @@ def load(features_dir, labels_csv, split_csv):
     for df in (table, labels):
         df["start_marker"] = pd.to_numeric(df["start_marker"], errors="coerce").astype("Int64")
     ratings = labels[JOIN_KEY + ["rating_arousal", "rating_valence"]]
-    meta_cols = ["cohort", "recording_day", "has_recording", "in_file", "not_1khz"]
+    meta_cols = ["cohort", "recording_day", "has_recording", "in_file", "not_1khz", "onset_s"]
     table = table.merge(ratings, on=JOIN_KEY, how="left", validate="one_to_one")
     print(f"{len(table)} trials from {table['participant_id'].nunique()} discovery participants; "
           f"{table['rating_arousal'].isna().sum()} without an arousal rating")
@@ -325,7 +325,8 @@ def make_demo(folder, n_part=30, n_trials=40, seed=1):
                 if not has_rec:
                     curves[:] = np.nan
                 row = dict(participant_id=pid, start_marker=day * 1000 + k, video=f"v{k % 20}", cohort=1 + p % 5,
-                           day=day, recording_day=day, has_recording=has_rec, in_file=has_rec, not_1khz=False)
+                           day=day, recording_day=day, has_recording=has_rec, in_file=has_rec, not_1khz=False,
+                           onset_s=30.0 + 25.0 * k)
                 for ci, name in enumerate(names):
                     for ti in range(len(T)):
                         row[f"{name}@{T[ti] - 0.125:.2f}"] = curves[ti, ci]
