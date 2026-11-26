@@ -1,18 +1,18 @@
 # Talk outline (short talk, 12 slides max)
 
-Recorded 28–29 Nov; text ready by 27 Nov. One line per slide: title — content — source. Owners are proposals by workstream (TODO section 10): confirm or swap by writing your name.
+Recorded 28–29 Nov; text ready by 27 Nov. One line per slide: title, the one sentence the audience should remember, source, owner. Results are **discovery** numbers until the confirmation run ([TODO: confirmation]). Owners are proposals by workstream (TODO section 10): confirm or swap by writing your name.
 
-| # | Slide | Content (one line) | Source | Owner |
+| # | Slide | Message (one sentence) | Source | Owner |
 |---|---|---|---|---|
-| 1 | What do four physiological signals know about the emotion you report? | The question in one sentence, steps A / B / C, team. | `README.md` | Volodya |
-| 2 | The data | 317 participants, 5 cohorts, 27,248 rated 10 s videos, EEG + heart + breathing + skin; eye data excluded (not aligned in time). | `reports/2026-11-15_labels_counts.md`, `reports/confusions.md` | Selima |
-| 3 | How we got there (1): from labels to trials | Matching labels to recordings: 16% of trials have no recording, cohort 4's "day 1" is two sessions, 263 trials without a day. | `reports/2026-11-19_trials.md` | Volodya |
-| 4 | How we got there (2): rules before results | 80 discovery / 237 confirmation, folds of whole video themes, rules written 22 Nov before any result, 7 main tests; the bar to beat: video mean r = 0.55. | `reports/evaluation_rules.md`, `results/baselines.csv` | Volodya |
-| 5 | Is the timing right? | Onset response at group level from 172 ms; only 2 of 6 single participants pass, so timing holds to a few hundred ms. | `reports/2026-11-22_timing_group.md`, `results/timing_sanity_summary.csv` | Volodya / Clarisa |
-| 6 | Step A: do the signals respond and predict? | [TODO] Figure 1 (response curves, timing) + the four A tests. | TODO 10.3 | Clarisa |
-| 7 | Step B: crowd or self? | [TODO] Figure 2 (target × situation grid) and Figure 3 (personalisation). | TODO 10.4 | Ilyass |
-| 8 | Step C: do the signals add up? | [TODO] Figure 4 (combinations, contributions) + test C. | TODO 10.5 | Selima |
-| 9 | What confused us | Pick 4: participant counts that disagree (355 / 383 / 317); labelled day ≠ recording day; the eye data out of sync, then banned; our own slip: exploratory models fitted on confirmation ratings (23–25 Nov). | `reports/confusions.md` | Volodya |
-| 10 | Where AI helped or failed | [TODO] One line per member, from their own experience. | team decision of 14 Nov (half page in the report) | each member |
-| 11 | Limitations | Self-reports only, weak rating reliability (35 pairs), 10 s videos, stimuli not controlled, placeholder signal methods, one dataset. | `paper/main.tex`, Limitations | Volodya |
-| 12 | With 4 more weeks | Validate signal methods (section 4), longer videos or continuous ratings, repeated videos by design, video properties, eye data with fixed timing. | TODO 10.7 ("What HABS could do next"), section 4 | all |
+| 1 | What do four physiological signals know about the emotion you report? | We test whether EEG, breathing, heart and skin carry the arousal people report, whether it is about the video or the person, and whether signals add up. | `README.md` | Volodya |
+| 2 | The data | 317 participants in 5 cohorts rated 27,248 ten-second videos while we recorded EEG, heart, breathing and skin; eye data were unusable (timing not aligned). | `reports/2026-11-15_labels_counts.md`, `reports/confusions.md` | Selima |
+| 3 | How we got there (1): from labels to trials | Matching labels to recordings showed that 16% of trials have no recording and that cohort 4's "day 1" is really two sessions. | `results/check_trials.csv` | Volodya |
+| 4 | How we got there (2): rules before results | We fixed the rules before any result (80 discovery / 237 confirmation participants, unseen people and videos, 4 negative controls), and the bar to beat is high: the video alone gives r = 0.55. | `reports/evaluation_rules.md`, `results/stepA4/a4_results.csv` | Volodya |
+| 5 | Is the timing right? | Video onsets are right to within a few hundred ms at group level only (first significant at 172 ms), which is enough for windows starting 1 s after onset. | `reports/2026-11-22_timing_group.md` | Volodya / Clarisa |
+| 6 | Step A: do the signals predict arousal? | Each signal alone predicts arousal on unseen people only weakly (r = 0.04–0.08 against 0.55 for the video mean), and heart rate has no informative window at all. [TODO: A1 response curves; confirmation] | `results/stepA4/a4_results.csv`, `figures/a4_physiology_vs_video.png` | Clarisa |
+| 7 | Step B: crowd or self? | The signals follow the crowd's rating as well as the person's own (r ≈ 0.10) and nothing of the personal deviation (r = −0.01): with a rating reliability of r = 0.34, that means "not detectable", not "absent". [TODO: confirmation] | `results/crowd_discovery.csv`, `figures/crowd_discovery.png` | Ilyass |
+| 8 | Step C: do the signals add up? | Together the signals reach r = 0.10, not clearly above breathing alone (+0.02, p = 0.058): they are largely redundant. [TODO: confirmation] | `results/step_c_discovery_contributions.csv`, `figures/step_c_discovery_subsets.png` | Selima |
+| 9 | What confused us | The documents disagree on participant counts (355 / 383 / 317), labelled days are not recording days, the eye data were out of sync, and we ourselves fitted exploratory models on confirmation ratings for two days. | `reports/confusions.md` | Volodya |
+| 10 | Where AI helped or failed | [TODO] One line per member, from their own experience. | team decision of 14 Nov | each member |
+| 11 | Limitations | One noisy self-report per 10 s video, uncontrolled stimuli and first-version signal processing may each explain the weak result; we cannot tell which. | `paper/main.tex`, section 4.1 | Volodya |
+| 12 | With 4 more weeks | Validate each signal's processing, run the personalisation curve, and ask HABS for longer videos or continuous ratings, repeated videos and the clip intervals. | TODO 10.7, section 4 | all |

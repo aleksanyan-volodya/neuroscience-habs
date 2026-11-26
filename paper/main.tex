@@ -1,6 +1,7 @@
-% HABS Neuro-AI Hackathon: summary paper (2-5 pages). Build: pdflatex main.tex (twice).
-% Every number carries its source with \src{...}; [REF: ...] marks a reference still to find and check by hand.
-% Methods: drafted 25 Nov from the reports listed in each \src. Results and Discussion: [TODO].
+% HABS Neuro-AI Hackathon: summary paper (main text 5 pages max, details in the appendix).
+% Build: pdflatex main.tex (twice). Every number carries its source with \src{...}.
+% [REF: ...] = reference still to find and read by hand; [TODO: ...] = waits for results or the freeze.
+% All results are DISCOVERY numbers (80 participants) until the confirmation run: [TODO: confirmation].
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -11,12 +12,13 @@
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
 
 \DeclareRobustCommand{\src}[1]{{\footnotesize\color{gray}[\path{#1}]}}      % where a number comes from
 \newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
 \newcommand{\REF}[1]{{\color{blue}[REF: #1]}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\figplaceholder}[1]{\fbox{\parbox[c][3.5cm][c]{0.9\linewidth}{\centering\color{red}#1}}}
+\newcommand{\disc}{\textsuperscript{\,disc}}   % marks a discovery number
 
 \title{\todo{title}\\[4pt]\large What do four physiological signals know about the emotion a person reports?}
 \author{Volodya, Clarisa, Ilyass, Selima \todo{full names, affiliations}}
@@ -26,35 +28,81 @@
 \maketitle
 
 \begin{abstract}
-\todo{write last, about 150 words.}
-We ask what EEG, heart rate, breathing and skin conductance carry about the arousal a person reports after a 10-second video, using 317 participants of the HABS multimodal dataset \src{reports/2026-11-15_load_labels.md}.
-We test three questions in turn: whether each signal responds and predicts the rating on unseen participants (A), whether that information is about the video or about the person (B), and whether combining signals adds anything (C).
-All choices were made on 80 discovery participants and frozen before one run on 237 confirmation participants \src{reports/2026-11-19_splits.md}.
-\todo{main results with intervals, from confirmation.}
+We ask what EEG, breathing, heart rate and skin conductance carry about the arousal a person reports after a 10-second video, in 317 participants of the HABS multimodal dataset. Every choice was made on 80 \emph{discovery} participants, under evaluation rules written before any result, and frozen before one run on 237 \emph{confirmation} participants. On discovery, each signal predicts arousal on unseen participants only weakly (within-participant $r$ = 0.04 to 0.08; all signals together 0.10), far below what the video alone gives ($r$ = 0.55): physiology adds almost nothing to knowing which video was shown. Combining signals does not clearly beat the best single one (they are largely redundant), the person's deviation from the crowd's rating is not detectable at the measured rating reliability, and the one stimulus-related effect on unseen videos is matched by the seconds before the video. \todo{confirmation numbers; one closing sentence.}
 \end{abstract}
 
 %======================================================================
 \section{Introduction}
-\todo{one page at most; written after the reading of TODO 10.8.}
-\begin{itemize}
-  \item Emotion from physiology: what is usually done and how it is evaluated \REF{subject-independent emotion recognition from EEG and body signals; comparable datasets, e.g. DEAP}.
-  \item Why evaluation design matters: a model tested on videos it has seen can succeed by recognising the video \REF{stimulus leakage in affective decoding}; trials of one person are not independent, so intervals must resample people \REF{cluster bootstrap / grouped resampling}.
-  \item Signals respond at different speeds (EEG fast, skin conductance slow) \REF{timing of autonomic responses to emotional stimuli}.
-  \item Own rating versus group rating \REF{idiographic vs nomothetic emotion models}.
-  \item What the dataset paper already reports \REF{HABS dataset paper} \todo{TODO 10.8, first item}.
-\end{itemize}
-Our question: \emph{what do four physiological signals (EEG, heart, breathing, skin) know about the emotion a person reports: do they respond to the videos and carry emotion information (step A), is that information about the video or about the person (step B), and does combining the signals, with their different timings, add anything (step C)?} \src{README.md}
+Emotion recognition from physiological signals is often evaluated in ways that let a model succeed by recognising the stimulus or the person rather than the emotion \REF{stimulus leakage; subject-independent evaluation}. Body signals also respond at different speeds, so a single window may miss most of them \REF{timing of autonomic responses to emotional stimuli}. Comparable datasets with EEG and body signals exist \REF{e.g.\ DEAP}. \todo{what the dataset paper reports (TODO 10.8); 2--3 more sentences on prior results.}
+We ask: \emph{what do four physiological signals know about the emotion a person reports: do they respond to the videos and carry emotion information (step A), is that information about the video or about the person (step B), and does combining the signals add anything (step C)?} \src{README.md}
+The contribution is less a model than a protocol: participant-grouped evaluation, a video-only baseline, four negative controls, and a discovery/confirmation split, which together show how little of the self-reported arousal the signals carry here.
 
 %======================================================================
 \section{Methods}
+\paragraph{Data.} The HABS dataset \REF{HABS dataset paper} holds 27,248 labelled video trials from 317 participants in five cohorts \src{reports/2026-11-15_load_labels.md}. After each video (median 10.25 s) participants rated valence and arousal on 1--9 scales \src{DATASET.md} \src{results/check_trials.csv}. The 252 videos are 84 themes of 3 near-identical clips, chosen in part from each participant's stated associations \src{reports/2026-11-19_splits.md} \src{DATASET.md}. We use the cleaned (\code{PREPROCESSED}) EEG (62 channels), ECG, respiration and skin conductance (GSR), sampled at 1 kHz; eye-tracking data are excluded because their timing is not aligned with the other signals (organisers, 13 Nov). Ratings come only from \code{labels_train.csv}. Matching trials to recordings, 4,317 trials (16\%) have no released recording \src{results/check_trials.csv}; onsets are correct to within a few hundred milliseconds at group level (Appendix~\ref{app:data}).
 
-\subsection{Dataset}
-We use the HABS multimodal EEG emotion dataset \REF{HABS dataset paper}, released for the hackathon. Participants watched short videos, selected in part from an image-based questionnaire about their emotional associations, and after each video rated valence and arousal on a 1--9 scale (dominance in cohorts 3--5 only) and, in cohorts 2--5, chose up to three emotion categories \src{DATASET.md} \src{reports/2026-11-19_missing_data.md}.
-Ratings and labels come only from \code{labels_train.csv}: the session metadata holds another set of ratings, which the documentation says may come from a different source \src{DATASET.md}.
-Of its 29,514 rows, 2,266 belong to 29 held-out participants with no label; removing them leaves 27,248 labelled trials from 317 participants \src{reports/2026-11-15_load_labels.md}.%
-\footnote{Participant totals differ between documents: 355 in the hackathon README, 383 IDs in \code{participants_train.csv}, 346 IDs in the labels (317 labelled + 29 held out) \src{reports/confusions.md}. The organisers confirmed that no person has two IDs (19 Nov), so participant ID is used as the unit of grouping.}
-The 317 participants come from five acquisition cohorts (Table~\ref{tab:cohorts}). Cohort 1 rated on whole numbers, cohorts 2--5 on a continuous slider \src{reports/2026-11-17_rating_distributions.md}. A participant has 18 to 108 trials (median 95) \src{reports/2026-11-15_labels_counts.md}.
-The 252 videos are 84 themes of 3 near-identical clips; 9 neutral clips (themes \code{chaise}, \code{couverts}, \code{table}) were seen by 234 to 281 of the 317 participants \src{reports/2026-11-19_splits.md}. Only 35 repeated views of a video by the same person exist, all of neutral clips \src{reports/2026-11-19_repeated_videos.md}.
+\paragraph{Discovery and confirmation.} The 317 participants were split once (seed 0) into 80 discovery and 237 confirmation participants, a quarter of each cohort \src{split_files/participants.csv}. All choices below were made on discovery; the shared loader refuses confirmation until the freeze file exists \src{reports/2026-11-19_splits_py.md}. The choices were frozen at commit \todo{freeze hash} and run once on confirmation.
+
+\paragraph{Features.} A feature table holds, per trial, 23 time courses on a 4 Hz grid from $-5$ to $+20$ s around video onset (heart rate, breathing rate and depth, skin conductance level and fast part, EEG band power in 3 bands $\times$ 6 regions), z-scored within each recording (participant-day) \src{reports/feature_table_dictionary.md}. One curve per signal was fixed beforehand: occipital alpha power (EEG), heart rate (ECG), breathing rate (Resp) and the fast part of skin conductance (GSR) \src{reports/frozen_choices_draft.md}. Its window was chosen on discovery (step A3): at each grid point inside the video (0--10.25 s) we correlated the curve with arousal within each participant, averaged over participants, and kept the longest run of points above the 95th percentile of the time-maximum of 1,000 within-participant shuffles. The windows for arousal are 4.1--4.4 s (EEG), 2.9--3.4 s (Resp) and one 0.25 s bin at 4.6 s (GSR); heart rate has none, so ECG has no arousal model \src{results/stepA/a3_windows_rating_arousal.json}. The feature of a signal is the mean of its curve over its window. EEG windows start at least 1 s after onset, past the response to anything appearing on screen.
+
+\paragraph{Targets.} The main target is arousal z-scored within each participant, which removes rating style and cohort differences of scale; valence is secondary \src{reports/evaluation_rules.md}. For step B, the \emph{crowd} rating of a video is the mean z-scored rating of the training participants (at least 20 raters), and the \emph{deviation} is own minus crowd; both are recomputed inside each fold \src{reports/2026-11-25_crowd_b4.md}.
+
+\paragraph{Models and evaluation.} The rules were written on 22 Nov, before any result on these targets \src{reports/evaluation_rules.md}. One ridge regression per signal; its penalty is chosen by an inner cross-validation grouped by participant. Signals are combined by a second ridge on their out-of-fold predictions, with nested folds. Five outer folds of participants; two test situations: \emph{unseen participant}, and \emph{unseen participant and unseen video} (videos in 5 fixed folds of whole themes). The metric is the within-participant correlation $r$ between predicted and true ratings, averaged over test participants; pooled $R^2$ is also reported. Intervals: 95\%, from 2,000 resamples of participants. Chance: 1,000 within-participant shuffles of the ratings, with refit. Every result sits next to the \emph{video-mean baseline} (the video's mean rating among training participants) and four negative controls: (a) shuffled ratings, (b) the 3 s before the video only, (c) the next trial's signals, (d) trial position only. Seven main tests, Holm-corrected: each signal alone above chance (A, 4 tests), crowd rating predicted on unseen videos and deviation predicted (B, 2), all signals together better than the best single one (C, 1) \src{reports/frozen_choices_draft.md}. Everything else is exploratory. Exploratory models fitted earlier on all participants, confirmation included, are reported as a deviation (Appendix~\ref{app:eval}).
+
+%======================================================================
+\section{Results}
+All numbers below are from the \textbf{discovery} participants (79 with a usable recording, 5,922 trials); the A3 windows were chosen on the same participants, so the step A and C scores are optimistic. \todo{confirmation: every main number, discovery moved to Appendix~\ref{app:results}.}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+Test & Discovery $r$ [95\% interval] & raw $p$ & Confirmation \\
+\midrule
+A-EEG (occipital alpha) & 0.066 [0.035, 0.098] & $<$0.001 & \todo{} \\
+A-ECG (heart rate) & no A3 window: not tested & -- & \todo{} \\
+A-Resp (breathing rate) & 0.081 [0.050, 0.111] & $<$0.001 & \todo{} \\
+A-GSR (skin, fast part) & 0.039 [0.008, 0.069] & 0.011 & \todo{} \\
+B-crowd, unseen videos & 0.066 [$-0.016$, 0.149] & 0.055 & \todo{} \\
+B-deviation & $-0.008$ [$-0.049$, 0.033] & 0.67 & \todo{} \\
+C: all three $-$ best single (Resp) & +0.020 [$-0.004$, 0.046] & 0.058 (one-sided) & \todo{} \\
+\midrule
+Video-mean baseline (no physiology) & 0.55 [0.49, 0.60] & & \todo{} \\
+\bottomrule
+\end{tabular}
+\caption{The seven main tests, z-scored arousal, within-participant $r$, \textbf{discovery}; Holm correction applies to confirmation. A: \src{results/stepA4/a4_results.csv}; B: \src{results/crowd_discovery.csv}; C: \src{results/step_c_discovery_contributions.csv}.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Step A: the signals carry little about arousal.} \todo{A1--A2 (response curves, latencies): wait for the fixed A1 test.} Alone, occipital alpha, breathing rate and skin conductance each predict arousal on unseen participants above chance, but weakly (Table~\ref{tab:main}, Figure~\ref{fig:a4}): $r$ = 0.04 to 0.08 and pooled $R^2 \le 0.004$, against $r = 0.55$ and $R^2 = 0.30$ for the video mean \src{results/stepA4/a4_results.csv}. The next-trial controls are at chance. Breathing's pre-video control is not: $r = 0.041$ [0.007, 0.076], half of its main score, so part of breathing's result may be a pre-video or carry-over effect. Trial position alone gives $r = -0.045$ [$-0.081$, $-0.007$], below zero. For valence (secondary), heart rate and breathing give $r$ = 0.067 and 0.058, against 0.86 for the video mean \src{results/stepA4/a4_results.csv}.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.82\linewidth]{a4_physiology_vs_video.png}
+\caption{Step A4, \textbf{discovery}: each signal alone against the video-mean baseline, with the pre-video and next-trial controls and the shuffled-ratings range. Heart rate has no arousal window, EEG and GSR no valence window. \src{figures/a4_physiology_vs_video.png}}
+\label{fig:a4}
+\end{figure}
+
+\paragraph{Step B: no personal information detected.} On seen videos, the signals together predict the crowd rating ($r$ = 0.101 [0.063, 0.136]) as well as the person's own rating (0.096 [0.057, 0.137]), and nothing of the deviation (Table~\ref{tab:main}, Figure~\ref{fig:b4}) \src{results/crowd_discovery.csv}. On unseen videos the crowd rating is not clearly predicted ($p = 0.055$, 867 trials), and the 3 s before the video do as well (control (b): $r$ = 0.072, $p = 0.053$), so even this weak effect cannot be credited to the response to the video \src{reports/2026-11-26_b4_discovery.md}. Since the same person rating the same video twice agrees only at $r$ = 0.34 [0.01, 0.60] (35 pairs) \src{reports/2026-11-19_repeated_videos.md}, a null deviation means ``not detectable at this rating reliability'', not ``absent''. \todo{B2 ceilings, B6 personalisation curve, if done.}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.82\linewidth]{crowd_discovery.png}
+\caption{Step B4, \textbf{discovery}: own, crowd and deviation targets, unseen participants (left) and unseen participants and videos (right); grey ticks: video-mean baseline (1.0 for the crowd on seen videos by construction). \src{figures/crowd_discovery.png}}
+\label{fig:b4}
+\end{figure}
+
+\paragraph{Step C: the signals are largely redundant.} All three signals together reach $r$ = 0.100 [0.069, 0.133], not clearly above breathing alone (+0.020 [$-0.004$, 0.046], one-sided $p = 0.058$). Only breathing loses something when removed (0.036 [0.012, 0.058]); EEG and skin conductance add nothing beyond the others (Appendix~\ref{app:results}) \src{results/step_c_discovery_contributions.csv}.
+
+%======================================================================
+\section{Discussion}
+Under a protocol designed to rule out the easy explanations, four physiological signals tell us very little about the arousal a person reports after a 10-second video. What they carry is small next to the video identity (0.10 against 0.55 on discovery), largely shared between signals, and not specific to the person: the deviation from the crowd is at chance, and the only effect on unseen videos is matched by the seconds before the video. Several features of the data could explain such a negative result: short videos, one noisy rating per trial, uncontrolled stimuli and first-version signal processing (Section~\ref{sec:limits}). We cannot tell them apart here. \todo{confirmation; biology of the responses (Clarisa); ``What HABS could do next'' (TODO 10.7).}
+
+\subsection{Limitations}\label{sec:limits}
+Ground truth is self-report only, one rating per 10-second video, with weak and poorly measured reliability (35 repeated pairs, all of neutral clips) \src{reports/2026-11-19_repeated_videos.md}. Ten seconds is short for skin conductance \REF{skin conductance response latency and duration} and holds about 13 heartbeats at the median 75 bpm \src{reports/2026-11-24_feature_table_discovery.md}. The stimuli are not controlled: the videos are not in the documented release, the interval shown is unknown, and their brightness, motion and sound cannot be separated from emotion; videos were chosen partly from participants' stated associations, so a video's raters are not a random sample. We could not use gaze or pupil. The EEG preprocessing is only partly documented, and the beat, breath and fast skin-conductance detectors, the pre-video baseline and the EEG artefact threshold are first versions, not validated signal by signal; skin conductance is flat in 19\% of trials and handled only by imputation \src{reports/2026-11-24_feature_table_discovery.md}. Trial timing is shown only at group level, to within a few hundred milliseconds, by a test chosen after single-participant checks mostly failed \src{reports/2026-11-22_timing_group.md}. One trial in six has no released recording. The A3 windows are 0.25--0.5 s wide and were chosen on the same participants as the discovery scores, on baseline-subtracted curves, while the models use curves without that subtraction \src{reports/frozen_choices_draft.md}. Features are standardised over the whole session, which a real-time system could not do. Before the freeze, exploratory models were fitted on the ratings of all participants, confirmation included, and three modelling choices were made after seeing them (Appendix~\ref{app:eval}). All results come from one dataset and one protocol.
+
+%======================================================================
+\clearpage
+\appendix
+\section{Data and trial timing}\label{app:data}
 
 \begin{table}[h]
 \centering\small
@@ -68,112 +116,45 @@ Discovery participants & 26 & 29 & 8 & 13 & 4 \\
 Onset to next onset, median (s) & 18.2 & 24.3 & 25.9 & 26.5 & 33.5 \\
 \bottomrule
 \end{tabular}
-\caption{Cohorts. Counts \src{reports/2026-11-15_labels_counts.md}; discovery split \src{reports/2026-11-19_splits.md}; inter-onset interval on discovery sessions \src{results/cohort_timing.csv}.}
+\caption{Cohorts. Counts \src{reports/2026-11-15_labels_counts.md}; discovery \src{reports/2026-11-19_splits.md}; inter-onset interval on discovery sessions \src{results/cohort_timing.csv}.}
 \label{tab:cohorts}
 \end{table}
 
-\subsection{Signals}
-We use the \code{PREPROCESSED} recordings: EEG, ECG, respiration and skin conductance (GSR), all sampled at 1 kHz \src{DATASET.md}. The EEG was cleaned by the organisers with ICA (Picard) and ICLabel, removing components above these probabilities: eye 0.75, muscle, line noise and channel noise 0.90 (organisers, Slack, 10 Nov). Filters, reference and channel interpolation are not documented. The \code{PREPROCESSED} files hold 62 EEG channels (T9 and T10 of the 64 recorded are absent, checked on the P001 record maps) \src{reports/2026-11-19_epochs.md}. ECG units are not plausible as stated (offset near $-9454$), so only beat timing is used \src{reports/confusions.md}. GSR is converted to $\mu$S by the supplied loader.
-Gaze and pupil data are not used: the organisers stated that they are aligned neither with the other signals nor with the video timestamps (13 Nov) \src{reports/confusions.md}.
+\paragraph{Labels.} \code{labels_train.csv} has 29,514 rows; removing the 29 held-out participants (2,266 rows) leaves 27,248 trials from 317 participants \src{reports/2026-11-15_load_labels.md}. Participant totals differ between documents (355 in the hackathon README, 383 IDs in \code{participants_train.csv}) \src{reports/confusions.md}; the organisers confirmed that no person has two IDs (19 Nov). Cohort 1 rated on whole numbers, cohorts 2--5 on a slider \src{reports/2026-11-17_rating_distributions.md}. In raw ratings the video explains 32.7\% [30.8, 36.0] of the variance of arousal and the participant 9.4\%, against 73.8\% and 1.0\% for valence, hence arousal as main target \src{reports/2026-11-19_rating_variance.md}. The 27 trials without a rating are dropped. \code{final_emotion_label} is partly derived from the ratings and is never predicted from them.
 
-\subsection{Trial timing}
-Each labelled trial is matched to a video event of the session metadata by participant, start marker and video name, not by the labelled day, and its onset inside the recording file is the event onset minus the segment's \code{metadata_time_origin_s}; segment boundaries are the \code{source_*} fields \src{reports/2026-11-19_trials.md}.
-This matching showed three properties of the release. (1) 4,317 labelled trials (16\%, 106 participants) match no released recording, so at most 22,931 trials have physiology. (2) For 2,520 trials the labelled day is not the recording day (mostly cohort 4, labelled ``day 1'' throughout although split over two recordings), so files are always opened by recording day. (3) Of 263 trials with no labelled day, 173 were recovered; the other 90 have no recording \src{reports/2026-11-19_trials.md}.
-On 176 trials, the markers inside the recording agree with the metadata onsets within 1 ms. Measured video duration (end marker minus start marker) has a median of 10.25 s, with a few shorter clips (down to 7.7 s), and is the same in every cohort (median 10.24--10.36 s) \src{reports/2026-11-19_trials.md} \src{results/cohort_timing.csv}. Cohort 1 shows videos closer together (Table~\ref{tab:cohorts}): 74\% of its trials reach the next video's onset before $+20$ s \src{reports/2026-11-22_cohort_timing.md}. The time between video end and the rating is not recorded.
+\paragraph{Signals.} The \code{PREPROCESSED} EEG was cleaned by the organisers with ICA (Picard) and ICLabel, removing components above these probabilities: eye 0.75, muscle, line noise and channel noise 0.90 (organisers, Slack, 10 Nov); filters and reference are not documented. These files hold 62 EEG channels: T9 and T10 of the 64 recorded are absent (P001 record maps, checked by hand) \src{reports/2026-11-19_epochs.md}. ECG units are not plausible as stated, so only beat timing is used \src{reports/confusions.md}.
 
-\paragraph{Timing check.} If the onsets were wrong, nothing downstream could be trusted. We therefore tested for a visual response in occipital EEG (mean of O1, O2, POz, PO7, PO8, average reference, $-200$--0 ms baseline) after video onset, with a sign-flip permutation test using the maximum $|t|$ over 0--500 ms; the pre-set criterion was $p<0.05$ somewhere in 80--250 ms. In single participants the criterion was met in 2 of 6 (P351, from 103 ms; P001, from 201 ms) \src{results/timing_sanity_summary.csv}. A group test over 14 discovery participants (each participant-day scaled by its baseline SD, sign flips over participants), \emph{chosen after} the single-participant results, met it: first significant at 172 ms ($p = 0.040$), with a larger sustained positivity from about 250 ms; the video end and random times did not \src{results/timing_group.csv}. We conclude that onset markers are right to within a few hundred milliseconds at group level; a finer precision is not shown. EEG windows start 1 s after onset (Section~\ref{sec:features}), so this precision is enough for them.
+\paragraph{Trial matching.} Each labelled trial is matched to a video event of the session metadata by participant, start marker and video name, not by labelled day; its onset in the file is the event onset minus the segment's \code{metadata_time_origin_s} \src{reports/2026-11-19_trials.md}. 4,317 trials (106 participants) match no released recording, leaving 22,931; for 2,520 trials the labelled day is not the recording day (mostly cohort 4); of 263 trials with no labelled day, 173 were recovered \src{results/check_trials.csv}. On 176 trials, the recording's own markers agree with the metadata within 1 ms; measured video duration has a median of 10.25 s in every cohort (10.24--10.36 s), with a few shorter clips down to 7.7 s \src{results/cohort_timing.csv}. Cohort 1 shows its videos closer together (Table~\ref{tab:cohorts}); grid points inside the previous or the next video are set to missing \src{reports/2026-11-22_cohort_timing.md}.
 
-\subsection{Discovery and confirmation}
-All 317 labelled participants were split once (seed 0) into 80 \emph{discovery} and 237 \emph{confirmation} participants, a quarter of each cohort in discovery (Table~\ref{tab:cohorts}) \src{split_files/participants.csv}. Every choice (features, windows, models, thresholds) is made on discovery. The choices were then frozen in \code{reports/frozen_choices.md} at commit \todo{freeze hash}, and the analysis was run once on confirmation. The shared loader refuses confirmation participants until that file exists, and a test checks this \src{reports/2026-11-19_splits_py.md}. Two confirmation participants (P001, P323) were used for pipeline checks without ratings before the split was in place \src{reports/2026-11-19_splits.md}.
+\paragraph{Timing check.} We tested for a visual response in occipital EEG after video onset (sign-flip permutation, maximum $|t|$ over 0--500 ms; criterion fixed before looking: $p<0.05$ in 80--250 ms). Single participants met it in 2 of 6 (P351 from 103 ms, P001 from 201 ms) \src{results/timing_sanity_summary.csv}. A group test over 14 discovery participants, \emph{chosen after} these results, met it: first significant at 172 ms ($p = 0.040$), with a larger positivity from about 250 ms; the video end and random times did not \src{results/timing_group.csv}. Onsets are thus right to within a few hundred milliseconds at group level, enough for windows that start 1 s after onset or later.
 
-\subsection{Features}\label{sec:features}
-One feature table holds one row per labelled trial, with no rating in it \src{reports/feature_table_dictionary.md}. Time 0 is video onset.
-\emph{Time courses:} 23 curves on a grid of 4 points per second from $-5$ to $+20$ s: heart rate (R peaks of the band-passed ECG, 60/inter-beat interval, intervals outside 40--150 bpm dropped, interpolated), breathing rate and depth (peaks of the low-passed respiration), skin conductance level and its fast part (level minus an 8 s running median), and EEG power (Hilbert envelope) in theta (4--7 Hz), alpha (8--12 Hz) and beta (13--30 Hz) averaged over 6 regions, in $\log_{10}\,\mu$V$^2$. Points falling inside the previous or the next video are set to missing.
-\emph{Window summaries:} $-3$--0 s (pre), 1--3 s (early) and 3--10 s (late): EEG band power per channel ($3\times62\times3 = 558$ columns), a muscle proxy (30--45 Hz power on 16 edge channels), and the window means of the five body curves.
-\emph{Quality columns} (largest EEG amplitude, flat EEG channels, number of beats and breaths, share of implausible beat intervals, GSR range) are stored, never applied silently.
-\todo{drop rules and the columns and window per signal, from A3 and the freeze file.}
-The beat, breath and fast-GSR detectors and the pre-video baseline are first versions (``placeholders''), not yet validated signal by signal (Section~\ref{sec:limits}).
-EEG windows start 1 s after onset, so that the response to anything appearing on screen, which carries no emotion but can differ between videos, does not enter the features (A3 reports both versions) \src{reports/evaluation_rules.md}. No window extends past the video's end: after it, participants move and rate.
-Every feature is z-scored within each participant-day (one recording). This uses the whole session but no rating, so it is legitimate for unseen participants; a real-time system could not do it \src{reports/evaluation_rules.md}.
+\section{Features and evaluation details}\label{app:eval}
+\paragraph{Feature table.} One row per labelled trial, no rating \src{reports/feature_table_dictionary.md}. Heart rate: R peaks of the 5--30 Hz band-passed ECG, 60/inter-beat interval, intervals outside 40--150 bpm dropped, interpolated. Breathing: peaks of the 1 Hz low-passed respiration. Skin conductance: 1 Hz low-passed level, and its fast part (level minus an 8 s running median). EEG: Hilbert envelope of theta (4--7 Hz), alpha (8--12 Hz) and beta (13--30 Hz), averaged over 6 regions, $\log_{10}$. On discovery the table has 6,966 rows; 900 have no recording and 137 lie in three cohort 1 files sampled at 998--999 Hz, so 5,929 trials have features \src{results/feature_table_check.csv}. Heart rate (3--10 s) is within 40--150 bpm in 100\% of them and breathing within 6--30 per minute in 98.9\%; the largest EEG value exceeds 200 $\mu$V in 48.7\% \src{reports/2026-11-24_feature_table_discovery.md}. GPU and local builds are identical for 14 participants \src{results/feature_table_compare.csv}.
 
-For discovery, the table has 6,966 rows, one per labelled trial; 900 have no released recording and 137 lie in three cohort 1 files not sampled at 1 kHz (998--999 Hz, left missing), so 5,929 trials have features \src{results/feature_table_check.csv}. On these, heart rate over 3--10 s is within 40--150 bpm in 100\% of trials (median 75 bpm) and breathing rate within 6--30 per minute in 98.9\%; skin conductance is flat (range below 0.005 $\mu$S) in 19.4\% of trials, in whole sessions; the largest EEG value exceeds 200 $\mu$V in 48.7\% \src{reports/2026-11-24_feature_table_discovery.md}. The table built on the GPU platform is identical to a local build for 14 participants \src{results/feature_table_compare.csv}.
+\paragraph{Evaluation.} Ridge penalty from $10^{-3}$ to $10^{3}$ (7 values), inner 5-fold CV grouped by participant; missing values replaced by the training-fold median; outer folds balanced by cohort, cohort 5 never a test fold alone \src{reports/evaluation_rules.md}. Participants with fewer than 5 test trials or a constant prediction are left out of $r$ and counted (4 for GSR: flat sensor) \src{results/stepA4/a4_results.csv}. Video folds keep a theme's 3 clips together; tests check that no participant, video or theme is on both sides \src{reports/2026-11-19_splits_py.md}. In step B, only videos with at least 20 training raters are kept (4,097 of 5,922 test trials; 867 on unseen videos) \src{reports/2026-11-26_b4_discovery.md}. Test C is the share of 2,000 paired participant resamples where all signals minus the best single one is $\le 0$.
 
-\subsection{Targets}
-\emph{Main target:} arousal, z-scored within each participant over all their labelled trials, which removes rating style and cohort 1's whole-number scale. Arousal is chosen because it is the more personal rating: in raw ratings the video explains 32.7\% [30.8, 36.0] of its variance and the participant 9.4\% [7.7, 10.8], against 73.8\% and 1.0\% for valence \src{reports/2026-11-19_rating_variance.md}. \emph{Secondary:} raw arousal, and valence (z-scored and raw). The 27 trials without a rating are dropped \src{reports/2026-11-19_missing_data.md}.
-For step B, the \emph{crowd rating} of a video is the mean z-scored rating of the \emph{training} participants (each counted once, at least 20 raters), and the \emph{deviation} is own minus crowd \src{reports/evaluation_rules.md}. \code{final_emotion_label} is partly derived from the ratings and is never predicted from them.
+\paragraph{Deviations and earlier versions.} From 23 to 25 Nov, exploratory jobs fitted and scored models on the ratings of all 317 participants, confirmation included. No test participant was in its training fold, but three choices were made after seeing these results: fusion with one penalty per signal block, the EEG representation (channel covariance, then pretrained-model embeddings, then band power) and the model types (ridge, RBF kernel, gradient boosting). These results are exploratory and none of these choices is presented as made on discovery \src{reports/confusions.md}. A first feature set for step A (all EEG channels and bands in two windows; body signals as change from baseline), fixed before any result, gave arousal $r$ = 0.081 (EEG), $-0.041$ (ECG), 0.038 (Resp), 0.107 (GSR) \src{results/models_discovery.csv}; the A3-window features replaced it on 26 Nov as the official step A. A bug in the first combination code was found and fixed before the step C numbers above \src{reports/2026-11-25_crowd_b4.md}.
 
-\subsection{Models and evaluation}
-All rules below were written on 22 Nov, before any result on the main targets (commit \code{c47ed2b}) \src{reports/evaluation_rules.md}.
-\emph{Models:} ridge regression, one per signal; the penalty is chosen from $10^{-3}$ to $10^{3}$ (7 values) by an inner 5-fold cross-validation grouped by participant, inside the training folds; missing values are replaced by the training-fold median. Nothing is fitted on test trials \src{reports/frozen_choices_draft.md}. \todo{model combining the signals (step C), from the freeze file.}
-\emph{Cross-validation:} 5 outer folds of participants, balanced by cohort (16 discovery participants each); cohort 5 is never a test fold alone. Two test situations: \emph{unseen participant}, and \emph{unseen participant and unseen video}, where videos are split into 5 fixed folds of whole themes (51, 51, 51, 51 and 48 videos), since sibling clips are near copies \src{reports/2026-11-19_splits.md}. Tests confirm that no participant, video or theme appears on both sides \src{reports/2026-11-19_splits_py.md}.
-\emph{Metrics, always both:} (1) the within-participant correlation, i.e.\ Pearson $r$ between predicted and true ratings inside each test participant, averaged over participants (those with fewer than 5 test trials or constant values are left out and counted); (2) pooled $R^2$ and mean absolute error over all test trials.
-\emph{Uncertainty:} 95\% intervals from 2,000 resamples of participants, never of trials. \emph{Chance:} ratings shuffled within each participant 1,000 times, with refitting; $p$ is the share of shuffles at least as good as the real score \src{reports/2026-11-22_baselines.md}.
-\emph{Baselines,} in every table: (a) the overall mean; (b) the participant's own mean, which for an unseen participant uses their test ratings and is therefore an oracle reference; (c) the video's mean rating from training participants. A model must beat (c) to claim more than recognising the video.
-\emph{Negative controls,} next to every main result: (a) ratings shuffled within participant; (b) the seconds before the video only; (c) trial $n$'s rating from trial $n{+}1$'s signals; (d) trial position only.
-\emph{Main tests:} seven, all on z-scored arousal with metric (1), Holm-corrected: each of the four signals above chance on unseen participants (A); physiology predicts the crowd rating on unseen videos, and the deviation (B); all signals together beat the best single signal, by a one-sided paired participant-resampled difference (C). Everything else is exploratory and labelled so.
-
-\paragraph{Deviation from the plan.} From 23 to 25 Nov, exploratory jobs fitted and scored models on the ratings of all 317 participants, confirmation included. No test participant was in its training fold, but three choices were made after seeing these results: fusion by a ridge with one penalty per signal block, the EEG representation (channel covariance, then pretrained-model embeddings, then band power), and the model types (ridge, RBF kernel, gradient boosting). These results are exploratory; none of these choices is presented as made on discovery, and wherever one is used its confirmation result is not a confirmation \src{reports/frozen_choices_draft.md} \src{reports/confusions.md}.
-
-\paragraph{Reproducibility.} Shared code loads labels, matches trials, cuts epochs, draws splits and scores models; \code{pytest} checks trial counts, the absence of leaks between folds and epoch equality with the supplied loader (16 tests) \src{reports/2026-11-21_tests.md}. \todo{one script from the feature table to every figure and number; repository link.}
-
-%======================================================================
-\section{Results}
-All main numbers are from confirmation; the discovery value of each is in a supplementary table. \todo{supplementary table: discovery vs confirmation.}
-
-\subsection{The bar to beat}
-Table~\ref{tab:baselines} gives the trivial baselines on discovery. Knowing only the video, from other people's ratings, already gives a within-participant correlation of 0.55 on unseen participants. With unseen videos, baseline (c) has nothing to use and equals (a). Trial position predicts nothing \src{results/baselines.csv}. \todo{confirmation values.}
-
+\section{Discovery results in full}\label{app:results}
 \begin{table}[h]
 \centering\small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccc}
 \toprule
-& \multicolumn{3}{c}{Unseen participant (6,066 trials)} & + unseen video (1,228) \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-5}
-Predictor & $r$ within & $R^2$ & MAE & $R^2$ \\
+Signal (arousal) & Alone & Loss when removed & Shapley value \\
 \midrule
-(a) overall mean & -- & 0.00 & 0.86 & $-0.01$ \\
-(b) own mean (oracle) & -- & 0.00 & 0.86 & 0.09 \\
-(c) video mean (training) & 0.55 [0.50, 0.60] & 0.31 [0.24, 0.36] & 0.67 & $-0.01$ \\
-control (d) position only & $-0.03$ [$-0.07$, 0.01] & 0.00 & 0.86 & $-0.01$ \\
+EEG & 0.066 [0.035, 0.098] & 0.008 [$-0.013$, 0.028] & 0.031 [0.006, 0.056] \\
+Resp & 0.081 [0.050, 0.111] & 0.036 [0.012, 0.058] & 0.052 [0.026, 0.078] \\
+GSR & 0.039 [0.008, 0.069] & 0.006 [$-0.007$, 0.018] & 0.017 [$-0.003$, 0.036] \\
 \bottomrule
 \end{tabular}
-\caption{Trivial baselines, z-scored arousal, discovery (79 participants with a recording). Constant predictors have no within-participant $r$. Raw arousal gives the same picture ((c): $r=0.55$, $R^2=0.26$). \src{results/baselines.csv}}
-\label{tab:baselines}
+\caption{Step C3, \textbf{discovery}: contribution of each signal to the within-participant $r$ of the combined model (0.100). Valence: ECG + Resp $-$ ECG = +0.014 [$-0.005$, 0.032], $p = 0.076$. \src{results/step_c_discovery_contributions.csv}}
 \end{table}
 
-\subsection{Step A: do the signals respond, when, and what do they carry?}
-\todo{A1--A4.} Planned: response curve per signal (participant z-scored, averaged per participant, then over participants with a participant-resampled interval; per-time-point test against baseline with sign flips over participants and a maximum statistic) and the share of responders; onset and half-peak time per signal with jackknife intervals over participants; the time-resolved within-participant correlation with arousal against a shuffled band, which gives each signal's window; the four main tests A (ridge per signal, both metrics, controls).
-
 \begin{figure}[h]\centering
-\figplaceholder{Figure 1 (A1--A3): response curves of EEG alpha, heart rate, breathing and skin conductance, $-5$ to $+20$ s, video on/off and rating period marked; below, information about arousal over time.}
-\caption{\todo{caption}}
+\includegraphics[width=0.75\linewidth]{step_c_discovery_subsets.png}
+\caption{Step C2, \textbf{discovery}: within-participant $r$ of every subset of signals; dashed line: best single signal. \src{figures/step_c_discovery_subsets.png}}
 \end{figure}
 
-\subsection{Step B: crowd or self?}
-\todo{B2, B4, B6.} Planned: ceilings (split-half reliability of the crowd rating; own-rating reliability from the 35 repeated pairs, arousal $r = 0.34$ [0.01, 0.60] \src{reports/2026-11-19_repeated_videos.md}; the variance split); the target $\times$ situation grid with baselines and ceilings drawn in (main tests B); the personalisation curve for $k = 0, 5, 10, 20$ calibration trials, three models (rating style only, generic physiology, personal physiology).
-
-\begin{figure}[h]\centering
-\figplaceholder{Figure 2 (B2, B4): own / crowd / deviation $\times$ unseen participant / unseen participant + video, with baselines and ceilings. Figure 3 (B6): score against $k$, three lines.}
-\caption{\todo{caption}}
-\end{figure}
-
-\subsection{Step C: do the signals add up?}
-\todo{C1--C3.} Planned: score of all 15 subsets of the four signals, sorted, best single signal marked (main test C); for each signal its score alone, the loss when removed, and its Shapley value, with intervals.
-
-\begin{figure}[h]\centering
-\figplaceholder{Figure 4 (C2, C3): score per subset of signals; contribution table.}
-\caption{\todo{caption}}
-\end{figure}
-
-\subsection{Negative controls}
-\todo{table: controls (a)--(d) next to each main result; if (b), (c) or (d) is above chance, the result again with trial position and the previous rating as covariates.}
-
-%======================================================================
-\section{Discussion}
-\todo{after gates G1--G3: which story holds (TODO 10.6). Biology of the responses (Clarisa). A null on the deviation is ``not detectable at this rating reliability'', not ``absent''.}
-\todo{``What HABS could do next'' (TODO 10.7).}
-
-\subsection{Limitations}\label{sec:limits}
-Our ground truth is self-report only: one rating per 10-second video, whose reliability is weak and poorly measured (arousal $r = 0.34$ [0.01, 0.60] between two views of the same video, from only 35 pairs, all of neutral clips) \src{reports/2026-11-19_repeated_videos.md}. Ten seconds is short for slow signals such as skin conductance \REF{skin conductance response latency and duration}, and holds only about 13 heartbeats at the median heart rate of 75 bpm \src{reports/2026-11-24_feature_table_discovery.md}. The stimuli are not controlled: the videos are not part of the documented release, the interval of each source video that was shown is not known, and their low-level properties (brightness, motion, sound) cannot be measured, so they cannot be separated from emotion. Videos were chosen in part from each participant's stated associations \src{DATASET.md}, so the people who rated a video are not a random sample, which affects the crowd rating of step B. We could not use gaze or pupil, because their timing is not aligned with the other signals. The EEG preprocessing is only partly documented, and the signal methods are first versions: the beat, breath and fast skin-conductance detectors, the pre-video baseline and the EEG artefact threshold were not validated signal by signal, and the large EEG amplitudes left in about half of the trials and the flat skin conductance in 19\% of them \src{reports/2026-11-24_feature_table_discovery.md} are handled only by quality columns \todo{update when section 4 or the freeze replaces them}. Trial timing is shown only at group level and only to within a few hundred milliseconds, with a test chosen after single-participant checks had mostly failed \src{reports/2026-11-22_timing_group.md}; no claim below that precision is made. One labelled trial in six has no released recording, for reasons not documented \src{results/check_trials.csv}. Features are standardised over the whole session, which a real-time system could not do. Before the confirmation run, exploratory models were fitted on the ratings of all participants, confirmation included, and three modelling choices were made after seeing them; these results are reported as exploratory only. Finally, all results come from one dataset, one laboratory protocol and one population \todo{check with the dataset paper}.
+\todo{negative controls (a)--(d) for every B cell (now in \code{results/crowd_discovery.csv}); trivial baselines in both situations (\code{results/baselines.csv}); discovery against confirmation for every main number.}
 
 \end{document}
