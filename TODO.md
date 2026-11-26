@@ -321,8 +321,9 @@ Vocabulary used below, for a trial where participant *p* watches video *v*:
 
 Two facts that shape this step: (1) apart from the 9 neutral videos that everyone sees, videos were chosen from each participant's preferences (Domenico, not sure), so the crowd of a video is not a random sample of people; (2) for valence the video explains 74% of the variance, so step B is mainly about arousal.
 
-- [~] (Volodya; exploration by Ilyass, handed over 25 Nov) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
+- [x] (Volodya, 26 Nov; exploration by Ilyass, handed over 25 Nov) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
   **Done when:** a test proves that changing a test participant's ratings does not change any crowd rating used for that fold.
+  *`section10/crowd.py` (`fold_targets`), test in `tests/test_crowd.py`. Discovery: cohorts do not rate a video differently (between-cohort share of within-video variance 0.129, chance 0.137, p = 0.80, `results/crowd_discovery_cohorts.csv`), so cohorts are pooled; the 20-rater rule keeps about 70% of test trials on discovery (64 training participants per fold). `reports/2026-11-25_crowd_b4.md`.*
 - [ ] **[Must] B2. How good can a prediction be? (ceilings)**
   (1) Reliability of the crowd rating: split the raters of each video in two random halves, correlate the two means over videos (repeat 100 times).
   (2) Reliability of the own rating: already measured from the 35 repeated pairs (arousal r = 0.34 [0.01, 0.60], valence r = 0.55; Selima, 19 Nov). Report it as a weak, probably pessimistic ceiling (neutral videos only).
@@ -359,17 +360,17 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 ### 10.5 Step C: Do the signals add up?
 
-- [x] (Volodya, 25 Nov) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
+- [~] (Volodya) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
   **Done when:** a table with four prediction columns per target exists, and a test confirms that each prediction comes from a model that did not see that participant. When these columns feed a second model, the folds are nested (the second model is also evaluated on unseen participants).
-  *`data/models/opinions_<group>_<target>.csv.gz` (own arousal and valence); test in `tests/test_section10.py`. Crowd and deviation after B4.*
-- [x] (Volodya, 25 Nov) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
+  *Reopened 26 Nov: rebuilt on Clarisa's A4 features (`step_a4.py`, A3 windows), which replace the first version on `section10/models.py` features.*
+- [~] (Volodya) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
   *Output:* one figure: score per subset, sorted, best single signal marked.
   **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
-  *Own arousal and valence (`reports/2026-11-25_models_discovery.md`): first numbers wrong (bug in `combine.py`, fixed 25 Nov), rerun pending. Crowd and deviation are C6, after B4.*
-- [x] (Volodya, 25 Nov) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
+  *First version (25 Nov) wrong (bug in `combine.py`, fixed) and on the old A4 features; being rebuilt on Clarisa's A4. Crowd and deviation are C6, after B4.*
+- [~] (Volodya) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.
-  *`results/models_discovery_contributions.csv`.*
+  *Being rebuilt with C2.*
 - [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
   **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
 - [ ] **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
