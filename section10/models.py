@@ -17,9 +17,9 @@ from pathlib import Path
 import pandas as pd
 
 from baselines import video_mean
-from evaluate import chance_columns, evaluate, interval, scores
+from evaluate import chance_columns, evaluate
 from feature_table import FOLDERS, JOIN_KEY, load_feature_table
-from section10.combine import all_against_best, contributions, resampled_r, stacked_predictions, subsets, summary
+from section10.combine import c_tables, stacked_predictions
 from section10.ridge import ridge_chance, ridge_on
 from splits import participant_folds, participants
 from trials import load_trials
@@ -108,13 +108,7 @@ def combination_rows(trials, columns, target, folds, group):
     opinions = ROOT / "data" / "models" / f"opinions_{group}_{target}.csv.gz"
     opinions.parent.mkdir(parents=True, exist_ok=True)
     pred.to_csv(opinions, index=False)
-    rows = [{"analysis": "C2 subset", "signal": name, "n_features": name.count("+") + 1}
-            | scores(pred, "y", name) | interval(pred, "y", name) for name in subsets(SIGNALS)]
-    r = resampled_r(pred, subsets(SIGNALS))
-    parts = [{"signal": s, "measure": m} | summary(values[m])
-             for s, values in contributions(r, SIGNALS).items() for m in values]
-    parts.append({"signal": "all against best single", "measure": "r_within difference"}
-                 | all_against_best(r, SIGNALS))
+    rows, parts = c_tables(pred, SIGNALS)
     return rows, parts
 
 
