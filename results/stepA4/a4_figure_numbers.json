@@ -1,0 +1,122 @@
+{
+ "arousal_z": {
+  "eeg_alpha_occipital": {
+   "status": "ok",
+   "r": 0.0658014908535415,
+   "r_low": 0.0354841320752438,
+   "r_high": 0.0978411646857521,
+   "chance_low": -0.0378772863027346,
+   "chance_high": 0.0348144579543545,
+   "r2": 0.00350565810589,
+   "mae": 0.8569332176242206,
+   "pre_video_r": -0.0040700513919586,
+   "pre_video_r_low": -0.0390436836456784,
+   "pre_video_r_high": 0.0314603455825491,
+   "next_trial_r": -0.0152373296543634,
+   "next_trial_r_low": -0.0461750855461195,
+   "next_trial_r_high": 0.0159925955308554
+  },
+  "heart_rate": {
+   "status": "no_A3_window",
+   "r": null,
+   "r_low": null,
+   "r_high": null,
+   "chance_low": null,
+   "chance_high": null,
+   "r2": null,
+   "mae": null
+  },
+  "breath_rate": {
+   "status": "ok",
+   "r": 0.0805005440003526,
+   "r_low": 0.0499023640074171,
+   "r_high": 0.1105745878774215,
+   "chance_low": -0.0387078960419607,
+   "chance_high": 0.032806315619194,
+   "r2": 0.0029962945942655,
+   "mae": 0.8579263353587748,
+   "pre_video_r": 0.0410791211708049,
+   "pre_video_r_low": 0.0069299524111322,
+   "pre_video_r_high": 0.0756177614578562,
+   "next_trial_r": -0.0272042290734445,
+   "next_trial_r_low": -0.0587859142463181,
+   "next_trial_r_high": 0.0036100190376325
+  },
+  "skin_fast": {
+   "status": "ok",
+   "r": 0.0388303893077516,
+   "r_low": 0.0075206914055782,
+   "r_high": 0.0693622311304558,
+   "chance_low": -0.0391569185070368,
+   "chance_high": 0.0333248648781758,
+   "r2": 0.0014682263714285,
+   "mae": 0.8586375058690164,
+   "pre_video_r": 0.0198940353493701,
+   "pre_video_r_low": -0.0070848651526003,
+   "pre_video_r_high": 0.0449244879848957,
+   "next_trial_r": 0.0054401206334894,
+   "next_trial_r_low": -0.0213401339740359,
+   "next_trial_r_high": 0.0323692403994012
+  },
+  "video_mean": {
+   "r": 0.5490458282079638,
+   "r_low": 0.4920330879691462,
+   "r_high": 0.6005345304867554,
+   "r2": 0.2990955635958332
+  },
+  "trial_position_only": {
+   "r": -0.0454477225389907,
+   "r_low": -0.0809947016806239,
+   "r_high": -0.0073976132640089,
+   "r2": -0.0011440105497357
+  }
+ },
+ "valence_z": {
+  "eeg_alpha_occipital": {
+   "status": "no_A3_window",
+   "r": null,
+   "r_low": null,
+   "r_high": null,
+   "chance_low": null,
+   "chance_high": null,
+   "r2": null,
+   "mae": null
+  },
+  "heart_rate": {
+   "status": "ok",
+   "r": 0.0669970175794322,
+   "r_low": 0.0339308312989964,
+   "r_high": 0.1044690885993584,
+   "chance_low": -0.0346726629270148,
+   "chance_high": 0.0335408678729205,
+   "r2": 0.0023430704419931,
+   "mae": 0.8923953788233265
+  },
+  "breath_rate": {
+   "status": "ok",
+   "r": 0.0577946241950816,
+   "r_low": 0.0236336708458445,
+   "r_high": 0.0918515165512597,
+   "chance_low": -0.0367307105853056,
+   "chance_high": 0.0341500302593985,
+   "r2": 0.0014711256925443,
+   "mae": 0.8928582887996149
+  },
+  "skin_fast": {
+   "status": "no_A3_window",
+   "r": null,
+   "r_low": null,
+   "r_high": null,
+   "chance_low": null,
+   "chance_high": null,
+   "r2": null,
+   "mae": null
+  },
+  "video_mean": {
+   "r": 0.855506059710753,
+   "r_low": 0.833821494877881,
+   "r_high": 0.8746974766328885,
+   "r2": 0.7171916025265188
+  }
+ }
+}
