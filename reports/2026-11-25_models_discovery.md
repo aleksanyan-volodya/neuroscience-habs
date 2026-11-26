@@ -20,4 +20,4 @@ Controls (arousal): (c) at chance for all four signals (p ≥ 0.16); (b) at chan
 
 **Still open.** Resp control (b) is above chance: the rules (part 7) ask for a second version with trial position and the previous trial's rating as covariates. Not done; until then Resp's A4 result cannot be told apart from a pre-video effect. B tests and C6 after B1/B4. One EEG refit takes 58 s on a laptop, so the chance level uses `section10/ridge.py` (the same ridge solved for all shuffles at once).
 
-**Correction (25 Nov, evening).** The C2 subsets of 2–4 signals, C3 and test C above came from a bug in `section10/combine.py` (see `reports/2026-11-25_crowd_b4.md`); they will be replaced after the rerun. A4 and the controls are unchanged.
+**Correction (25 Nov, evening).** Replaced on 26 Nov by `reports/2026-11-26_step_c.md` (step C on Clarisa's A4 features). The C2 subsets of 2–4 signals, C3 and test C above came from a bug in `section10/combine.py` (see `reports/2026-11-25_crowd_b4.md`); they will be replaced after the rerun. A4 and the controls are unchanged.

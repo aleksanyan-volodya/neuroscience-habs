@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from baselines import ridge_predict
-from evaluate import cross_val_predict, metrics_from_sums, participant_weights, per_participant
+from evaluate import cross_val_predict, interval, metrics_from_sums, participant_weights, per_participant, scores
 from section10.ridge import ridge_on
 from splits import fold_roles, participant_folds
 
@@ -86,3 +86,16 @@ def all_against_best(r, signals):
     best = max(signals, key=lambda s: r[s].iloc[0])
     difference = r["+".join(signals)] - r[best]
     return {"best_single": best} | summary(difference) | {"p": float((difference.iloc[1:] <= 0).mean())}
+
+
+def c_tables(pred, signals):
+    """Rows of the results tables: C2 (score and interval of every subset), C3 and main test C."""
+    names = subsets(signals)
+    rows = [{"analysis": "C2 subset", "signal": name, "n_features": name.count("+") + 1}
+            | scores(pred, "y", name) | interval(pred, "y", name) for name in names]
+    r = resampled_r(pred, names)
+    parts = [{"signal": s, "measure": m} | summary(values[m])
+             for s, values in contributions(r, signals).items() for m in values]
+    parts.append({"signal": "all against best single", "measure": "r_within difference"}
+                 | all_against_best(r, signals))
+    return rows, parts
