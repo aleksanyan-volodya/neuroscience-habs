@@ -335,10 +335,12 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   - *unseen participant, unseen video*: success here means the signals carry emotion information that generalises to new videos.
   The two "seen participant" cells of the full 2 × 2 are **[Should]**.
   **Done when:** the splits function of section 3 produces these situations from the participant and video split files, and the trivial baselines of section 6 are computed in each.
-- [~] (Volodya) **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
+  *`splits.fold_roles(unseen_videos=True)` + `split_files/video_folds.csv`, used by `section10/crowd.py`; baseline (c) in both situations (`results/crowd_discovery.csv`). Left: baselines (a) and (b), constant within a person, so only their pooled R² is meaningful.*
+- [x] (Volodya, 26 Nov) **[Must] B4. Predict the three targets from physiology.** Same simple model as A4 (per signal and all together), three targets, both situations of B3.
   *Output:* the central figure of the project: a small grid, target × situation, with baselines and ceilings drawn in.
   *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
   **Done when:** every cell has a score, an interval and the four negative controls.
+  *Discovery, 26 Nov (`reports/2026-11-26_b4_discovery.md`, `figures/crowd_discovery.png`): Clarisa's A4 features, all signals together: B-crowd (unseen video) r = 0.066 [−0.016, 0.149], p = 0.055; B-deviation r = −0.008 [−0.049, 0.033], p = 0.67. Controls (b)–(d) in every cell: at chance on seen videos; on unseen videos B-crowd's control (b) pre-video only is as large as B-crowd itself (0.072, p = 0.053).*
 - [ ] **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
   (1) *rating style only*: the crowd model shifted by this person's mean rating on the k trials, no physiology of theirs;
   (2) *generic physiology*: the model trained on other people, plus the same shift;
@@ -360,17 +362,17 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 ### 10.5 Step C: Do the signals add up?
 
-- [~] (Volodya) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
+- [x] (Volodya, 26 Nov) **[Must] C1. One "opinion" per signal.** For each signal, keep its out-of-fold prediction from A4/B4 (the prediction made for a participant by a model that never saw them). Each signal is thus reduced to one number per trial. All of step C works on these four numbers: this puts a 186-feature EEG and a 2-feature heart signal on equal footing and keeps the statistics simple.
   **Done when:** a table with four prediction columns per target exists, and a test confirms that each prediction comes from a model that did not see that participant. When these columns feed a second model, the folds are nested (the second model is also evaluated on unseen participants).
-  *Reopened 26 Nov: rebuilt on Clarisa's A4 features (`step_a4.py`, A3 windows), which replace the first version on `section10/models.py` features.*
-- [~] (Volodya) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
+  *Rebuilt 26 Nov on Clarisa's A4 features (`section10/a4_features.py`, shared with step B; `python -m section10.step_c`): opinions in `data/models/step_c_opinions_<group>_<target>.csv.gz`, only signals with an A3 window (arousal: EEG, Resp, GSR; valence: ECG, Resp). No-leak test in `tests/test_section10.py`. `reports/2026-11-26_step_c.md`.*
+- [x] (Volodya, 26 Nov) **[Must] C2. All combinations.** Score every subset of the four signals (15 subsets) for the main targets of step B.
   *Output:* one figure: score per subset, sorted, best single signal marked.
   **Done when:** the main test "all four against the best single" has its interval (resampling participants, paired).
-  *First version (25 Nov) wrong (bug in `combine.py`, fixed) and on the old A4 features; being rebuilt on Clarisa's A4. Crowd and deviation are C6, after B4.*
-- [~] (Volodya) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
+  *Arousal: all three − best single (Resp) = +0.020 [−0.004, 0.046], one-sided p = 0.058 (`reports/2026-11-26_step_c.md`; `figures/step_c_discovery_subsets.png`). The 25 Nov version is replaced (bug in `combine.py`, old features). Crowd and deviation are C6, after B4.*
+- [x] (Volodya, 26 Nov) **[Must] C3. Each signal's own contribution.** From the 15 scores, compute for each signal (a) its score alone, (b) what is lost when it is removed from the full set, (c) its average contribution over all orders of adding signals (Shapley value).
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.
-  *Being rebuilt with C2.*
+  *`results/step_c_discovery_contributions.csv`: only Resp loses something when removed (0.036 [0.012, 0.058]).*
 - [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
   **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
 - [ ] **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.

@@ -22,27 +22,27 @@ Consequences: these results are **exploratory** (one sentence in the PDF). None 
 ## 3. Features
 - Source: the feature table (`feature_table.py`, `reports/feature_table_dictionary.md`) at the freeze commit. Confirmation is built by the same code (`JOB = "feature_table_confirmation"`) only after the freeze.
 - Placeholder methods (beat and breath detection, GSR fast part, `pre` = −3 to 0 s) are frozen as they are, unless section 4 replaces them before the freeze: **TO DECIDE**.
-- Columns entering each signal's model, and their windows: **PROPOSED (25 Nov, Volodya; fixed before any model result, no search; the table's windows, not A3's, which is not done)**. Every column z-scored within participant-day, after the subtraction. Used by `section10/models.py`.
-  | Signal | Columns | Window |
-  |---|---|---|
-  | EEG | `eeg_<band>_<channel>_<window>`, 3 bands (theta, alpha, beta) × 62 channels × 2 windows = 372 columns | early 1–3 s, late 3–10 s |
-  | ECG | `heart_rate_<window>` − `heart_rate_pre` (2 columns) | early, late; pre = −3 to 0 s |
-  | Respiration | `breath_rate_<window>` − `breath_rate_pre`, `breath_depth_<window>` − `breath_depth_pre` (4) | early, late; pre |
-  | GSR | `skin_level_<window>` − `skin_level_pre`, `skin_fast_<window>` − `skin_fast_pre` (4) | early, late; pre |
-  Controls with the same model: (b) the `pre` columns alone (EEG 186 columns, body signals the raw `pre` values); (c) the columns above taken from the next kept trial of the same recording.
+- Columns entering each signal's model, and their windows: **PROPOSED (26 Nov, Volodya: Clarisa's A4, `step_a4.py`, replaces the 25 Nov proposal)**. One column per signal and target: the mean of the curve z-scored within participant-day (no baseline subtraction) over the window A3 chose on discovery (bin centres, s; EEG without the first second). A signal without a window has no model for that target. Built for any group by `section10/a4_features.py`.
+  | Signal | Curve | Arousal window | Valence window |
+  |---|---|---|---|
+  | EEG | `eeg_alpha_occipital` | 4.125–4.375 | none |
+  | ECG | `heart_rate` | none | 1.875–4.375 |
+  | Respiration | `breath_rate` | 2.875–3.375 | 7.625–9.625 |
+  | GSR | `skin_fast` | 4.625 (one bin) | none |
+  Open before freezing (Clarisa): A3 picked the windows on baseline-subtracted curves, A4 does not subtract the baseline; the windows are 0.25–0.5 s wide and were chosen on the same participants as A4's discovery scores.
 - Trials kept: `has_recording` and not `not_1khz` (drops the 137 cohort 1 trials at 998–999 Hz) **and an arousal rating**. Quality drops (EEG `eeg_max_abs_uv` threshold, flat GSR: `gsr_range_us`, few beats or breaths): **TO DECIDE**; each analysis reports how many trials it drops.
 
 ## 4. Models
-Ridge as in part 1, one model per signal (A4, B4). Combination of signals for C: **PROPOSED (25 Nov, Volodya)**: the four out-of-fold "opinions" of C1 fed to a second ridge (same penalty search), nested: inside each outer fold the opinions of the training participants are themselves out-of-fold (inner `participant_folds(training participants, 5, seed=0)`); test opinions come from models fitted on all training participants. "Best single signal" = the single-signal subset with the highest observed score; test C = one-sided share of 2,000 paired participant resamples where all four minus best single is ≤ 0. Shapley values take the empty set as r = 0. `section10/combine.py`.
-Step B targets and model: **PROPOSED (25 Nov, Volodya; fixed before any B result)**. In each outer fold, crowd rating of a video = mean z-scored arousal of that fold's training participants (each once per video, repeated views averaged; a training trial's own participant left out of its crowd), only for videos rated by at least 20 training participants (rules part 1); deviation = own − crowd; built from all labelled trials of the group, cohorts pooled. Trials whose video has fewer raters are dropped from all three targets, so own, crowd and deviation are scored on the same trials. "Physiology" in the B tests = all four signals through the second ridge of C2 (same columns, same nesting; inner opinions from unseen-participant folds in both situations). Chance: 1,000 within-participant shuffles of the fold's target with refit, drawn inside each outer fold among its kept trials. `section10/crowd.py`.
+Ridge as in part 1, one model per signal (A4, B4). Combination of signals for C: **PROPOSED (25 Nov, Volodya; on the part 3 features from 26 Nov)**: the out-of-fold "opinions" of C1 (only the signals with a window: three for arousal) fed to a second ridge (same penalty search), nested: inside each outer fold the opinions of the training participants are themselves out-of-fold (inner `participant_folds(training participants, 5, seed=0)`); test opinions come from models fitted on all training participants. "Best single signal" = the single-signal subset with the highest observed score; test C = one-sided share of 2,000 paired participant resamples where all available signals minus best single is ≤ 0. Shapley values take the empty set as r = 0. `section10/combine.py`, run by `section10/step_c.py`.
+Step B targets and model: **PROPOSED (25 Nov, Volodya; fixed before any B result; a stopped run of 25 Nov printed own and crowd on seen videos with the old features, never a main-test cell; the switch to A4 features on 26 Nov was decided for step A, not from B results)**. In each outer fold, crowd rating of a video = mean z-scored arousal of that fold's training participants (each once per video, repeated views averaged; a training trial's own participant left out of its crowd), only for videos rated by at least 20 training participants (rules part 1); deviation = own − crowd; built from all labelled trials of the group, cohorts pooled. Trials whose video has fewer raters are dropped from all three targets, so own, crowd and deviation are scored on the same trials. "Physiology" in the B tests = every signal with an arousal A3 window (26 Nov: EEG, Resp, GSR; Clarisa's A4 features, `section10/a4_features.py`) through the second ridge of C2 (same nesting; inner opinions from unseen-participant folds in both situations). Folds as in `step_a4.py`: `participant_folds(sorted participants with an arousal rating, 5, seed=0)`. Chance: 1,000 within-participant shuffles of the fold's target with refit, drawn inside each outer fold among its kept trials. `section10/crowd.py`.
 
 ## 5. Main tests (7, z-scored arousal, metric = within-participant r, Holm over the 7)
 | Test | Prediction | Situation | Discovery analysis |
 |---|---|---|---|
 | A-EEG, A-ECG, A-Resp, A-GSR | each signal alone | unseen participant | A4 done (`reports/2026-11-25_models_discovery.md`) |
-| B-crowd | crowd rating (B1, training participants only), all four signals | unseen participant + video | B4: `section10/crowd.py` |
-| B-deviation | own − crowd, all four signals | unseen participant | B4: `section10/crowd.py` |
-| C | all four beat the best single one (one-sided, paired participant resamples) | unseen participant | C2 done (same report) |
+| B-crowd | crowd rating (B1, training participants only), all signals together | unseen participant + video | B4 done with controls (`reports/2026-11-26_b4_discovery.md`) |
+| B-deviation | own − crowd, all signals together | unseen participant | B4 done with controls (same report) |
+| C | all available signals (three for arousal: no heart-rate window) beat the best single one (one-sided, paired participant resamples) | unseen participant | C2 done on A4 features (`reports/2026-11-26_step_c.md`) |
 
 ## 6. Exploratory (labelled so in the PDF)
 Everything not in part 5: valence, raw ratings, timing (A1–A3, A5), personalisation (B6, B8), emotion classes, the "seen participant" cells, part 2's runs, LaBraM and XGBoost models.
@@ -50,7 +50,7 @@ Everything not in part 5: valence, raw ratings, timing (A1–A3, A5), personalis
 ## 7. Confirmation run (keeper: Volodya)
 1. Freeze commit (this file renamed); hash: **TO FILL**.
 2. One GPU job with `JOB = "feature_table_confirmation"` (about 16,900 trials with a recording; at 0.06 s per trial, about 20 minutes). Download with `python -m section5.download_table`.
-3. One script runs part 5 on confirmation with every choice above: `python -m section10.models confirmation` for the A and C tests and `python -m section10.crowd confirmation` for the B tests (**PROPOSED**). The 1,000 shuffle refits use `section10/ridge.py`, the same ridge solved for all shuffles at once (tested equal to `evaluate.chance` with `baselines.ridge_predict`).
+3. One script runs part 5 on confirmation with every choice above: `python step_a4.py` for the A tests (cannot read confirmation yet: `step_a.load` refuses it), `python -m section10.step_c confirmation` for C and `python -m section10.crowd confirmation` for the B tests (**PROPOSED**). The 1,000 shuffle refits use `section10/ridge.py`, the same ridge solved for all shuffles at once (tested equal to `evaluate.chance` with `baselines.ridge_predict`).
 4. Results go next to their discovery values (supplementary table).
 
 ## 8. Deviations after the freeze

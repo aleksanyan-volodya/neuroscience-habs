@@ -84,7 +84,6 @@ def test_fold_predictions_equal_combine(monkeypatch):
     df = toy()
     folds = participant_folds(df["participant_id"].unique(), 5, seed=0)
     columns = {"A": ["x0"], "B": ["x1", "x2"]}
-    monkeypatch.setattr(crowd, "ALL", "A+B")
     targets = {k: crowd.fold_targets(df, means_of(df), folds.index[folds != k]) for k in range(5)}
     ours = crowd.fold_predictions(df, columns, targets, folds, False, "own")
     expected = stacked_predictions(df, columns, "arousal_z", folds)
@@ -93,3 +92,19 @@ def test_fold_predictions_equal_combine(monkeypatch):
         assert ours[name][:, 0] == pytest.approx(expected[f"{name} opinion"].to_numpy(), abs=1e-8)
     assert ours["A+B"][:, 0] == pytest.approx(expected["A+B"].to_numpy(), abs=1e-8)
     assert ours["y"].shape == ours["A+B"].shape == (len(df), 4)
+
+
+def test_controls_next_trial_and_single_signal(monkeypatch):
+    """(c) takes the next trial of the same recording (NaN for the last); one signal gives one prediction per trial."""
+    monkeypatch.setattr(crowd, "MIN_RATERS", 3)
+    monkeypatch.setattr(evaluate, "N_SHUFFLES", 2)
+    df = toy().assign(recording_day=1, pre_x0=0.0)
+    df["onset_s"] = df.groupby("participant_id").cumcount()[::-1].to_numpy() * 30.0  # reversed order in time
+    trials, controls = crowd.with_controls(df, {"A": ["x0"]}, {"pre": {"A": "pre_x0"}})
+    later = df.sort_values(["participant_id", "onset_s"])
+    expected = later.groupby("participant_id")["x0"].shift(-1).reindex(df.index)
+    assert trials["next|x0"].to_numpy() == pytest.approx(expected.to_numpy(), nan_ok=True)
+    folds = participant_folds(df["participant_id"].unique(), 5, seed=0)
+    targets = {k: crowd.fold_targets(df, means_of(df), folds.index[folds != k]) for k in range(5)}
+    out = crowd.fold_predictions(trials, controls["control (d) position only"], targets, folds, False, "own")
+    assert out["position"].shape == out["y"].shape == (len(df), 3)
