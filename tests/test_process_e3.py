@@ -67,6 +67,7 @@ def job(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize("name,prefix,models", [
+    ("e3_models", "d6e3", {"ridge_eeg", "ridge_physio", "ridge_both", "xgb_eeg", "xgb_physio", "xgb_both", "video_mean"}),
     ("e3a_models", "d6e3a", {"ridge_eeg", "ridge_physio", "xgb_eeg", "xgb_physio", "video_mean"}),
     ("e3b_models", "d6e3b", {"ridge_both", "xgb_both", "video_mean"}),
 ])
@@ -76,19 +77,19 @@ def test_e3_job_end_to_end(job, monkeypatch, capsys, name, prefix, models):
     process.process(data_dir, out_dir)
     log = capsys.readouterr().out
     assert state["build_features_calls"] == N_PEOPLE  # once per participant
-    assert "EEG band powers: 180 of 180 trials have the 310 numbers" in log and f"=== Experiment E3, job {name[:3]} ===" in log
+    assert "EEG band powers: 180 of 180 trials have the 310 numbers" in log and f"=== Experiment E3, job {name.split('_')[0]} ===" in log
     for file in (f"{prefix}_results.csv", f"{prefix}_comparisons.csv", f"{prefix}_folds.csv", f"{prefix}_predictions.csv",
                  "d6_features.csv", "d6e_eeg310_index.csv", "d6e_eeg310_columns.csv"):
         assert (out_dir / file).is_file(), file
     assert not list(out_dir.glob("d6e1_*")) and not list(out_dir.glob("d6e2_*"))  # E1 and E2 are not run in this job
-    other = "d6e3b" if prefix == "d6e3a" else "d6e3a"
-    assert not list(out_dir.glob(f"{other}_*"))  # the other E3 job is not run either
+    for other in {"d6e3", "d6e3a", "d6e3b"} - {prefix}:
+        assert not list(out_dir.glob(f"{other}_*"))  # the other E3 jobs are not run either
     assert not (out_dir / "d6e_eeg310.npy").exists() and not (out_dir / "features").exists()  # big files removed
     # column 0 of the 310 numbers holds the rating: ridge finds it only if every participant's numbers sit next to
     # his own trials (the rows are those of the table)
     results = pd.read_csv(out_dir / f"{prefix}_results.csv").set_index(["target", "model"])["R2"]
     assert set(results.loc["t2"].index) == models
-    ridge = "ridge_eeg" if prefix == "d6e3a" else "ridge_both"
+    ridge = "ridge_both" if prefix == "d6e3b" else "ridge_eeg"
     assert results["t2", ridge] > 0.2
     assert len(pd.read_csv(out_dir / f"{prefix}_predictions.csv")) == len(table)
 
@@ -107,8 +108,8 @@ def test_e3_job_saves_the_finished_folds_when_it_is_too_slow(job, monkeypatch, c
 def test_e3_jobs_are_known_to_process():
     """The two JOB names, the time limit and the dispatch to d6e3_models exist; the other jobs are not changed."""
     assert process.E3_JOB_LIMIT_S == 55 * 60
-    assert {"e3a", "e3b"} == set(d6e3_models.JOBS)
-    for name in ("e3a_models", "e3b_models"):
+    assert {"e3", "e3a", "e3b"} == set(d6e3_models.JOBS)
+    for name in ("e3_models", "e3a_models", "e3b_models"):
         assert name.split("_")[0] in d6e3_models.JOBS  # the key process.py gives to run_in_job
 
 

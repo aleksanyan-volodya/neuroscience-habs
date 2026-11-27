@@ -84,6 +84,9 @@ def test_the_jobs_and_their_models():
     assert m.models_of("e3b") == ["ridge_both", "xgb_both", "video_mean"]
     assert m.JOBS["e3a"]["comparisons"] == [("xgb_eeg", "ridge_eeg"), ("xgb_physio", "ridge_physio")]
     assert m.JOBS["e3b"]["comparisons"] == [("xgb_both", "ridge_both")]
+    assert m.JOBS["e3"]["modes"] == ("eeg", "physio", "both")  # the three blocks of e3a and e3b in one job
+    assert m.models_of("e3") == ["ridge_eeg", "ridge_physio", "ridge_both", "xgb_eeg", "xgb_physio", "xgb_both", "video_mean"]
+    assert m.JOBS["e3"]["comparisons"] == m.JOBS["e3a"]["comparisons"] + m.JOBS["e3b"]["comparisons"]
 
 
 def test_the_blocks_have_the_right_columns():
@@ -202,6 +205,20 @@ def test_the_two_jobs_use_the_same_folds_and_targets():
         np.testing.assert_allclose(pa[t]["video_mean"], pb[t]["video_mean"])
 
 
+def test_the_single_job_gives_the_same_predictions_as_the_two_jobs():
+    """Running E3 in one job must not change a number: e3 = e3a + e3b (same folds, same search, same seeds)."""
+    table, x = synthetic(n_people=20, per=10, seed=13)
+    p3, f3, _ = m.cross_validate(table, x, 5, "e3")
+    pa, _, _ = m.cross_validate(table, x, 5, "e3a")
+    pb, _, _ = m.cross_validate(table, x, 5, "e3b")
+    for t in m.TARGET_KEYS:
+        for name in ("ridge_eeg", "ridge_physio", "xgb_eeg", "xgb_physio"):
+            np.testing.assert_allclose(p3[t][name], pa[t][name], rtol=1e-9, atol=1e-10, err_msg=(t, name))
+        for name in ("ridge_both", "xgb_both"):
+            np.testing.assert_allclose(p3[t][name], pb[t][name], rtol=1e-9, atol=1e-10, err_msg=(t, name))
+    assert {"n_trees_xgb_eeg", "n_trees_xgb_physio", "n_trees_xgb_both"} <= set(f3.columns)
+
+
 def test_the_folds_are_those_of_e1_and_e2():
     table, x = synthetic(n_people=20, per=10, seed=12)
     _, f1 = d6e1_models.cross_validate(table, x, 5)
@@ -209,7 +226,11 @@ def test_the_folds_are_those_of_e1_and_e2():
     assert list(f1[f1["target"] == "t1"]["test_participants"]) == list(f3[f3["target"] == "t1"]["test_participants"])
 
 
-@pytest.mark.parametrize("job,pairs", [("e3a", (("ridge_eeg", "e1"), ("ridge_physio", "physio"))), ("e3b", (("ridge_both", "e1_both_2"),))])
+@pytest.mark.parametrize("job,pairs", [
+    ("e3", (("ridge_eeg", "e1"), ("ridge_physio", "physio"), ("ridge_both", "e1_both_2"))),
+    ("e3a", (("ridge_eeg", "e1"), ("ridge_physio", "physio"))),
+    ("e3b", (("ridge_both", "e1_both_2"),)),
+])
 def test_the_ridge_controls_are_those_of_e1(job, pairs):
     table, x = synthetic(n_people=30, per=12, k=40, signal=1.0, physio_signal=1.0, seed=4)
     one, _ = d6e1_models.cross_validate(table, x, 5)
@@ -356,8 +377,8 @@ def test_run_end_to_end(job, tmp_path, capsys):
     assert len(predictions) == len(table) and predictions[[f"y_{t}" for t in m.TARGET_KEYS]].notna().all().all()
     assert {f"{name}_{t}" for name in m.models_of(job) for t in m.TARGET_KEYS} <= set(predictions.columns)
     assert len(pd.read_csv(tmp_path / "out" / f"{prefix}_folds.csv")) == 10
-    other = "d6e3b" if job == "e3a" else "d6e3a"
-    assert not list((tmp_path / "out").glob(f"{other}_*"))  # the other job's files are not written
+    for other in {"d6e3", "d6e3a", "d6e3b"} - {prefix}:
+        assert not list((tmp_path / "out").glob(f"{other}_*"))  # the other jobs' files are not written
     out = capsys.readouterr().out
     assert f"Job {job}" in out and "=== Target t2" in out and "projected total" in out and "PARTIAL" not in out
 
