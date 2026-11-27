@@ -28,6 +28,9 @@
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 - "feature_table_confirmation": the same table for the confirmation participants. Refused
   (PermissionError) until reports/frozen_choices.md exists; for the confirmation run only.
+- "feature_table_breath": recompute only the breathing columns of the discovery files already in
+  $HABS_WORK/feature_table, with the 15 s respiration margin of the 26 Nov fix (feature_table.patch_breath).
+  Skips files already patched, so it can be run again until the log says every file is done.
 
 D6:
 1. Runs d6_01_features.build_table on the chosen participants (ALL_PARTICIPANTS), one at a time.
@@ -105,7 +108,11 @@ from d6_01_features import FEATURES, build_table  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
+<<<<<<< HEAD
+JOB = "feature_table_breath"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3a_models" or "e3b_models" (see the top of this file)
+=======
 JOB = "e3_models"  # "d6", "feature_table", "feature_table_confirmation", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models" or "e3b_models" (see the top of this file)
+>>>>>>> origin/main
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -236,6 +243,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from feature_table import run
 
         return run(Path(data_dir), Path(out_dir), "confirmation" if JOB.endswith("confirmation") else "discovery")
+    if JOB == "feature_table_breath":
+        from feature_table import patch_breath
+
+        return patch_breath(Path(data_dir), Path(out_dir))
     if JOB == "labram_embeddings":
         from d6_labram_embeddings import run as run_embeddings
 

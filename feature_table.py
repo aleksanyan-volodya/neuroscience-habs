@@ -43,6 +43,12 @@ GRID_START_S, GRID_END_S = -5.0, 20.0
 GRID = GRID_START_S + np.arange(round((GRID_END_S - GRID_START_S) * GRID_HZ)) / GRID_HZ  # block starts
 PAD_S = 2.0  # read 2 s more on each side, so that filter edges fall outside the grid
 CUT_S = (GRID_START_S - PAD_S, GRID_END_S + PAD_S)
+# Breathing is read with a longer margin. A grid point gets a rate only between two
+# interval middles, so with a 2 s margin the points near both grid edges existed only
+# when the breaths there were fast: the rate was biased up over about -5..-1 s and
+# +15..+20 s (A1 review, 26 Nov). 15 s holds two slow breaths (8 bpm) on each side.
+RESP_PAD_S = 15.0
+RESP_CUT_S = (GRID_START_S - RESP_PAD_S, GRID_END_S + RESP_PAD_S)
 
 # Windows in seconds after onset. EEG starts 1 s after onset (onset response, 10.1).
 # "pre" is a PLACEHOLDER baseline until the section 4 decision.
@@ -69,10 +75,13 @@ FOLDERS = {"discovery": "feature_table", "confirmation": "feature_table_confirma
 TIME_BUDGET_S = 50 * 60  # stop starting new participants after this (1-hour jobs)
 
 
-def sample_times(n_samples, hz):
-    """Time after onset of each sample of a downsampled cut (centre of its block)."""
+def sample_times(n_samples, hz, start_s=CUT_S[0]):
+    """Time after onset of each sample of a downsampled cut (centre of its block).
+
+    start_s: start of the cut relative to onset (RESP_CUT_S[0] for breathing).
+    """
     block = SFREQ // hz
-    return CUT_S[0] + (np.arange(n_samples) * block + (block - 1) / 2) / SFREQ
+    return start_s + (np.arange(n_samples) * block + (block - 1) / 2) / SFREQ
 
 
 def mean_between(values, times, start, end):
@@ -183,13 +192,14 @@ def heart_features(ecg_1k):
 def breath_features(resp_1k):
     """Breathing rate and depth from breath peaks. PLACEHOLDER (section 4 respiration is open).
 
+    resp_1k is cut over RESP_CUT_S (longer than the other signals, see RESP_PAD_S).
     Low-pass 1 Hz, peaks at least 2 s apart with a prominence above 0.3 standard
     deviations. Rate sits between two peaks; depth (the peak's prominence, in the
     file's arbitrary units) sits at the peak.
     """
     hz = TARGET_HZ["Resp"]
     resp = downsample(resp_1k, hz)
-    times = sample_times(len(resp), hz)
+    times = sample_times(len(resp), hz, RESP_CUT_S[0])
     resp = filtfilt_nan(signal.butter(2, 1.0, btype="lowpass", fs=hz, output="sos"), resp)
     if np.isnan(resp).all():
         empty = np.full(len(GRID), np.nan)
@@ -233,13 +243,19 @@ CURVES = (["heart_rate", "breath_rate", "breath_depth", "skin_level", "skin_fast
 
 def trial_features(bdf_path, eeg_names, onset_s, prev_end_rel_s, next_onset_rel_s):
     """All feature columns of one trial, as a flat dict."""
-    window = cut(bdf_path, eeg_names + ["ECG", "Resp", "GSR"], onset_s + CUT_S[0], onset_s + CUT_S[1])
+    window = cut(bdf_path, eeg_names + ["ECG", "GSR"], onset_s + CUT_S[0], onset_s + CUT_S[1])
+    resp = cut(bdf_path, ["Resp"], onset_s + RESP_CUT_S[0], onset_s + RESP_CUT_S[1])[0]
     n = len(eeg_names)
     out = {**eeg_features(window[:n], eeg_names), **heart_features(window[n]),
-           **breath_features(window[n + 1]), **skin_features(window[n + 2])}
+           **breath_features(resp), **skin_features(window[n + 1])}
+    return to_columns(out, prev_end_rel_s, next_onset_rel_s)
+
+
+def to_columns(features, prev_end_rel_s, next_onset_rel_s):
+    """Flat columns: each curve on the grid (NaN while another video is on screen) and its window means."""
     outside = (GRID < prev_end_rel_s) | (GRID + 1 / GRID_HZ > next_onset_rel_s)  # another video
     row = {}
-    for name, value in out.items():
+    for name, value in features.items():
         if name not in CURVES:
             row[name] = value
             continue
@@ -276,6 +292,7 @@ def participant_table(data_dir, trials):
     rows, off_rate = [], {}  # off_rate: file -> channels not at SFREQ, checked once per file
     for _, trial in trials.iterrows():
         row = {c: trial[c] for c in ID_COLUMNS}
+        row["resp_pad_s"] = RESP_PAD_S  # marks files built with the long breathing margin
         bdf = Path(data_dir) / str(trial["file"])
         if trial["has_recording"] and bdf.is_file():
             names = eeg_channels(bdf)
@@ -355,6 +372,74 @@ def run(data_dir, out_dir, group="discovery"):
         print(f"{participant}: {status} ({seconds} s)", flush=True)
     pd.DataFrame(progress).to_csv(Path(out_dir) / f"{folder.name}_progress.csv", index=False)
     copy_to_out(folder, out_dir)
+
+
+BREATH_PREFIXES = ("breath_rate", "breath_depth", "resp_n_breaths")
+
+
+def patch_breath(data_dir, out_dir, group="discovery"):
+    """Recompute only the breathing columns of the participant files already written (26 Nov fix).
+
+    Files built before RESP_PAD_S existed used a 2 s margin, which biased breath_rate and
+    breath_depth near the grid edges. Rebuilding the whole table would mean several 1-hour
+    jobs (the EEG), and run() skips files that exist. This reads only the Resp channel,
+    replaces the breath_* and resp_n_breaths columns, keeps every other column as it is, and
+    adds resp_pad_s. A file that already has resp_pad_s == RESP_PAD_S is skipped, so the
+    job resumes like run(). Onsets come from load_trials (the table stores them rounded).
+    """
+    start = time.time()
+    data_dir = Path(data_dir)
+    trials = load_trials(group, data_dir=data_dir)[JOIN_KEY + ["file", "onset_s"]]
+    trials = trials.rename(columns={"onset_s": "onset_exact_s"})
+    trials["start_marker"] = pd.to_numeric(trials["start_marker"], errors="coerce").astype("Int64")
+    folder = results_dir(out_dir, FOLDERS[group])
+    files = sorted(folder.glob("P*.csv.gz"))
+    print(f"breath patch: {len(files)} files in {folder}", flush=True)
+    progress = []
+    for target in files:
+        began = time.time()
+        table = pd.read_csv(target)
+        if "resp_pad_s" in table and (table["resp_pad_s"] == RESP_PAD_S).all():
+            status = "already patched"
+        elif began - start > TIME_BUDGET_S:
+            status = "not started (time budget)"
+        else:
+            try:
+                status = _patch_file(table, trials, data_dir, target)
+            except Exception as error:
+                traceback.print_exc()
+                status = f"error: {type(error).__name__}: {error}"
+        seconds = round(time.time() - began, 1)
+        progress.append({"participant_id": target.name.split(".")[0], "status": status, "seconds": seconds})
+        print(f"{target.name}: {status} ({seconds} s)", flush=True)
+    pd.DataFrame(progress).to_csv(Path(out_dir) / f"{folder.name}_breath_patch_progress.csv", index=False)
+    copy_to_out(folder, out_dir)
+
+
+def _patch_file(table, trials, data_dir, target):
+    """Replace the breathing columns of one participant file in place (atomic rename).
+
+    Rows with a 1 kHz recording are recomputed; the others keep their NaN. A missing BDF
+    raises, so that a file is never marked as patched with old breathing values in it.
+    """
+    columns = [c for c in table.columns if c.startswith(BREATH_PREFIXES)]
+    key = table[JOIN_KEY].assign(start_marker=pd.to_numeric(table["start_marker"], errors="coerce").astype("Int64"))
+    exact = key.merge(trials, on=JOIN_KEY, how="left", validate="one_to_one")
+    flag = lambda c: table[c].fillna(False).astype(bool) if c in table else pd.Series(False, index=table.index)
+    todo = np.flatnonzero(flag("has_recording") & ~flag("not_1khz"))
+    for i in todo:
+        bdf = Path(data_dir) / str(exact.at[i, "file"])
+        if not bdf.is_file():
+            raise FileNotFoundError(f"{bdf} (trial {table.at[i, 'start_marker']})")
+        onset = exact.at[i, "onset_exact_s"]
+        resp = cut(bdf, ["Resp"], onset + RESP_CUT_S[0], onset + RESP_CUT_S[1])[0]
+        new = to_columns(breath_features(resp), table.at[i, "prev_end_rel_s"], table.at[i, "next_onset_rel_s"])
+        table.loc[i, columns] = [new[c] for c in columns]
+    table = table.assign(resp_pad_s=RESP_PAD_S)  # assign: one copy, no fragmentation warning
+    partial = target.with_name(target.name + ".partial")
+    table.to_csv(partial, index=False, float_format="%.6g", compression="gzip")
+    os.replace(partial, target)
+    return f"patched, {len(todo)} of {len(table)} trials recomputed"
 
 
 def copy_to_out(folder, out_dir):

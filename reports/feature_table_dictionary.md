@@ -1,11 +1,12 @@
 # Feature table: data dictionary
 
-Built by `feature_table.py` (TODO 5 and 10.2). Version of 22 Nov 2026. Methods marked **PLACEHOLDER** will change when the section 4 reports decide them; the column names will not.
+Built by `feature_table.py` (TODO 5 and 10.2). Version of 22 Nov 2026; breathing columns fixed 26 Nov (see `resp_pad_s`). Methods marked **PLACEHOLDER** will change when the section 4 reports decide them; the column names will not.
 
 ## Files and loading
 - One file per participant: `feature_table/P###.csv.gz` (gzip CSV, pandas reads it directly). Discovery participants only.
 - GPU build: `JOB = "feature_table"` in `process.py`; the files go to `$HABS_WORK/feature_table/` (kept between jobs) when the platform sets it, else to the job's `out_dir/feature_table/`; the first line of the job log says which. `feature_table_progress.csv` (time and status per participant) is always in `out_dir`.
 - **Get the discovery table (24 Nov, 80 participants, 59 MB):** `export HABS_SAS='<results link from the @HABS Bot DM>'`, then `python -m section5.download_table <job_id> data/features`, where `<job_id>` is `<team key>--20261124T223025-00d534` (the team key is the container name in the link). `habs get` refuses it (above 25 MB).
+- **Breathing fix (26 Nov):** `JOB = "feature_table_breath"` in `process.py` recomputes only the `breath_*` and `resp_n_breaths` columns of the files already in `$HABS_WORK/feature_table/` (Resp read from −20 to +35 s), keeps every other column, adds `resp_pad_s`, and skips files already fixed. Download as above, with the new job id. Breath values are still interpolated between breaths, so a point uses breaths up to a few seconds after it (also before onset).
 - Local build: `python feature_table.py ./data ./data/features` writes `data/features/feature_table/` (git-ignored, never committed) and `data/features/feature_table_progress.csv`. Only participants with **all** their emotion-video BDF files in `data/` are built.
 - Load all files: `from feature_table import load_feature_table; t = load_feature_table("data/features/feature_table")`.
 - **No rating is in the table.** Join the ratings with `load_trials()` on `JOIN_KEY = ["participant_id", "start_marker", "video"]` (unique in discovery):
@@ -28,6 +29,7 @@ Time 0 = video onset (`onset_s` from `trials.py`). Video end ≈ +10.25 s (measu
 | `onset_s` | onset inside the file, seconds |
 | `prev_end_rel_s` | end of the previous video of the file, relative to onset (−inf if none); planned 10 s duration |
 | `next_onset_rel_s` | onset of the next video of the file, relative to onset (+inf if none) |
+| `resp_pad_s` | margin (s) read around the grid for breathing. 15 = fixed version; a file without this column has the old 2 s margin, whose `breath_rate` and `breath_depth` are biased near both grid edges (26 Nov). Download again if missing |
 
 ## Time courses (23 curves × 100 points = 2,300 columns)
 Name `<curve>@<t>`, t = −5.00, −4.75, …, +19.75. Point t is the value over [t, t + 0.25 s): a block mean for EEG and skin, the interpolated value at the block centre for heart and breathing. **Points before `prev_end_rel_s` or after `next_onset_rel_s` are NaN** (another video is on screen; frequent after +15 s in cohort 1).
@@ -35,7 +37,7 @@ Name `<curve>@<t>`, t = −5.00, −4.75, …, +19.75. Point t is the value over
 | Curve | Unit | Method |
 |---|---|---|
 | `heart_rate` | bpm | ECG band-passed 5–30 Hz, sign flipped if the negative extremes are larger, R peaks ≥ 0.33 s apart and above 40% of the 99th percentile; 60 / beat interval at the interval's middle; intervals outside 40–150 bpm dropped; linear interpolation. **PLACEHOLDER** detector. |
-| `breath_rate` | breaths/min | Respiration low-passed 1 Hz, peaks ≥ 2 s apart with prominence > 0.3 SD; 60 / peak interval at its middle. Needs a breath on both sides, so edge points are often NaN. **PLACEHOLDER**. |
+| `breath_rate` | breaths/min | Respiration low-passed 1 Hz, peaks ≥ 2 s apart with prominence > 0.3 SD; 60 / peak interval at its middle. Peaks are found from −20 to +35 s (15 s outside the grid on each side), so that the grid edges are not biased toward fast breaths (with the first 2 s margin, −5 to −1 s and +15 to +20 s were mostly NaN and biased up; fixed 26 Nov). **PLACEHOLDER**. |
 | `breath_depth` | file units (a.u.) | Prominence of each breath peak, at the peak. Arbitrary scale: only meaningful after z-scoring within participant-day. **PLACEHOLDER**. |
 | `skin_level` | µS | GSR (µS, `epochs.cut`) low-passed 1 Hz, block mean. |
 | `skin_fast` | µS | `skin_level` minus its 8 s running median (slow trend). **PLACEHOLDER** split. |
