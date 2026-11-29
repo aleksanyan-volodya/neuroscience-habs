@@ -28,6 +28,11 @@
   covariances), then for each trial the 310 EEG numbers in five windows and 8 body numbers in two halves
   (d6w_features.py), then d6w_models.run (ridge on 12 models, two normalisations per person and per session, two
   targets, video_mean). See d6w_models.run_in_job. The big files are removed at the end so that `habs get` can work.
+- "t_models": part 3 of the plan of 28 Nov, in one job: the D6 feature table and the covariance matrices, then the LaBraM
+  embeddings (of the participants of the table only), then d6t_models.run: experiment B, task T8 and task T6 again on
+  the same trials and folds, targets t1 and t2 (T6: t2 only), no p-value. It stops after a finished fold and SAVES the
+  finished folds if the next one could run past T_JOB_LIMIT_S (PARTIAL in the log). See d6t_models.run_in_job. The big
+  files are removed at the end so that `habs get` can work.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 - "feature_table_confirmation": the same table for the confirmation participants. Refused
@@ -70,6 +75,7 @@ It writes into out_dir:
     d6w_brain.npy       (JOB "windows_models") the raw EEG numbers of each trial in five windows, (n, 5, 310), with d6w_halves.npy
                         (n, 8), d6w_index.csv and d6w_columns.csv; d6w_brain.npy is removed after the models unless KEEP_WINDOWS is True
     d6w_results.csv, d6w_comparisons.csv, d6w_norm_comparisons.csv, d6w_folds.csv, d6w_nan_share.csv, d6w_predictions.csv   part 1
+    d6t_results.csv, d6t_comparisons.csv, d6t_folds.csv, d6t_predictions.csv   part 3 (JOB "t_models")
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -116,7 +122,7 @@ from d6w_features import join as join_windows, save_participant  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "windows_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models" or "windows_models" (see the top of this file)
+JOB = "t_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models" or "t_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -138,6 +144,7 @@ KEEP_EEG310 = False  # True: keep d6e_eeg310.npy (40 to 70 MB) in out_dir after 
 KEEP_WINDOWS = False  # True: keep d6w_brain.npy (about 60 MB) in out_dir after JOB "windows_models"; then `habs get` may refuse the output
 E2_JOB_LIMIT_S = 55 * 60  # JOB "e2_models": the platform stops a job after 1 hour; E2 stops itself before this (time since the start)
 E3_JOB_LIMIT_S = 55 * 60  # JOBS "e3_models", "e3a_models" and "e3b_models": same limit; E3 stops after a finished fold and saves the finished folds
+T_JOB_LIMIT_S = 55 * 60  # JOB "t_models": same limit; part 3 stops after a finished fold and saves the finished folds
 
 
 def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
@@ -390,6 +397,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6w_models import run_in_job as run_windows
 
         return run_windows(out_dir, windows_file, KEEP_WINDOWS)
+    if JOB == "t_models":
+        from d6t_models import run_in_job as run_t
+
+        return run_t(data_dir, out_dir, covariances_file, T_JOB_LIMIT_S - (time.time() - start))
     if JOB in ("e3_models", "e3a_models", "e3b_models"):
         from d6e3_models import run_in_job as run_e3  # needs xgboost (requirements.txt) and a GPU
 
