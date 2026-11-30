@@ -33,6 +33,11 @@
   the same trials and folds, targets t1 and t2 (T6: t2 only), no p-value. It stops after a finished fold and SAVES the
   finished folds if the next one could run past T_JOB_LIMIT_S (PARTIAL in the log). See d6t_models.run_in_job. The big
   files are removed at the end so that `habs get` can work.
+- "hrv_models": part 5 of the plan (30 Nov), in one job built like "windows_models": the D6 feature table (no
+  covariances), then for each trial two heart rate variability numbers from the ECG (d6h_features.py), then
+  d6h_models.run: ridge models on the body only, on one block of numbers each (the 5 body numbers, heart rate alone,
+  skin level alone, breathing alone, with and without the two HRV numbers), two targets, video_mean, no p-value. See
+  d6h_models.run_in_job. The big files are removed at the end so that `habs get` can work.
 - "feature_table": the shared feature table of TODO section 5 (feature_table.run;
   columns in reports/feature_table_dictionary.md). Nothing below applies to it.
 - "feature_table_confirmation": the same table for the confirmation participants. Refused
@@ -76,6 +81,8 @@ It writes into out_dir:
                         (n, 8), d6w_index.csv and d6w_columns.csv; d6w_brain.npy is removed after the models unless KEEP_WINDOWS is True
     d6w_results.csv, d6w_comparisons.csv, d6w_norm_comparisons.csv, d6w_folds.csv, d6w_nan_share.csv, d6w_predictions.csv   part 1
     d6t_results.csv, d6t_comparisons.csv, d6t_folds.csv, d6t_predictions.csv   part 3 (JOB "t_models")
+    d6h_hrv.npy         (JOB "hrv_models") the HRV numbers of each trial, (n, 4), with d6h_index.csv; removed after the models
+    d6h_results.csv, d6h_comparisons.csv, d6h_folds.csv, d6h_nan_share.csv, d6h_predictions.csv   part 5 (JOB "hrv_models")
     The printed report of the models is in the job log (logs/).
 
 Why it is built like this:
@@ -118,11 +125,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # our modules sit next to this file
 from d6_01_features import FEATURES, build_table  # noqa: E402
+from d6h_features import join as join_hrv, save_participant as save_hrv  # noqa: E402
 from d6w_features import join as join_windows, save_participant  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "t_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models" or "t_models" (see the top of this file)
+JOB = "hrv_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models", "t_models" or "hrv_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -265,9 +273,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models")  # T8, E1, E2, E3 and part 1 do not need experiment B
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models", "hrv_models")  # T8, E1, E2, E3, part 1 and part 5 do not need experiment B
     eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models")
     windows = JOB == "windows_models"
+    hrv = JOB == "hrv_models"
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
@@ -305,6 +314,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
                     save_eeg310(data_dir, table, trials, per_participant / f"{participant}_eeg310.npy")
                 if windows and len(table):
                     save_participant(data_dir, table, trials, per_participant / f"{participant}_win.npz")
+                if hrv and len(table):
+                    save_hrv(data_dir, table, trials, per_participant / f"{participant}_hrv.npy")
                 table.to_csv(target, index=False)
                 row["rows"] = len(table)
                 if not len(table):
@@ -358,6 +369,13 @@ def process(data_dir: Path, out_dir: Path) -> None:
         except Exception:  # the features are already saved: never lose them to an error here
             traceback.print_exc()
             print("The window numbers could not be joined. Part 1 is not run. The features are kept.", flush=True)
+    hrv_file = None
+    if hrv and tables:
+        try:
+            hrv_file = join_hrv(per_participant, [pid for pid, _ in with_rows], tables, out_dir)
+        except Exception:  # the features are already saved: never lose them to an error here
+            traceback.print_exc()
+            print("The HRV numbers could not be joined. Part 5 is not run. The features are kept.", flush=True)
     finished = [r["status"] in ("ok", "already done") or r["status"].startswith("no rows") for r in progress]
     done = sum(finished)
     problems = [r["participant_id"] for r in progress if r["status"].startswith(("error", "WARNING"))]
@@ -397,6 +415,10 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6w_models import run_in_job as run_windows
 
         return run_windows(out_dir, windows_file, KEEP_WINDOWS)
+    if JOB == "hrv_models":
+        from d6h_models import run_in_job as run_hrv
+
+        return run_hrv(out_dir, hrv_file)
     if JOB == "t_models":
         from d6t_models import run_in_job as run_t
 
