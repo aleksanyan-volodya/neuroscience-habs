@@ -24,6 +24,10 @@
   targets, video_mean. Each job saves its own files (prefix d6e3, d6e3a or d6e3b). It needs xgboost
   (requirements.txt). If the next fold could run past
   E3_JOB_LIMIT_S, it stops and SAVES the finished folds (PARTIAL in the log). See d6e3_models.run_in_job.
+- "e23_models": E2 and E3 in ONE job (30 Nov, to get the predictions of both in one run): the D6 feature table (no
+  covariances), the 310 EEG band powers of each trial once, then d6e2_models.run_in_job, then d6e3_models.run_in_job
+  with the job "e3" (all the blocks). The 310 numbers are kept after E2 for E3. Files: d6e2_* and d6e3_*. If E2 fails,
+  E3 still runs (run_in_job never raises). See d6e2_models.run_in_job and d6e3_models.run_in_job.
 - "windows_models": part 1 of the plan of 28 Nov, in one job built like "e1_models": the D6 feature table (no
   covariances), then for each trial the 310 EEG numbers in five windows and 8 body numbers in two halves
   (d6w_features.py), then d6w_models.run (ridge on 12 models, two normalisations per person and per session, two
@@ -76,7 +80,7 @@ It writes into out_dir:
                         and d6e_eeg310_columns.csv; removed after the models unless KEEP_EEG310 is True
     d6e1_results.csv, d6e1_comparisons.csv, d6e1_folds.csv, d6e1_predictions.csv   experiment E1
     d6e2_results.csv, d6e2_comparisons.csv, d6e2_folds.csv, d6e2_predictions.csv   experiment E2
-    d6e3_*.csv (JOB "e3_models"), d6e3a_*.csv (JOB "e3a_models") or d6e3b_*.csv (JOB "e3b_models"): results, comparisons, folds, predictions   experiment E3
+    d6e2_*.csv and d6e3_*.csv together (JOB "e23_models"); d6e3_*.csv (JOB "e3_models"), d6e3a_*.csv (JOB "e3a_models") or d6e3b_*.csv (JOB "e3b_models"): results, comparisons, folds, predictions   experiment E3
     d6w_brain.npy       (JOB "windows_models") the raw EEG numbers of each trial in five windows, (n, 5, 310), with d6w_halves.npy
                         (n, 8), d6w_index.csv and d6w_columns.csv; d6w_brain.npy is removed after the models unless KEEP_WINDOWS is True
     d6w_results.csv, d6w_comparisons.csv, d6w_norm_comparisons.csv, d6w_folds.csv, d6w_nan_share.csv, d6w_predictions.csv   part 1
@@ -130,7 +134,7 @@ from d6w_features import join as join_windows, save_participant  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "hrv_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models", "t_models" or "hrv_models" (see the top of this file)
+JOB = "e23_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "t_models" or "hrv_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -273,8 +277,8 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "windows_models", "hrv_models")  # T8, E1, E2, E3, part 1 and part 5 do not need experiment B
-    eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models")
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "hrv_models")  # T8, E1, E2, E3, part 1 and part 5 do not need experiment B
+    eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models")
     windows = JOB == "windows_models"
     hrv = JOB == "hrv_models"
     per_participant = out_dir / "features"
@@ -411,6 +415,12 @@ def process(data_dir: Path, out_dir: Path) -> None:
         from d6e2_models import run_in_job as run_e2  # needs torch (in the image, not in requirements.txt)
 
         return run_e2(out_dir, eeg310_file, KEEP_EEG310, E2_JOB_LIMIT_S - (time.time() - start))
+    if JOB == "e23_models":
+        from d6e2_models import run_in_job as run_e2  # needs torch (in the image, not in requirements.txt)
+        from d6e3_models import run_in_job as run_e3  # needs xgboost (requirements.txt) and a GPU
+
+        run_e2(out_dir, eeg310_file, True, E2_JOB_LIMIT_S - (time.time() - start))  # True: keep the 310 numbers for E3
+        return run_e3("e3", out_dir, eeg310_file, KEEP_EEG310, E3_JOB_LIMIT_S - (time.time() - start))
     if JOB == "windows_models":
         from d6w_models import run_in_job as run_windows
 
