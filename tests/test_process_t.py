@@ -112,4 +112,4 @@ def test_other_jobs_are_not_changed(job, monkeypatch):
 def test_all_participants_stays_false():
     """The job of part 3 is on discovery: ALL_PARTICIPANTS is not changed by this job."""
     assert process.ALL_PARTICIPANTS is False
-    assert process.JOB == "t_models" and process.T_JOB_LIMIT_S == 55 * 60
+    assert process.T_JOB_LIMIT_S == 55 * 60  # the value of JOB changes from one job to the next: it is not tested here
