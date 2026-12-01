@@ -134,7 +134,7 @@ from d6w_features import join as join_windows, save_participant  # noqa: E402
 from splits import participant_table, participants  # noqa: E402
 from trials import KEY, match_trials  # noqa: E402
 
-JOB = "e3_models"  # "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "t_models" or "hrv_models" (see the top of this file)
+JOB = "test190_eeg310"  # "test190_eeg310" (ridge + nl), "test190_lab", or "test190_ridge", "test190_nl" (part 6, see d6x_test190.py), "d6", "feature_table", "feature_table_confirmation", "feature_table_breath", "labram_embeddings", "labram_models", "d6_residual", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "t_models" or "hrv_models" (see the top of this file)
 # D6 only. True: exploratory run on ALL labelled participants of split_files/participants.csv
 # (317), discovery and confirmation together; the choices are not frozen and the numbers must
 # be reported as exploratory. False: the 80 discovery participants only.
@@ -157,6 +157,11 @@ KEEP_WINDOWS = False  # True: keep d6w_brain.npy (about 60 MB) in out_dir after 
 E2_JOB_LIMIT_S = 55 * 60  # JOB "e2_models": the platform stops a job after 1 hour; E2 stops itself before this (time since the start)
 E3_JOB_LIMIT_S = 55 * 60  # JOBS "e3_models", "e3a_models" and "e3b_models": same limit; E3 stops after a finished fold and saves the finished folds
 T_JOB_LIMIT_S = 55 * 60  # JOB "t_models": same limit; part 3 stops after a finished fold and saves the finished folds
+# Part 6 (d6x_test190.py): fit on the discovery participants, predict the others once. These jobs read the discovery AND
+# the other participants through participant_table(); splits.participants("confirmation") (locked) is not used.
+# ALL_PARTICIPANTS is not changed by them.
+TEST190_JOBS = ("test190_eeg310", "test190_lab", "test190_ridge", "test190_nl")  # eeg310 = ridge + nl in one job
+TEST190_JOB_LIMIT_S = 55 * 60  # the platform stops a job after 1 hour; the stages of part 6 check the time left
 
 
 def save_covariances(data_dir: Path, table: pd.DataFrame, trials: pd.DataFrame, path: Path) -> None:
@@ -277,21 +282,25 @@ def process(data_dir: Path, out_dir: Path) -> None:
         return run_embeddings(Path(data_dir), Path(out_dir), FIRST, LIMIT, TIME_BUDGET_S)
     start = time.time()
     data_dir, out_dir = Path(data_dir), Path(out_dir)
-    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "hrv_models")  # T8, E1, E2, E3, part 1 and part 5 do not need experiment B
-    eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models")
+    covariances = COVARIANCES and JOB not in ("labram_models", "e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "windows_models", "hrv_models", "test190_eeg310", "test190_ridge", "test190_nl")  # T8, E1, E2, E3, part 1, part 5 and two jobs of part 6 do not need experiment B
+    eeg310 = JOB in ("e1_models", "e2_models", "e3_models", "e3a_models", "e3b_models", "e23_models", "test190_eeg310", "test190_ridge", "test190_nl")
     windows = JOB == "windows_models"
-    hrv = JOB == "hrv_models"
+    hrv = JOB in ("hrv_models", "test190_eeg310", "test190_ridge")
     per_participant = out_dir / "features"
     per_participant.mkdir(parents=True, exist_ok=True)
 
-    group = "labelled (all)" if ALL_PARTICIPANTS else "discovery"
-    ids = sorted(participant_table().index) if ALL_PARTICIPANTS else participants("discovery")
+    test190 = JOB in TEST190_JOBS  # part 6: discovery (training) and the other participants (test), not locked
+    group = "labelled (all)" if (ALL_PARTICIPANTS or test190) else "discovery"
+    ids = sorted(participant_table().index) if (ALL_PARTICIPANTS or test190) else participants("discovery")
     present = [p for p in ids if (data_dir / "PREPROCESSED" / p).is_dir()]
     chosen = present[FIRST : None if LIMIT is None else FIRST + LIMIT]
     if not chosen:
         raise ValueError(f"No {group} participant in {data_dir / 'PREPROCESSED'} (FIRST={FIRST}).")
     if ALL_PARTICIPANTS:
         print("EXPLORATORY RUN: all labelled participants, choices not frozen.", flush=True)
+    if test190:
+        print("TEST RUN (part 6): the models are fitted on the discovery participants only and predict the others once. "
+              "EXPLORATORY.", flush=True)
     print(f"{len(present)} {group} participants found, {len(chosen)} chosen "
           f"(FIRST={FIRST}, LIMIT={LIMIT}).", flush=True)
 
@@ -399,6 +408,11 @@ def process(data_dir: Path, out_dir: Path) -> None:
         print(f"\nModels run WITHOUT {len(excluded)} participant(s):", flush=True)
         for participant, status in excluded:
             print(f"  {participant}: {status}", flush=True)
+    if test190:
+        from d6x_test190 import run_in_job as run_test190
+
+        return run_test190(JOB, data_dir, out_dir, {"eeg310": eeg310_file, "hrv": hrv_file, "covariances": covariances_file},
+                           TEST190_JOB_LIMIT_S - (time.time() - start))
     if JOB == "labram_models":
         from d6l_models import run_in_job
 
