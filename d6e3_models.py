@@ -27,22 +27,22 @@ The XGBoost model (one model per block and per target, trained on the trials of 
 participants only):
 - Columns are not standardised (trees do not need it). A NaN is given to XGBoost as it is: it learns
   the direction to send missing values. This differs from ridge and RBF (NaN -> training median).
-- Search: GRID has 96 combinations (3 x 2 x 2 x 2 x 2 x 2). N_COMBOS = 20 of them are drawn once
-  (COMBO_SEED) and are the same in every fold, block and target.
+- Search: GRID has 96 combinations (3 x 2 x 2 x 2 x 2 x 2). N_COMBOS = 96: the full grid since 1 Dec 2026
+  (before: 20 drawn once with COMBO_SEED). The same combinations in every fold, block and target.
 - Number of trees: at most N_ESTIMATORS_MAX with early stopping. Every fit holds back a share of its own
   participants (ES_SHARE), chosen by participant, as the early-stopping set; the trials of this set are
   never in the training trials of that fit, and never in the validation trials of the inner fold.
-- Inner choice: GroupKFold with XGB_INNER_FOLDS folds (3) over the training participants; the
-  combination with the smallest summed squared error is kept, per block and per target.
-  E1 and E2 use 5 inner folds: write this in the report.
+- Inner choice: GroupKFold with XGB_INNER_FOLDS folds (5, as E1 and E2, since 1 Dec 2026;
+  before: 3) over the training participants; the combination with the smallest summed squared error is kept,
+  per block and per target.
 - Final model of an outer fold: the chosen combination, trained on ALL training trials with no early-stopping
   set, with n_estimators = the median over the inner folds of the number of trees kept by early stopping.
 - Nothing is adjusted on the test fold. R2 on all out-of-fold predictions together; 95 % interval:
   bootstrap over participants (2 000 draws, seed 0), as in E1 and E2.
 
-Costs (to measure on the platform GPU): per outer fold and per block, 20 combinations x 3 inner folds
-x 2 targets = 120 fits, plus 2 final fits. For 5 outer folds, one block: 610 fits. The time per fit is
-not measured yet [Hypothesis: 2 to 5 s]. The job stops by itself after a finished fold if the next fold
+Costs: per outer fold and per block, 96 combinations x 5 inner folds x 2 targets = 960 fits, plus 2 final
+fits. Measured on discovery (job of 30 Nov, 20 combinations x 3 inner folds, 3 blocks): about 197 s for E3;
+the full grid with 5 inner folds is about 8 times more [Estimate: about 26 min]. The job stops by itself after a finished fold if the next fold
 could pass the budget, and SAVES the finished folds (unlike E2). The files then say "PARTIAL".
 
 Descriptive only: R2 with its interval, and the differences below with their interval. No p-value,
@@ -53,8 +53,8 @@ no Holm (decided 24 Nov 2026). Status: EXPLORATORY. The differences in one job:
 
 Limits (see d6e_features.py and d6e_common.py): the 310 numbers are z-scored within each participant over
 all his trials, those of the test fold included (no rating used); t1 uses the mean and standard deviation
-of all ratings of a participant; one person can have several participant ids. The search is small (20 of
-96 combinations, no tuning of the number of columns or of the objective).
+of all ratings of a participant; one person can have several participant ids. The search covers the full grid
+(96 combinations), with no tuning of the number of columns or of the objective).
 
 Run from the repository root, after d6_01_features.py and d6e_features.py:
 
@@ -87,8 +87,8 @@ GRID = {
     "min_child_weight": [1, 5],
     "reg_lambda": [1, 10],
 }
-N_COMBOS = 20
-XGB_INNER_FOLDS = 3  # E1 and E2 use 5 (d6c_models.INNER_FOLDS)
+N_COMBOS = 96  # full grid (1 Dec 2026; before: 20 drawn with COMBO_SEED)
+XGB_INNER_FOLDS = 5  # same as E1 and E2 (d6c_models.INNER_FOLDS); before 1 Dec 2026: 3
 N_ESTIMATORS_MAX = 1000
 
 # --- Proposed by Claude, NOT yet decided by Ilyass: to confirm ---
