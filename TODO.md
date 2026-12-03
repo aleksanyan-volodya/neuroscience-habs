@@ -375,14 +375,14 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   *How to read it:* high alone but nothing lost when removed = redundant with the others. Low alone but a loss when removed = complementary.
   **Done when:** one table, four rows, three columns, intervals.
   *`results/step_c_discovery_contributions.csv`: only Resp loses something when removed (0.036 [0.012, 0.058]).*
-- [ ] **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
+- [~] (Selima) **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
   **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
-- [ ] **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
+- [~] (Selima) **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
   **Done when:** for each pair, one word (redundant / independent / complementary) backed by a number and a null. A full partial information decomposition (Williams & Beer 2010; to check) is **[Stretch]**: the definitions disagree with each other and need care.
-- [ ] **[Should] C6. Step B meets step C.** Redo C2–C3 separately for the crowd target (on unseen videos) and for the deviation target.
+- [~] (Selima) **[Should] C6. Step B meets step C.** Redo C2–C3 separately for the crowd target (on unseen videos) and for the deviation target.
   *Output:* the synthesis figure of the project: which signals carry "video" information and which carry "person" information.
   **Done when:** the two contribution tables are side by side.
-- [ ] **[Should] C7. Synchronisation between signals as a feature.** For each trial, measure how much two signals move together during the video, at the delay found in A2: for example EEG alpha against heart rate, heart rate against breathing. Then ask (a) does this coupling change with arousal, (b) does adding it improve the full model?
+- [~] (Selima) **[Should] C7. Synchronisation between signals as a feature.** For each trial, measure how much two signals move together during the video, at the delay found in A2: for example EEG alpha against heart rate, heart rate against breathing. Then ask (a) does this coupling change with arousal, (b) does adding it improve the full model?
   *Watch out:* 10 s is very short to measure coupling, so each trial's value is noisy. Always compare with a null where signal 1 of a trial is paired with signal 2 of *another* trial of the same person.
   **Done when:** coupling against its null per pair, and the change in score when coupling features are added. A null here is likely; report it plainly.
 - [ ] **[Stretch] C8. A learnt model.** A small network on the time courses (one branch per signal, joined late), trained on the GPU in 1-hour pieces with checkpoints. Only worth it if the simple models show signal, and it must be judged with exactly the same splits, metrics and controls.
@@ -393,8 +393,9 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 - [ ] **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned. *Signals respond but none predicts ratings* → the story becomes "clear physiological responses that do not track self-report"; B2, B5 and the negative controls become the centre, and step C reduces to C2. *Signals do not even respond* → stop and recheck timing (section 3 sanity test) before anything else.
 - [ ] **G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5. *Deviation predicted* → personal information exists; B6 and C6 become the centre. Because rating reliability is weak (r = 0.34 from 35 neutral pairs), a null on the deviation is reported as "not detectable at this rating reliability", not as "absent".
-- [ ] **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
-- [ ] **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
+- [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
+  *Decided: redundancy branch (all three − Resp = +0.020 [−0.004, 0.046], p = 0.058, borderline). See `reports/2026-12-03_gate_g3.md`.*
+- [~] (Selima) **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
   **Done when (all gates):** each outcome and decision is in `reports/`, dated; section 8's freeze dates hold.
 
 ### 10.7 Confirmation run and figures
