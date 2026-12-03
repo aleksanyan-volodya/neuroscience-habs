@@ -28,8 +28,8 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)  # all-NaN slices are
 SEED = 0
 T = np.arange(-5, 20, 0.25) + 0.125            # centre of each 0.25 s block (100 points)
 VIDEO_END = 10.25                              # measured median video length (dictionary); after this the person is rating
-BASE = (T >= -3) & (T < 0)                     # baseline = the team's `pre` window (-3 to 0 s); still a placeholder in the dictionary
-POST = T >= 0
+BASE = (T >= -1) & (T < 0)                     # baseline -1 to 0 s (Volodya, 26 Nov: the -3 to 0 s window is not flat, signals already move before onset)
+POST = (T >= 0) & (T <= VIDEO_END)             # test only during the video, not in the rating zone (Volodya, 26 Nov)
 JOIN_KEY = ["participant_id", "start_marker", "video"]
 # Curves shown in the main figures (names as in the dictionary)
 MAIN = ["eeg_alpha_occipital", "heart_rate", "breath_rate", "skin_fast"]
