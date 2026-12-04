@@ -32,7 +32,7 @@ Clarisa, 4 Dec 2026. Discovery participants, rebuilt feature table, 80 participa
 
 **Features.** Band power (theta, alpha, beta) per region, as in the table, relative to the last second before onset. Report them next to the before/after change above.
 
-**Open.** A full spectrum needs the raw EEG of a few participants. Ask the organisers or Volodya why some participants have such high amplitude (a scaling difference between recordings would explain it).
+**Open.** A full spectrum needs the raw EEG of a few participants. Ask the organisers why some participants have such high amplitude (a scaling difference between recordings would explain it).
 
 ## ECG
 
