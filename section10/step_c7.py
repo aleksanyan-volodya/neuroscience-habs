@@ -2,9 +2,8 @@
 
 Per trial, how much two signals move together during the video: the Pearson r of their
 curves (feature table, 4 points per second, z-scored within participant-day as in A4) from
-onset to VIDEO_END, the second curve shifted by the delay of A2 when A2 separates the pair
-(EEG alpha vs heart rate: 1.75 s); 0 s otherwise (A2's breathing onsets, near 19 s, come from
-the breathing edge problem fixed on 26 Nov and are not used).
+onset to VIDEO_END, the second curve shifted by the delay of A2 (results/stepA/a2_pairs.csv) when A2 separates the
+pair, rounded to the 0.25 s grid; 0 s otherwise.
 Signals: the four preregistered curves of A4 (eeg_alpha_occipital, heart_rate, breath_rate,
 skin_fast), so 6 pairs.
   null : signal 1 of a trial paired with signal 2 of ANOTHER trial of the same person
@@ -38,7 +37,6 @@ from trials import load_trials
 ROOT = Path(__file__).resolve().parent.parent
 TARGET = "arousal_z"
 CURVES = {"EEG": "eeg_alpha_occipital", "ECG": "heart_rate", "Resp": "breath_rate", "GSR": "skin_fast"}
-LAGS_S = {("EEG", "ECG"): 1.75}  # A2: heart rate starts 1.77 s after alpha (separated); others 0
 N_NULL = 200
 STEP_S = 0.25
 
@@ -94,9 +92,11 @@ def main(group="discovery"):
     trials, Z = curves_z(group)
     people = trials["participant_id"].to_numpy()
     y = trials[TARGET].to_numpy(float)
+    a2 = pd.read_csv(ROOT / "results" / "stepA" / "a2_pairs.csv").set_index(["a", "b"])
     rows, couplings = [], {}
     for s1, s2 in combinations(CURVES, 2):
-        lag = int(round(LAGS_S.get((s1, s2), 0.0) / STEP_S))
+        pair = a2.loc[(CURVES[s1], CURVES[s2])]
+        lag = int(round(-pair["onset_diff_s"] / STEP_S)) if pair["separated"] else 0  # > 0: s2 starts later
         real = coupling(Z[s1], Z[s2], lag)
         couplings[f"{s1}-{s2}"] = real
         nulls = [coupling(Z[s1], Z[s2][other_trial(people, rng)], lag) for _ in range(N_NULL)]

@@ -389,10 +389,10 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   *`results/step_c_discovery_contributions.csv`: only Resp loses something when removed (0.036 [0.012, 0.058]).*
 - [x] (Selima, 4 Dec) **[Should] C4. Does respecting timing help?** Compare three ways of cutting the signals: (1) the same 1–10 s window for all; (2) each signal's own window from A3; (3) deliberately wrong windows (each signal gets another signal's window) as a control. This uses one window per signal for the whole group, so it does not need each person's lag to be stable (A5).
   **Done when:** three scores with intervals. Windows come from discovery participants, scores from confirmation.
-  *Discovery only (confirmation closed): own A3 windows 0.101, same 1–10 s 0.105, wrong windows 0.081; own − same −0.004 [−0.027, 0.019]. Timing does not help. `section10/step_c4.py`, `reports/2026-12-04_c4_timing.md`.*
+  *Discovery only (confirmation closed): own A3 windows 0.091, same 1–10 s 0.110, wrong windows 0.079; own − same −0.019 [−0.042, 0.005]. Timing does not help. `section10/step_c4.py`, `reports/2026-12-04_c4_timing.md`.*
 - [x] (Selima, 4 Dec) **[Should] C5. Redundant or complementary, measured directly.** On the four "opinions": (a) their correlations with each other after removing what the rating explains; (b) the information each pair shares with the rating, jointly against separately, with a Gaussian-copula estimate (Ince et al. 2017; to check) and a shuffled null; (c) a test for combination effects: add the products of pairs to the model and see if the score improves.
   **Done when:** for each pair, one word (redundant / independent / complementary) backed by a number and a null. A full partial information decomposition (Williams & Beer 2010; to check) is **[Stretch]**: the definitions disagree with each other and need care.
-  *Arousal: EEG–GSR redundant, EEG–Resp and Resp–GSR independent; valence ECG–Resp independent; no product term helps. `section10/step_c5.py`, `reports/2026-12-04_c5_redundancy.md`.*
+  *EEG–Resp (arousal) and ECG–Resp (valence) are independent, not redundant; no product term helps. `section10/step_c5.py`, `reports/2026-12-04_c5_redundancy.md`.*
 - [x] (Selima, 4 Dec) **[Should] C6. Step B meets step C.** Redo C2–C3 separately for the crowd target (on unseen videos) and for the deviation target.
   *Output:* the synthesis figure of the project: which signals carry "video" information and which carry "person" information.
   **Done when:** the two contribution tables are side by side.
@@ -400,7 +400,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 - [x] (Selima, 4 Dec) **[Should] C7. Synchronisation between signals as a feature.** For each trial, measure how much two signals move together during the video, at the delay found in A2: for example EEG alpha against heart rate, heart rate against breathing. Then ask (a) does this coupling change with arousal, (b) does adding it improve the full model?
   *Watch out:* 10 s is very short to measure coupling, so each trial's value is noisy. Always compare with a null where signal 1 of a trial is paired with signal 2 of *another* trial of the same person.
   **Done when:** coupling against its null per pair, and the change in score when coupling features are added. A null here is likely; report it plainly.
-  *Only EEG–heart rate is coupled above its null; no coupling follows arousal; adding couplings lowers the model (−0.006 [−0.013, −0.001]). `section10/step_c7.py`, `reports/2026-12-04_c7_coupling.md`.*
+  *Only EEG–heart rate is coupled above its null; no coupling follows arousal; adding couplings lowers the model (−0.005 [−0.010, −0.000]). `section10/step_c7.py`, `reports/2026-12-04_c7_coupling.md`.*
 - [ ] **[Stretch] C8. A learnt model.** A small network on the time courses (one branch per signal, joined late), trained on the GPU in 1-hour pieces with checkpoints. Only worth it if the simple models show signal, and it must be judged with exactly the same splits, metrics and controls.
   **Done when:** it sits in the same results table. If it does not beat the simple model, that is the result.
 
@@ -412,9 +412,9 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 - [~] (Clarisa C)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5.
  *Crowd-rating prediction on unseen videos is weak and does not exceed the pre-video control. Individual deviation is not detectable at the available rating reliability. See 'reports/2026-12-04_gate_g2.md
 - [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
-  *Decided: redundancy branch (all three − Resp = +0.020 [−0.004, 0.046], p = 0.058, borderline). See `reports/2026-12-03_gate_g3.md`.*
+  *Decided (updated 4 Dec, new A3 windows): EEG + Resp − Resp = +0.012 [−0.008, 0.033], p = 0.118, so the signals together do not beat the best single one; C5 shows they are independent, each just weak. See `reports/2026-12-03_gate_g3.md`.*
 - [~] (Selima) **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
-  *Proposal in `reports/2026-12-04_gate_g4.md` (all Stretch dropped, plus A5, A6, B8, B9, leave one cohort out): waiting for the team's OK.*
+  *Proposal in `reports/2026-12-04_gate_g4.md` (all Stretch dropped, plus B5, B8, B9, leave one cohort out and the confirmation versions of C4–C7): waiting for the team's OK.*
   **Done when (all gates):** each outcome and decision is in `reports/`, dated; section 8's freeze dates hold.
 
 ### 10.7 Confirmation run and figures
