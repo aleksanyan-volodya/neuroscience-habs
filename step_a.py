@@ -48,7 +48,29 @@ def curve_columns(columns):
     return {name: sorted(v) for name, v in found.items()}
 
 
-def load(features_dir, labels_csv, split_csv):
+def apply_exclusions(X, meta, names, sessions_csv, scope):
+    """Remove GSR-failed sessions (one participant on one recording day) listed in a CSV with participant_id and
+    recording_day. scope 'skin': only the skin curves of those sessions become missing (the other signals stay);
+    scope 'all': all trials of those sessions are dropped (as in D6, where signals are compared on the same trials)."""
+    ex = pd.read_csv(sessions_csv)
+    key = {(str(p), int(d)) for p, d in zip(ex["participant_id"], ex["recording_day"])}
+    days = pd.to_numeric(meta["recording_day"], errors="coerce")
+    hit = np.array([(str(p), int(d)) in key if pd.notna(d) else False for p, d in zip(meta["participant_id"], days)])
+    found = {(str(p), int(d)) for p, d in zip(meta["participant_id"][hit], days[hit])}
+    missing = sorted(key - found)
+    print(f"exclusion list: {len(key)} sessions listed, {len(found)} found in the table ({int(hit.sum())} trials); scope = {scope}")
+    if missing:
+        print(f"  listed but not found (no kept trials, or not a discovery participant): {missing}")
+    if scope == "all":
+        return X[~hit], meta[~hit].reset_index(drop=True)
+    X = X.copy()
+    for c, n in enumerate(names):
+        if n.startswith("skin_"):
+            X[hit, :, c] = np.nan
+    return X, meta
+
+
+def load(features_dir, labels_csv, split_csv, exclude_sessions=None, exclude_scope="skin"):
     files = sorted(Path(features_dir).glob("P*.csv.gz"))
     if not files:
         raise SystemExit(f"No P###.csv.gz files in {features_dir}. Download the discovery table first (see the dictionary).")
@@ -88,6 +110,8 @@ def load(features_dir, labels_csv, split_csv):
 
     meta = table[JOIN_KEY + meta_cols + ["rating_arousal", "rating_valence"]].copy()
     meta["pday"] = meta["participant_id"].astype(str) + "_" + meta["recording_day"].astype(str)
+    if exclude_sessions:
+        X, meta = apply_exclusions(X, meta, names, exclude_sessions, exclude_scope)
     return X, meta, names
 
 
@@ -352,6 +376,8 @@ def main():
     ap.add_argument("--labels", default="data/labels_train.csv")
     ap.add_argument("--split", default="split_files/participants.csv")
     ap.add_argument("--out", default="results/stepA")
+    ap.add_argument("--exclude-sessions", default=None, help="CSV of GSR-failed sessions (participant_id, recording_day), e.g. split_files/gsr_excluded_sessions.csv")
+    ap.add_argument("--exclude-scope", choices=["skin", "all"], default="skin", help="skin: only skin curves of those sessions become missing; all: drop all their trials")
     ap.add_argument("--demo", action="store_true", help="run on synthetic data in the same format")
     ap.add_argument("--fast", action="store_true", help="few permutations (for testing only)")
     args = ap.parse_args()
@@ -363,7 +389,7 @@ def main():
         args.features, args.labels, args.split = demo / "feature_table", demo / "labels_train.csv", demo / "participants.csv"
     n_perm, n_boot, n_shuf = (200, 100, 100) if args.fast else (5000, 2000, 1000)
 
-    X, meta, names = load(args.features, args.labels, args.split)
+    X, meta, names = load(args.features, args.labels, args.split, args.exclude_sessions, args.exclude_scope)
     X = preprocess(X, meta)
     M, ids = a1(X, meta, names, out, n_perm, n_boot)
     a2(M, names, out)
