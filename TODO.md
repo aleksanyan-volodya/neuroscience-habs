@@ -28,7 +28,7 @@ Shared list. Pick what you want :) and have fuuuun
   - [x] Volodya · [x] Ilyass (17 Nov) · [x] Clarisa · [x] Selima
 - [ ] **Repo access for each member** (Selima).
   **Done when:** each person has pushed one small commit (for example their name on this list).
-  - [x] Volodya · [x] Ilyass (17 Nov) · [ ] Clarisa · [x] Selima (15 Nov)
+  - [x] Volodya · [x] Ilyass (17 Nov) · [x] Clarisa · [x] Selima (15 Nov)
 - [~] (Selima) **Same Python environment for everyone** (Linux, macOS, Windows). Locally, install `starting_notebooks/requirements.txt` (it already adds scikit-learn, matplotlib and Jupyter to the root list). The root `requirements.txt` is what GPU jobs install: keep it minimal and pinned, and add a package there only when a GPU job needs it.
   **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha around 88.10 with strongest channel P9 around 266.7.
 - [x] **Commit the meeting folder** (now `meetings/meeting_2026-11-11/`) without the LaTeX build files, which are in `.gitignore`. (Volodya, 14 Nov)
