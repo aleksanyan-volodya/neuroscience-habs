@@ -1,0 +1,48 @@
+{
+ "arousal_z": {
+  "verdict": "The EEG score SURVIVES removing the outer ring (inner is above chance, all - inner contains 0).",
+  "paired_differences": {
+   "all_minus_inner": {
+    "mean": 0.007209177761745888,
+    "low": -0.001826932395748307,
+    "high": 0.017588329690467346,
+    "n": 79
+   },
+   "outer_minus_inner": {
+    "mean": 0.003428695443158351,
+    "low": -0.012261723494017204,
+    "high": 0.022722206311958097,
+    "n": 79
+   },
+   "muscle_minus_all": {
+    "mean": -0.05526101308924407,
+    "low": -0.10581622208548233,
+    "high": -0.0014831776569572386,
+    "n": 79
+   }
+  }
+ },
+ "valence_z": {
+  "verdict": "(valence is secondary: read the table, no rule applied)",
+  "paired_differences": {
+   "all_minus_inner": {
+    "mean": 0.011976801672505824,
+    "low": -0.0018812048807495504,
+    "high": 0.023278417419665826,
+    "n": 79
+   },
+   "outer_minus_inner": {
+    "mean": 0.02215977468580433,
+    "low": -0.008758506826984622,
+    "high": 0.043394957406006296,
+    "n": 79
+   },
+   "muscle_minus_all": {
+    "mean": -0.02817025917148977,
+    "low": -0.07815243886429414,
+    "high": 0.011540741844726074,
+    "n": 79
+   }
+  }
+ }
+}

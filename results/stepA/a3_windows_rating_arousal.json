@@ -1,45 +1,51 @@
 {
  "breath_depth": {
   "target": "rating_arousal",
-  "window": null,
-  "window_wo_first_s": null,
-  "peak_abs_r": 0.03167639898062346
+  "window": [
+   1.625,
+   3.625
+  ],
+  "window_wo_first_s": [
+   1.625,
+   3.625
+  ],
+  "peak_abs_r": 0.04242234400400603
  },
  "breath_rate": {
   "target": "rating_arousal",
   "window": [
-   2.875,
+   2.125,
    3.375
   ],
   "window_wo_first_s": [
-   2.875,
+   2.125,
    3.375
   ],
-  "peak_abs_r": 0.03806465441747997
+  "peak_abs_r": 0.04040780467014216
  },
  "eeg_alpha_central": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.04323532644269001
+  "peak_abs_r": 0.031832450642541955
  },
  "eeg_alpha_frontal": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.03642290422266764
+  "peak_abs_r": 0.03594854459674332
  },
  "eeg_alpha_occipital": {
   "target": "rating_arousal",
   "window": [
-   4.125,
+   4.375,
    4.375
   ],
   "window_wo_first_s": [
-   4.125,
+   4.375,
    4.375
   ],
-  "peak_abs_r": 0.056560113596511516
+  "peak_abs_r": 0.053606289691613275
  },
  "eeg_alpha_parietal": {
   "target": "rating_arousal",
@@ -51,13 +57,13 @@
    4.375,
    4.375
   ],
-  "peak_abs_r": 0.058963972540877596
+  "peak_abs_r": 0.05113312684449551
  },
  "eeg_alpha_temporal_left": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.0350987158465246
+  "peak_abs_r": 0.03033473368758337
  },
  "eeg_alpha_temporal_right": {
   "target": "rating_arousal",
@@ -69,103 +75,91 @@
    7.125,
    7.125
   ],
-  "peak_abs_r": 0.060287410319506324
+  "peak_abs_r": 0.04756280461686638
  },
  "eeg_beta_central": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.01961852425037644
+  "peak_abs_r": 0.021640834651881068
  },
  "eeg_beta_frontal": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.026137703791466103
+  "peak_abs_r": 0.019464768037297124
  },
  "eeg_beta_occipital": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.022622138360167028
+  "peak_abs_r": 0.027232380919159836
  },
  "eeg_beta_parietal": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.02337605478703005
+  "peak_abs_r": 0.02089210625152133
  },
  "eeg_beta_temporal_left": {
   "target": "rating_arousal",
-  "window": [
-   9.125,
-   9.125
-  ],
-  "window_wo_first_s": [
-   9.125,
-   9.125
-  ],
-  "peak_abs_r": 0.04847050588201938
+  "window": null,
+  "window_wo_first_s": null,
+  "peak_abs_r": 0.04316755467530262
  },
  "eeg_beta_temporal_right": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.02588904156443928
+  "peak_abs_r": 0.02788979614620184
  },
  "eeg_theta_central": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.028536067686741506
+  "peak_abs_r": 0.033246413509223645
  },
  "eeg_theta_frontal": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.036296850594863254
+  "peak_abs_r": 0.03383953527542514
  },
  "eeg_theta_occipital": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.029612001008269162
+  "peak_abs_r": 0.025601056851698303
  },
  "eeg_theta_parietal": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.033769510477395244
+  "peak_abs_r": 0.02859954749280429
  },
  "eeg_theta_temporal_left": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.024161795189858535
+  "peak_abs_r": 0.026326632963364505
  },
  "eeg_theta_temporal_right": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.043571759257321145
+  "peak_abs_r": 0.04096463144773294
  },
  "heart_rate": {
   "target": "rating_arousal",
   "window": null,
   "window_wo_first_s": null,
-  "peak_abs_r": 0.01663620309171947
+  "peak_abs_r": 0.014578065048321072
  },
  "skin_fast": {
   "target": "rating_arousal",
-  "window": [
-   4.625,
-   4.625
-  ],
-  "window_wo_first_s": [
-   4.625,
-   4.625
-  ],
-  "peak_abs_r": 0.04459167391776401
+  "window": null,
+  "window_wo_first_s": null,
+  "peak_abs_r": 0.03790736117265689
  },
  "skin_level": {
   "target": "rating_arousal",
@@ -177,6 +171,6 @@
    3.375,
    10.125
   ],
-  "peak_abs_r": 0.10252845034680719
+  "peak_abs_r": 0.10112089812384376
  }
 }

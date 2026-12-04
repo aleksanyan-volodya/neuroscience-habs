@@ -28,7 +28,7 @@ Shared list. Pick what you want :) and have fuuuun
   - [x] Volodya · [x] Ilyass (17 Nov) · [x] Clarisa · [x] Selima
 - [ ] **Repo access for each member** (Selima).
   **Done when:** each person has pushed one small commit (for example their name on this list).
-  - [x] Volodya · [x] Ilyass (17 Nov) · [ ] Clarisa · [x] Selima (15 Nov)
+  - [x] Volodya · [x] Ilyass (17 Nov) · [x] Clarisa · [x] Selima (15 Nov)
 - [~] (Selima) **Same Python environment for everyone** (Linux, macOS, Windows). Locally, install `starting_notebooks/requirements.txt` (it already adds scikit-learn, matplotlib and Jupyter to the root list). The root `requirements.txt` is what GPU jobs install: keep it minimal and pinned, and add a package there only when a GPU job needs it.
   **Done when:** each person runs `python process.py` on `sample/` and gets P001 alpha around 88.10 with strongest channel P9 around 266.7.
 - [x] **Commit the meeting folder** (now `meetings/meeting_2026-11-11/`) without the LaTeX build files, which are in `.gitignore`. (Volodya, 14 Nov)
@@ -107,15 +107,24 @@ Target: three small files that every experiment imports, so nobody rewrites load
 
 For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
 
-- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
+What section 4 tell us: 
+** ECG and respiration pass. Heart rate is in range for 99.6% of trials and respiration for 99.2%. The heart-rate test is weak, though, because the implied rate can land in range even when beats are mis-detected. The real check is still the raw ECG, using the 30 trials in ecg_trials_to_inspect.csv. One participant, P256, has only 73% of respiration trials in range.
+** No absolute EEG threshold works. The median trial peaks at 192 µV, and even 1,000 µV removes 14% of trials, with 6 participants losing more than half. Within a participant the spread is moderate, so the problem is whole recordings at a high level. I proposed a per-participant rule (median + 5 MAD) that removes at most 6.6% of any participant's trials.
+** The EEG "drop" is broadband. Theta, alpha, beta and the 30-45 Hz muscle proxy are all lower during the video than in the −3 to 0 s window. That isn't specific alpha desynchronisation. It suggests that window still holds movement from the end of the previous rating. I wrote this as an inference, so don't describe the EEG fall as alpha desynchronisation yet.
+** 16-20 participants (20-25%) have a flat GSR sensor. Trials below 0.01 µS are 22.9%, and at least 5% of trials have a range of exactly 0. This also explains the low share of skin responders in A1.
+skin_level does not return to baseline (0.75 × peak at +18 to +19.75 s), but skin_fast does.
+** The baseline still drifts. Even with −1 to 0 s, EEG alpha occipital and heart rate rise toward onset, and skin_fast falls. The effect is small (about 0.09 and 0.06 SD, against video changes of 0.5 and 0.7 SD), but it isn't zero. 
+See 2026 12 04 Section4_signals.md
+
+- [x] (Clarisa, Dec 4) **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
   **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant, and the before/during PSD plot exists for these participants.
-- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
+- [x] (Clarisa, Dec 4) **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
   **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
-- [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
+- [x] (Clarisa, Dec 4)**Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
-- [ ] **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
+- [x] (Clarisa, Dec 4) **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
   **Done when:** an average response curve from −5 s to +20 s around onset is plotted for these participants, and we know whether the response has returned to baseline before the next video. (The analysis windows themselves are chosen later, in the experiments.)
-- [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
+- [x] (Clarisa, Dec 4 **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
   **Done when:** one written decision used by all features.
 
 ## 5. One feature table for everyone (the only heavy GPU job)
@@ -302,15 +311,17 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   *Output:* one curve per signal: information about arousal against time. This tells A4 and step C which window to use for each signal.
   **Done when:** for each signal we have the window where the curve is above its shuffled-ratings band, or the statement that there is none, with and without the first second for EEG. Windows are chosen on discovery participants only.
   *Watch out:* after 10 s the person is rating, so movement and the act of rating itself can create a correlation. Mark that zone on the figure and do not use it for the main result.
-- [~] (Clarisa) **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
+- [x] (Clarisa, Dec 3) **[Must] A4. Does each signal alone predict the rating on unseen participants?** One ridge regression per signal (penalty chosen inside the training folds), with the windows from A3, both metrics, the negative controls, arousal (main) and valence (secondary).
   *Output:* the first rows of the main results table, next to the trivial baselines of section 6.
   **Done when:** each signal has a score, an interval and a chance band, on discovery.
   *`python -m section10.models`, `reports/2026-11-25_models_discovery.md`: arousal r = 0.08 (EEG), −0.04 (ECG), 0.04 (Resp), 0.11 (GSR); features of the freeze draft part 3, not A3 windows (A3 not done).*
-- [ ] **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
+- [x] (Clarisa, Dec 4) **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
   *Output:* a small table of reliabilities (same day, across days) per signal.
   **Done when:** each number has an interval. Interpretation rule written beforehand: below 0.4 = not a trait at this trial count; above 0.7 = usable for personalisation in step B. Also report how lag relates to response size: a weak response tends to look like a late one, so an unstable lag may only reflect an unstable amplitude.
-- [ ] **[Should] A6. EEG sensitivity check for muscle activity.** Repeat A3 and A4 for EEG with central and parietal channels only (drop the outer ring: frontal-polar, temporal, the lowest row), and check whether the muscle proxy (30–45 Hz power, 10.2) predicts the rating on its own.
+**Size is partly stable (across days: EEG alpha 0.72, heart rate 0.50, breathing 0.47, skin 0.54), timing is not (below 0.4, except heart rate 0.41-0.44 with wide intervals). Stable size does not show a link to ratings. See reports/2026-12-04_a5_trait_stability.md.
+- [x] (Clarisa, Dec 4) **[Should] A6. EEG sensitivity check for muscle activity.** Repeat A3 and A4 for EEG with central and parietal channels only (drop the outer ring: frontal-polar, temporal, the lowest row), and check whether the muscle proxy (30–45 Hz power, 10.2) predicts the rating on its own. 
   **Done when:** the two EEG scores and the proxy score are side by side. If the score comes mostly from the outer ring, or the proxy alone does as well, we say that the EEG result may reflect face and neck muscles.
+**Score survives without the outer ring (inner r 0.068, outer 0.071, occipital 0.086); the muscle proxy alone is at chance (0.020). Weak scores; movement is not excluded. See reports/2026-12-04_a6_muscle_check.md."
 - [ ] **[Stretch] A7. Emotion categories.** Repeat A4 with the 12 emotion classes, using `default_emotion_label` (a property of the video) and the first self-report (a property of the person) as two separate targets. Not `final_emotion_label` if ratings are anywhere in the model. Cohort 1 has no self-reports.
   **Done when:** balanced accuracy against a shuffled baseline, for both targets.
 - [ ] **[Stretch] A8. Skin conductance deconvolution.** Separate the slow level from the individual responses so that overlapping responses from consecutive videos can be told apart. Only if the simple "rise from baseline" feature turns out to be too contaminated by the previous trial.
@@ -326,7 +337,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 - [x] (Volodya, 26 Nov; exploration by Ilyass, handed over 25 Nov) **[Must] B1. Build the three targets without leaks.** First version on all data: `d4_02_targets.py` (exploration only; rerun after the 16 Nov fix and update the report). For models, the crowd rating of a video is computed from **training participants only**, inside each fold, both as a target and as the "video mean" baseline, from per-participant z-scored ratings (10.1). Each participant counts once per video (repeated views averaged first). Keep only videos rated by at least 20 training participants (247 of 252 overall). Check whether videos are shared across cohorts; if cohorts rate differently, compute the crowd rating within cohort and say so.
   **Done when:** a test proves that changing a test participant's ratings does not change any crowd rating used for that fold.
   *`section10/crowd.py` (`fold_targets`), test in `tests/test_crowd.py`. Discovery: cohorts do not rate a video differently (between-cohort share of within-video variance 0.129, chance 0.137, p = 0.80, `results/crowd_discovery_cohorts.csv`), so cohorts are pooled; the 20-rater rule keeps about 70% of test trials on discovery (64 training participants per fold). `reports/2026-11-25_crowd_b4.md`.*
-- [ ] **[Must] B2. How good can a prediction be? (ceilings)**
+- [x] (Clarisa, Dec 4) **[Must] B2. How good can a prediction be? (ceilings)**
   (1) Reliability of the crowd rating: split the raters of each video in two random halves, correlate the two means over videos (repeat 100 times).
   (2) Reliability of the own rating: already measured from the 35 repeated pairs (arousal r = 0.34 [0.01, 0.60], valence r = 0.55; Selima, 19 Nov). Report it as a weak, probably pessimistic ceiling (neutral videos only).
   (3) The variance split (video 33%, person 9%, rest 58% for arousal) gives the best scores of the "video only" and "person only" baselines.
@@ -343,13 +354,14 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
   **Done when:** every cell has a score, an interval and the four negative controls.
   *Discovery, 26 Nov (`reports/2026-11-26_b4_discovery.md`, `figures/crowd_discovery.png`): Clarisa's A4 features, all signals together: B-crowd (unseen video) r = 0.066 [−0.016, 0.149], p = 0.055; B-deviation r = −0.008 [−0.049, 0.033], p = 0.67. Controls (b)–(d) in every cell: at chance on seen videos; on unseen videos B-crowd's control (b) pre-video only is as large as B-crowd itself (0.072, p = 0.053).*
-- [ ] **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
+- [x] (Clarisa, Dec 4) **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
   (1) *rating style only*: the crowd model shifted by this person's mean rating on the k trials, no physiology of theirs;
   (2) *generic physiology*: the model trained on other people, plus the same shift;
   (3) *personal physiology*: model (2) plus a small person-specific correction learnt on the k trials.
   *Output:* one figure, score against k, three lines.
   *How to read it:* the gap between (1) and (2) is what physiology adds; the gap between (2) and (3) is what personalising the physiology adds. Without line (1), any "personalisation works" claim is empty, because knowing someone's rating style already helps a lot.
   **Done when:** the three lines have intervals; calibration trials are always earlier in time than test trials; feature z-scoring here uses only the calibration trials (not the whole day), so the curve reflects what a real-time system could do.
+**No gain from physiology over rating style at k = 0, 5, 10, 20 (arousal gain within ±0.012 in R²); personalising physiology hurts (−0.04 to −0.09), as with shuffled physiology; the style offset helps only at k = 20 for arousal. See reports/2026-12-04_b6_personalisation.md.
 - [ ] **[Should] B5. The cleanest test of "self": double centring.** Remove from each rating the video's mean and the participant's mean. Do the same for each physiological feature. Then ask: when a person reacts *more than others to this video, and more than their own usual*, do they also rate it higher? This is the two-way fixed-effects model of panel econometrics, with intervals from resampling participants and a null from shuffling participants within each video.
   *Output:* one coefficient per signal with interval.
   **Done when:** stated for arousal and valence, on discovery then confirmation. A clear zero here is a publishable negative result.
@@ -395,8 +407,10 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 ### 10.6 Decision gates
 *We need this part to ensure no outcome leaves us without a story. Each gate's outcome and decision is written in `reports/`, dated.*
 
-- [ ] **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned. *Signals respond but none predicts ratings* → the story becomes "clear physiological responses that do not track self-report"; B2, B5 and the negative controls become the centre, and step C reduces to C2. *Signals do not even respond* → stop and recheck timing (section 3 sanity test) before anything else.
-- [ ] **G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5. *Deviation predicted* → personal information exists; B6 and C6 become the centre. Because rating reliability is weak (r = 0.34 from 35 neutral pairs), a null on the deviation is reported as "not detectable at this rating reliability", not as "absent".
+- [x](Clarisa, Dec 4) **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned.
+  *Physiological changes occur during the video window, and some signals weakly predict self-reported ratings. See 'reports/2026-12-04_gate_g1.md
+- [~] (Clarisa C)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5.
+ *Crowd-rating prediction on unseen videos is weak and does not exceed the pre-video control. Individual deviation is not detectable at the available rating reliability. See 'reports/2026-12-04_gate_g2.md
 - [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
   *Decided: redundancy branch (all three − Resp = +0.020 [−0.004, 0.046], p = 0.058, borderline). See `reports/2026-12-03_gate_g3.md`.*
 - [~] (Selima) **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
