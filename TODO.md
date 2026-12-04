@@ -400,8 +400,10 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 ### 10.6 Decision gates
 *We need this part to ensure no outcome leaves us without a story. Each gate's outcome and decision is written in `reports/`, dated.*
 
-- [x](Clarisa, Dec 4) **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned. *Signals respond but none predicts ratings* → the story becomes "clear physiological responses that do not track self-report"; B2, B5 and the negative controls become the centre, and step C reduces to C2. *Signals do not even respond* → stop and recheck timing (section 3 sanity test) before anything else.
-- [~] (Clarisa C)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5. *Deviation predicted* → personal information exists; B6 and C6 become the centre. Because rating reliability is weak (r = 0.34 from 35 neutral pairs), a null on the deviation is reported as "not detectable at this rating reliability", not as "absent".
+- [x](Clarisa, Dec 4) **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned.
+  *Physiological changes occur during the video window, and some signals weakly predict self-reported ratings. See 'reports/2026-12-04_gate_g1.md
+- [~] (Clarisa C)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5.
+ *Crowd-rating prediction on unseen videos is weak and does not exceed the pre-video control. Individual deviation is not detectable at the available rating reliability. See 'reports/2026-12-04_gate_g2.md
 - [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
   *Decided: redundancy branch (all three − Resp = +0.020 [−0.004, 0.046], p = 0.058, borderline). See `reports/2026-12-03_gate_g3.md`.*
 - [~] (Selima) **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
