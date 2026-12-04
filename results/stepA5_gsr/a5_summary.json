@@ -1,0 +1,21 @@
+{
+ "rule": "below 0.4 not a trait; above 0.7 usable; applied to the raw correlation",
+ "flat_gsr_participants": [
+  "P089",
+  "P117",
+  "P150",
+  "P203",
+  "P227",
+  "P242",
+  "P256",
+  "P257",
+  "P283",
+  "P293",
+  "P300",
+  "P309",
+  "P316",
+  "P382",
+  "P472",
+  "P476"
+ ]
+}
