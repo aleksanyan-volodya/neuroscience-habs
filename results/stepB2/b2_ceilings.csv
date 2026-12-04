@@ -1,0 +1,3 @@
+target,n_videos,median_raters,half_r,half_r_low,half_r_high,reliability,reliability_low,reliability_high,ceiling_r_crowd_target,own_reliability,own_reliability_low,own_reliability_high,video_share,person_share,personal_x_video_share,personal_x_video_share_low,personal_x_video_share_high
+rating_arousal,163,30.0,0.8872538545666758,0.8527392276705353,0.9178126703324524,0.9401801937247799,0.9205167470743855,0.9571452754692528,0.9696288948483228,0.34,0.01,0.6,0.33,0.09,0.0,0.0,0.17999999999999994
+rating_valence,163,30.0,0.9796651804455514,0.9732263068870642,0.9850752031883919,0.9897254070961218,0.9864315013553117,0.9924814931959991,0.9948494394108698,0.55,,,0.74,0.01,0.0,,
