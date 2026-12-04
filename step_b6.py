@@ -372,6 +372,8 @@ def main():
     ap.add_argument("--split", default="split_files/participants.csv")
     ap.add_argument("--out", default="results/stepB6")
     ap.add_argument("--flat-gsr-us", type=float, default=0.01, help="skin features missing for participants whose median GSR range is at or below this; 0 = off")
+    ap.add_argument("--exclude-sessions", default=None, help="CSV of GSR-failed sessions (participant_id, recording_day), e.g. split_files/gsr_excluded_sessions.csv")
+    ap.add_argument("--exclude-scope", choices=["skin", "all"], default="skin", help="skin: only skin curves of those sessions become missing; all: drop all their trials")
     ap.add_argument("--demo", action="store_true", help="run on synthetic data in the same format")
     ap.add_argument("--fast", action="store_true", help="few resamples and shuffles (for testing only)")
     args = ap.parse_args()
@@ -383,7 +385,7 @@ def main():
         args.features, args.labels, args.split = demo / "feature_table", demo / "labels_train.csv", demo / "participants.csv"
     n_boot, n_shuf = (200, 5) if args.fast else (2000, 100)
 
-    X, meta, names = step_a.load(args.features, args.labels, args.split)
+    X, meta, names = step_a.load(args.features, args.labels, args.split, args.exclude_sessions, args.exclude_scope)
     flat_ids = step_a5.flat_gsr_participants(args.features, args.flat_gsr_us) if args.flat_gsr_us > 0 else set()
     d_all, F_all, fnames = prepare(X, meta, names, flat_ids)
     print("features:", fnames)
