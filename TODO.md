@@ -107,15 +107,15 @@ Target: three small files that every experiment imports, so nobody rewrites load
 
 For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
 
-- [ ] **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
+- [~] (Clarisa) **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
   **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant, and the before/during PSD plot exists for these participants.
-- [ ] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
+- [~] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
   **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
-- [ ] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
+- [~] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
-- [ ] **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
+- [~] **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
   **Done when:** an average response curve from −5 s to +20 s around onset is plotted for these participants, and we know whether the response has returned to baseline before the next video. (The analysis windows themselves are chosen later, in the experiments.)
-- [ ] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
+- [~] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
   **Done when:** one written decision used by all features.
 
 ## 5. One feature table for everyone (the only heavy GPU job)
