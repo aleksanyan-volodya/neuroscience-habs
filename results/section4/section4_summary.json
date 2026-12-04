@@ -1,0 +1,258 @@
+{
+ "participants": 79,
+ "trials": 5922,
+ "plot_participants": [
+  "P254",
+  "P223",
+  "P153",
+  "P165",
+  "P319"
+ ],
+ "eeg": {
+  "gt_100uv": {
+   "trials_removed": 0.7019587977034786,
+   "participants_over_20pct": 77,
+   "participants_over_50pct": 57,
+   "worst": 1.0
+  },
+  "gt_150uv": {
+   "trials_removed": 0.5763255656872678,
+   "participants_over_20pct": 71,
+   "participants_over_50pct": 43,
+   "worst": 1.0
+  },
+  "gt_300uv": {
+   "trials_removed": 0.37521107733873693,
+   "participants_over_20pct": 48,
+   "participants_over_50pct": 23,
+   "worst": 1.0
+  },
+  "gt_500uv": {
+   "trials_removed": 0.2524484971293482,
+   "participants_over_20pct": 33,
+   "participants_over_50pct": 13,
+   "worst": 1.0
+  },
+  "gt_1000uv": {
+   "trials_removed": 0.14336372847011145,
+   "participants_over_20pct": 18,
+   "participants_over_50pct": 6,
+   "worst": 1.0
+  },
+  "own_robust": {
+   "median_share": 0.0,
+   "worst": 0.06557377049180328
+  },
+  "flat_channels": {
+   "trials_with_flat_channel": 0.0,
+   "participants_with_flat_channel_in_over_half": 0
+  },
+  "band_change": {
+   "theta": {
+    "mean": -0.09326329848125282,
+    "low": -0.1440392437011381,
+    "high": -0.051023344246310345,
+    "share_negative": 0.6455696202531646
+   },
+   "alpha": {
+    "mean": -0.1743065777070583,
+    "low": -0.2145647537007196,
+    "high": -0.1331715693383029,
+    "share_negative": 0.8481012658227848
+   },
+   "beta": {
+    "mean": -0.159872983432392,
+    "low": -0.20754965470585116,
+    "high": -0.11669469314026833,
+    "share_negative": 0.9367088607594937
+   },
+   "muscle": {
+    "mean": -0.10332232418239772,
+    "low": -0.15688245005976614,
+    "high": -0.05738751740124157,
+    "share_negative": 0.7468354430379747
+   }
+  }
+ },
+ "ecg": {
+  "share_in_range": 0.9959473150962512,
+  "passes_95": true,
+  "median_rate": 76.8,
+  "rate_q05": 57.6,
+  "rate_q95": 103.2,
+  "participants_with_under_80pct_ok": 0,
+  "worst_participants": {
+   "P368": 0.957,
+   "P316": 0.96,
+   "P187": 0.962,
+   "P314": 0.97,
+   "P186": 0.979
+  },
+  "curve_missing_share": {
+   "heart_rate_pre": 0.020263424518743668,
+   "heart_rate_early": 0.0,
+   "heart_rate_late": 0.0
+  },
+  "bad_interval_share": {
+   "gt_0": 0.14454576156703816,
+   "gt_0.1": 0.04187774400540358,
+   "gt_0.3": 0.014353259034110099
+  }
+ },
+ "respiration": {
+  "share_in_range": 0.9924012158054711,
+  "passes_95": true,
+  "median_rate": 16.8,
+  "rate_q05": 9.6,
+  "rate_q95": 21.6,
+  "participants_with_under_80pct_ok": 1,
+  "worst_participants": {
+   "P256": 0.731,
+   "P266": 0.943,
+   "P186": 0.948,
+   "P153": 0.951,
+   "P237": 0.963
+  },
+  "curve_missing_share": {
+   "breath_rate_pre": 0.02127659574468085,
+   "breath_rate_early": 0.013508949679162444,
+   "breath_rate_late": 0.0010131712259371835
+  }
+ },
+ "gsr": {
+  "range_quantiles": {
+   "0.01": 0.0,
+   "0.05": 0.0,
+   "0.25": 0.013390875,
+   "0.5": 0.06890655,
+   "0.75": 0.20071899999999998,
+   "0.95": 0.5873506999999999
+  },
+  "thresholds": {
+   "0.01": {
+    "trials": 0.2293144208037825,
+    "participants": 16
+   },
+   "0.02": {
+    "trials": 0.2960148598446471,
+    "participants": 20
+   },
+   "0.05": {
+    "trials": 0.43346842283012493,
+    "participants": 32
+   },
+   "0.1": {
+    "trials": 0.5874704491725768,
+    "participants": 46
+   }
+  },
+  "min_us_nonpositive_share": 0.0,
+  "recovery": {
+   "skin_level +14..+15 s": {
+    "peak_us": 0.037934585284276505,
+    "peak_time_s": 5.375,
+    "value_us": 0.018320465948616763,
+    "value_over_peak": 0.4829488924506684,
+    "participants_used": 79
+   },
+   "skin_level +18..+19.75 s": {
+    "peak_us": 0.037934585284276505,
+    "peak_time_s": 5.375,
+    "value_us": 0.02859794779810445,
+    "value_over_peak": 0.7538753246884184,
+    "participants_used": 79
+   },
+   "skin_fast +14..+15 s": {
+    "peak_us": 0.008097376912952163,
+    "peak_time_s": 3.875,
+    "value_us": 0.003518891941354822,
+    "value_over_peak": 0.43457183470441846,
+    "participants_used": 79
+   },
+   "skin_fast +18..+19.75 s": {
+    "peak_us": 0.008097376912952163,
+    "peak_time_s": 3.875,
+    "value_us": 0.0007086513289091044,
+    "value_over_peak": 0.08751615943375203,
+    "participants_used": 79
+   }
+  },
+  "next_video_onset_s": {
+   "median": 23.98,
+   "q05": 16.9694,
+   "q95": 37.97939999999999
+  }
+ },
+ "baseline": {
+  "gap_median_s": 13.963,
+  "gap_share_under_3s": 0.0,
+  "gap_share_under_1s": 0.0,
+  "curves": {
+   "eeg_alpha_occipital": {
+    "slope_sd_per_s": 0.17135159677098605,
+    "slope_low": 0.13649379222335128,
+    "slope_high": 0.20819406955563663,
+    "flat": false,
+    "blocks": {
+     "-5 to -4 s": -0.15695615862341541,
+     "-4 to -3 s": -0.04340096388476585,
+     "-3 to -2 s": 0.18402684317661122,
+     "-2 to -1 s": 0.5349559112995543,
+     "-1 to 0 s": 0.4272934345154409
+    }
+   },
+   "heart_rate": {
+    "slope_sd_per_s": 0.12939598948016673,
+    "slope_low": 0.10545850829371389,
+    "slope_high": 0.15033851891013164,
+    "flat": false,
+    "blocks": {
+     "-5 to -4 s": -0.05211428140935488,
+     "-4 to -3 s": -0.01356678603213169,
+     "-3 to -2 s": 0.1042867585646406,
+     "-2 to -1 s": 0.3194726889263425,
+     "-1 to 0 s": 0.4351616267821742
+    }
+   },
+   "breath_rate": {
+    "slope_sd_per_s": -0.02051475524223131,
+    "slope_low": -0.04082051016552969,
+    "slope_high": 0.00016747344739000174,
+    "flat": true,
+    "blocks": {
+     "-5 to -4 s": 0.15125608974966337,
+     "-4 to -3 s": 0.18430729740959656,
+     "-3 to -2 s": 0.17536904551532975,
+     "-2 to -1 s": 0.12790554683234825,
+     "-1 to 0 s": 0.07577285463979583
+    }
+   },
+   "skin_level": {
+    "slope_sd_per_s": -0.006836461707208013,
+    "slope_low": -0.015612136254039306,
+    "slope_high": 0.0017082522475561366,
+    "flat": true,
+    "blocks": {
+     "-5 to -4 s": -0.06914230270346054,
+     "-4 to -3 s": -0.08818966491340617,
+     "-3 to -2 s": -0.09654382638665474,
+     "-2 to -1 s": -0.1079750955834317,
+     "-1 to 0 s": -0.09456132889818641
+    }
+   },
+   "skin_fast": {
+    "slope_sd_per_s": -0.034364880889401685,
+    "slope_low": -0.052138081110256716,
+    "slope_high": -0.016190055715605917,
+    "flat": false,
+    "blocks": {
+     "-5 to -4 s": -0.01674144940804849,
+     "-4 to -3 s": -0.08976775887712951,
+     "-3 to -2 s": -0.1659775621555215,
+     "-2 to -1 s": -0.19469692073277717,
+     "-1 to 0 s": -0.13911075423458985
+    }
+   }
+  }
+ }
+}

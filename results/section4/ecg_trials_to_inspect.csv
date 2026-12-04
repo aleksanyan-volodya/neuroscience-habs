@@ -1,0 +1,31 @@
+participant_id,recording_day,start_marker,video,onset_s,ecg_n_beats,ecg_bad_interval_share,why
+P159,2.0,10612,deguisement_1.mp4,935.992,25.0,0.0,random
+P351,1.0,11016,douceur_3.mp4,56.047,29.0,0.0,random
+P332,1.0,10816,yoga_3.mp4,602.658,33.0,0.0,random
+P194,2.0,10706,flirthomme_1.mp4,1109.09,34.0,0.0,random
+P062,2.0,10102,violence_2.mp4,656.612,31.0,0.0,random
+P266,1.0,10504,concerts_3.mp4,420.405,32.0,0.0,random
+P063,2.0,10408,accident_2.mp4,443.109,28.0,0.0,random
+P202,2.0,10114,pointing_2.mp4,189.176,39.0,0.0,random
+P180,2.0,10214,maladies_2.mp4,157.587,39.0,0.0434783,random
+P216,1.0,10412,maladies_1.mp4,257.905,32.0,0.0,random
+P220,2.0,10302,insectes_2.mp4,814.335,52.0,0.25,random
+P256,1.0,11010,flirthomme_3.mp4,2381.02,24.0,0.0,random
+P066,2.0,10614,orage_2.mp4,431.395,29.0,0.0,random
+P028,2.0,10404,violence_3.mp4,728.612,45.0,0.0,random
+P040,1.0,10200,araignee_1.mp4,203.346,37.0,0.146341,random
+P014,1.0,10812,jardins_1.mp4,125.695,28.0,0.0,random
+P242,2.0,10816,yoga_3.mp4,118.999,33.0,0.0,random
+P446,2.0,10816,lecture_3.mp4,1064.05,31.0,0.0285714,random
+P227,1.0,10310,insectes_3.mp4,179.951,29.0,0.0,random
+P207,2.0,10408,desastre_2.mp4,873.467,46.0,0.0,random
+P187,1.0,10416,viellesse_3.mp4,715.062,64.0,0.712329,worst bad-interval share
+P187,1.0,10302,vomit_2.mp4,272.44,61.0,0.642857,worst bad-interval share
+P187,1.0,10804,beauxpaysages_3.mp4,1193.22,64.0,0.630137,worst bad-interval share
+P187,1.0,10106,violence_1.mp4,834.747,63.0,0.625,worst bad-interval share
+P187,1.0,10400,personnetriste_1.mp4,899.044,62.0,0.619718,worst bad-interval share
+P187,1.0,10412,viellesse_1.mp4,743.616,62.0,0.605634,worst bad-interval share
+P187,1.0,10914,pointing_2.mp4,683.364,62.0,0.6,worst bad-interval share
+P187,1.0,10212,maladies_1.mp4,952.83,62.0,0.585714,worst bad-interval share
+P187,1.0,11200,chaise_1.mp4,856.145,62.0,0.583333,worst bad-interval share
+P187,1.0,10314,toilettes_2.mp4,1235.15,59.0,0.58209,worst bad-interval share
