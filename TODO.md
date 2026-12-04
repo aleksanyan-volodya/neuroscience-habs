@@ -315,9 +315,10 @@ Priority tags: **[Must]** = the minimum for a complete story; **[Should]** = mak
   *Output:* the first rows of the main results table, next to the trivial baselines of section 6.
   **Done when:** each signal has a score, an interval and a chance band, on discovery.
   *`python -m section10.models`, `reports/2026-11-25_models_discovery.md`: arousal r = 0.08 (EEG), −0.04 (ECG), 0.04 (Resp), 0.11 (GSR); features of the freeze draft part 3, not A3 windows (A3 not done).*
-- [~] **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
+- [x] (Clarisa, Dec 4) **[Should] A5. Are a person's responses a stable trait?** For each participant: response size and timing per signal. First compare odd and even trials of the same day (if this is not stable, nothing else can be). Then day 1 against day 2.
   *Output:* a small table of reliabilities (same day, across days) per signal.
   **Done when:** each number has an interval. Interpretation rule written beforehand: below 0.4 = not a trait at this trial count; above 0.7 = usable for personalisation in step B. Also report how lag relates to response size: a weak response tends to look like a late one, so an unstable lag may only reflect an unstable amplitude.
+**Size is partly stable (across days: EEG alpha 0.72, heart rate 0.50, breathing 0.47, skin 0.54), timing is not (below 0.4, except heart rate 0.41-0.44 with wide intervals). Stable size does not show a link to ratings. See reports/2026-12-04_a5_trait_stability.md.
 - [x] (Clarisa, Dec 4) **[Should] A6. EEG sensitivity check for muscle activity.** Repeat A3 and A4 for EEG with central and parietal channels only (drop the outer ring: frontal-polar, temporal, the lowest row), and check whether the muscle proxy (30–45 Hz power, 10.2) predicts the rating on its own. 
   **Done when:** the two EEG scores and the proxy score are side by side. If the score comes mostly from the outer ring, or the proxy alone does as well, we say that the EEG result may reflect face and neck muscles.
 **Score survives without the outer ring (inner r 0.068, outer 0.071, occipital 0.086); the muscle proxy alone is at chance (0.020). Weak scores; movement is not excluded. See reports/2026-12-04_a6_muscle_check.md."
@@ -353,13 +354,14 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
   *How to read it:* crowd rating predicted on unseen videos → the body carries emotion information about the stimulus. Deviation predicted → the body carries information about the personal experience. Crowd predicted only on seen videos → the model recognises videos.
   **Done when:** every cell has a score, an interval and the four negative controls.
   *Discovery, 26 Nov (`reports/2026-11-26_b4_discovery.md`, `figures/crowd_discovery.png`): Clarisa's A4 features, all signals together: B-crowd (unseen video) r = 0.066 [−0.016, 0.149], p = 0.055; B-deviation r = −0.008 [−0.049, 0.033], p = 0.67. Controls (b)–(d) in every cell: at chance on seen videos; on unseen videos B-crowd's control (b) pre-video only is as large as B-crowd itself (0.072, p = 0.053).*
-- [ ] **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
+- [x] (Clarisa, Dec 4) **[Must] B6. Personalisation curve.** For an unseen participant, allow *k* of their own first trials (k = 0, 5, 10, 20) and test on their later trials. Raw ratings here. Compare three models:
   (1) *rating style only*: the crowd model shifted by this person's mean rating on the k trials, no physiology of theirs;
   (2) *generic physiology*: the model trained on other people, plus the same shift;
   (3) *personal physiology*: model (2) plus a small person-specific correction learnt on the k trials.
   *Output:* one figure, score against k, three lines.
   *How to read it:* the gap between (1) and (2) is what physiology adds; the gap between (2) and (3) is what personalising the physiology adds. Without line (1), any "personalisation works" claim is empty, because knowing someone's rating style already helps a lot.
   **Done when:** the three lines have intervals; calibration trials are always earlier in time than test trials; feature z-scoring here uses only the calibration trials (not the whole day), so the curve reflects what a real-time system could do.
+**No gain from physiology over rating style at k = 0, 5, 10, 20 (arousal gain within ±0.012 in R²); personalising physiology hurts (−0.04 to −0.09), as with shuffled physiology; the style offset helps only at k = 20 for arousal. See reports/2026-12-04_b6_personalisation.md.
 - [ ] **[Should] B5. The cleanest test of "self": double centring.** Remove from each rating the video's mean and the participant's mean. Do the same for each physiological feature. Then ask: when a person reacts *more than others to this video, and more than their own usual*, do they also rate it higher? This is the two-way fixed-effects model of panel econometrics, with intervals from resampling participants and a null from shuffling participants within each video.
   *Output:* one coefficient per signal with interval.
   **Done when:** stated for arousal and valence, on discovery then confirmation. A clear zero here is a publishable negative result.
