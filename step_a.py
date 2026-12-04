@@ -28,8 +28,10 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)  # all-NaN slices are
 SEED = 0
 T = np.arange(-5, 20, 0.25) + 0.125            # centre of each 0.25 s block (100 points)
 VIDEO_END = 10.25                              # measured median video length (dictionary); after this the person is rating
-BASE = (T >= -1) & (T < 0)                     # baseline -1 to 0 s (Volodya, 26 Nov: the -3 to 0 s window is not flat, signals already move before onset)
-POST = (T >= 0) & (T <= VIDEO_END)             # test only during the video, not in the rating zone (Volodya, 26 Nov)
+BASE = (T >= -1) & (T < 0)                     # baseline = last second before onset (the -3 to 0 s window was not flat: signals already drift before the video)
+POST = T >= 0
+TEST = (T >= 0) & (T <= VIDEO_END)             # all A1/A2 tests use the video only, never the rating zone
+PRE = T < -1                                   # pre-onset points: a placebo test, they must NOT differ from the baseline
 JOIN_KEY = ["participant_id", "start_marker", "video"]
 # Curves shown in the main figures (names as in the dictionary)
 MAIN = ["eeg_alpha_occipital", "heart_rate", "breath_rate", "skin_fast"]
@@ -143,7 +145,7 @@ def jackknife(D, stat):
 def latency(curve):
     """[peak time, half-peak time] of a mean response curve, after onset. Half-peak = first time the curve
     reaches 50% of its peak size (linear interpolation), a more robust 'onset' than the peak itself."""
-    c, t = np.abs(curve[POST]), T[POST]
+    c, t = np.abs(curve[TEST]), T[TEST]
     if np.all(np.isnan(c)):
         return np.array([np.nan, np.nan])
     i = np.nanargmax(c)
@@ -160,16 +162,20 @@ def a1(X, meta, names, out, n_perm, n_boot):
     res, rows = {}, []
     for c, name in enumerate(names):
         D = M[:, :, c]
-        _, p_grp = signflip_maxt(D[:, POST], n_perm, rng)
+        _, p_grp = signflip_maxt(D[:, TEST], n_perm, rng)
+        _, p_pre = signflip_maxt(D[:, PRE], n_perm, rng)      # placebo: points before the baseline window
         boots = np.stack([np.nanmean(D[rng.integers(0, len(D), len(D))], 0) for _ in range(n_boot)])
         lo, hi = np.nanpercentile(boots, [2.5, 97.5], axis=0)
         # share of participants whose own response differs from baseline (sign flips over their trials)
-        resp = [np.nanmin(signflip_maxt(X[pids == p][:, POST, c], 500, rng)[1]) < 0.05 for p in ids]
+        resp = [np.nanmin(signflip_maxt(X[pids == p][:, TEST, c], 500, rng)[1]) < 0.05 for p in ids]
         sig = np.zeros(len(T), bool)
-        sig[POST] = p_grp < 0.05
+        sig[TEST] = p_grp < 0.05
         res[name] = dict(mean=np.nanmean(D, 0), lo=lo, hi=hi, sig=sig)
         t_sig = T[sig]
-        rows.append(dict(signal=name, responds=bool(sig.any()), n_participants=len(ids),
+        mean_c = np.nanmean(D, 0)
+        pre_max, video_max = np.nanmax(np.abs(mean_c[PRE])), np.nanmax(np.abs(mean_c[TEST]))   # in SD units (z-scored)
+        rows.append(dict(signal=name, responds=bool(sig.any()), pre_onset_sig=bool((p_pre < 0.05).any()), n_participants=len(ids),
+                         pre_onset_max_abs=float(pre_max), video_max_abs=float(video_max), video_to_pre_ratio=float(video_max / pre_max),
                          share_responders=float(np.mean(resp)),
                          first_sig_s=t_sig.min() if len(t_sig) else np.nan,
                          last_sig_s=t_sig.max() if len(t_sig) else np.nan))
