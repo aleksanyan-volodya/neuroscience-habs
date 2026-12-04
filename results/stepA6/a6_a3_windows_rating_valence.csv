@@ -1,0 +1,13 @@
+target,group,band,peak_abs_r,threshold,window,window_wo_first_s
+rating_valence,all,theta,0.05178708492354595,0.0395749485306013,0.88 to 1.88,1.12 to 1.88
+rating_valence,all,alpha,0.03345919586597123,0.05013160652990378,none,none
+rating_valence,all,beta,0.032199859344024175,0.043567868393869856,none,none
+rating_valence,inner,theta,0.05032542140180965,0.03791276392508834,0.88 to 1.62,1.12 to 1.62
+rating_valence,inner,alpha,0.0307387472888225,0.04995422901144351,none,none
+rating_valence,inner,beta,0.032390750658708015,0.044687462226112466,none,none
+rating_valence,outer,theta,0.058585945353292423,0.041438840181457985,0.62 to 1.88,2.62 to 3.88
+rating_valence,outer,alpha,0.032534794296102336,0.04729895172825042,none,none
+rating_valence,outer,beta,0.03594302713949668,0.04192773788333589,none,none
+rating_valence,occipital,theta,0.04016717078612671,0.04144616035411219,none,none
+rating_valence,occipital,alpha,0.0370852666397488,0.047907357506519394,none,none
+rating_valence,occipital,beta,0.024788839444421,0.047804619451308594,none,none
