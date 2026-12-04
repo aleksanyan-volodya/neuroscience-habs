@@ -107,15 +107,24 @@ Target: three small files that every experiment imports, so nobody rewrites load
 
 For each signal: plot raw traces, find what is broken, propose the simplest features. One report each.
 
-- [~] (Clarisa) **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
+What section 4 tell us: 
+** ECG and respiration pass. Heart rate is in range for 99.6% of trials and respiration for 99.2%. The heart-rate test is weak, though, because the implied rate can land in range even when beats are mis-detected. The real check is still the raw ECG, using the 30 trials in ecg_trials_to_inspect.csv. One participant, P256, has only 73% of respiration trials in range.
+** No absolute EEG threshold works. The median trial peaks at 192 µV, and even 1,000 µV removes 14% of trials, with 6 participants losing more than half. Within a participant the spread is moderate, so the problem is whole recordings at a high level. I proposed a per-participant rule (median + 5 MAD) that removes at most 6.6% of any participant's trials.
+** The EEG "drop" is broadband. Theta, alpha, beta and the 30-45 Hz muscle proxy are all lower during the video than in the −3 to 0 s window. That isn't specific alpha desynchronisation. It suggests that window still holds movement from the end of the previous rating. I wrote this as an inference, so don't describe the EEG fall as alpha desynchronisation yet.
+** 16-20 participants (20-25%) have a flat GSR sensor. Trials below 0.01 µS are 22.9%, and at least 5% of trials have a range of exactly 0. This also explains the low share of skin responders in A1.
+skin_level does not return to baseline (0.75 × peak at +18 to +19.75 s), but skin_fast does.
+** The baseline still drifts. Even with −1 to 0 s, EEG alpha occipital and heart rate rise toward onset, and skin_fast falls. The effect is small (about 0.09 and 0.06 SD, against video changes of 0.5 and 0.7 SD), but it isn't zero. 
+See 2026 12 04 Section4_signals.md
+
+- [x] (Clarisa, Dec 4) **EEG.** Check amplitude range per channel, flat or noisy channels, and how many trials exceed a threshold (the cleaned artefact data still reaches ±600-870 µV at O1 on P001). Candidate features: power per band (theta, alpha, beta) per region, relative to the seconds before the video. Also plot the power spectrum (PSD) summed over channels, before against during the video, per participant (Domenico's suggestion): it shows at a glance which bands change.
   **Done when:** a rule for rejecting bad trials is written, with the share of trials it removes per participant, and the before/during PSD plot exists for these participants.
-- [~] **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
+- [x] (Clarisa, Dec 4) **ECG.** High-pass filter before detecting heartbeats (there is a large constant offset; the unit is unknown, so use only beat timing). Check detected beats by eye on 20 random trials. Candidate features: mean heart rate during the video, change from the seconds before. A 10 s video holds only 10-15 beats, so heart-rate-variability measures are not reliable here.
   **Done when:** heart rate is between 40 and 150 bpm for over 95% of trials, and the failures are understood.
-- [~] **Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
+- [x] (Clarisa, Dec 4)**Respiration.** Arbitrary units, so use only rate and relative depth. A 10 s video holds 2-3 breaths.
   **Done when:** breathing rate is between 6 and 30 per minute for over 95% of trials.
-- [~] **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
+- [x] (Clarisa, Dec 4) **GSR (skin conductance).** Slow signal: the response starts 1-3 s after an event and lasts several seconds, so it spills into the rating period and the next trial (videos start about every 21 s). Check the small fast ripple seen on P001. Candidate features: level before the video, rise during and just after it.
   **Done when:** an average response curve from −5 s to +20 s around onset is plotted for these participants, and we know whether the response has returned to baseline before the next video. (The analysis windows themselves are chosen later, in the experiments.)
-- [~] **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
+- [x] (Clarisa, Dec 4 **Baseline window.** Decide what "before the video" means for all signals (for example the last 2-3 s before onset) and check that this window is free (no rating still in progress).
   **Done when:** one written decision used by all features.
 
 ## 5. One feature table for everyone (the only heavy GPU job)
