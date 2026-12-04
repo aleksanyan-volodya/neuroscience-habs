@@ -1,0 +1,7 @@
+a,b,onset_diff_s,se,separated
+eeg_alpha_occipital,heart_rate,-1.2194488209835703,0.28557796061701507,True
+eeg_alpha_occipital,breath_rate,-2.8743362611819774,0.5510726632547662,True
+eeg_alpha_occipital,skin_fast,-0.34702238029184185,1.2901144303057668,False
+heart_rate,breath_rate,-1.654887440198407,0.6025861826017216,True
+heart_rate,skin_fast,0.8724264406917284,1.2856269201581985,False
+breath_rate,skin_fast,2.5273138808901354,1.3800615711579154,False

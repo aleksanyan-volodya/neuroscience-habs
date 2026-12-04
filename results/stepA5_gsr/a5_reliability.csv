@@ -1,0 +1,21 @@
+signal,measure,comparison,n_participants,r,low,high,spearman_brown,label,interval_crosses_threshold
+eeg_alpha_occipital,size,"same day, odd vs even",77,0.890227066514989,0.8394007064988999,0.9327704335435613,0.941926059874172,usable for personalisation,False
+eeg_alpha_occipital,size,"across days, day 1 vs day 2",46,0.723082808829437,0.5907700551339943,0.8399515937978527,,usable for personalisation,True
+eeg_alpha_occipital,timing,"same day, odd vs even",77,0.3992575676239484,0.22706455092140929,0.7458262389566065,0.5706705854046868,not a trait at this trial count,True
+eeg_alpha_occipital,timing,"across days, day 1 vs day 2",46,0.23396730922217288,-0.04793968014259936,0.5588602043935627,,not a trait at this trial count,True
+heart_rate,size,"same day, odd vs even",77,0.7604907613261969,0.6360633996503366,0.8510857535717788,0.8639531408313792,usable for personalisation,True
+heart_rate,size,"across days, day 1 vs day 2",46,0.5038115962015087,0.28348157109524,0.6746228166573798,,in between,True
+heart_rate,timing,"same day, odd vs even",77,0.41096250915764504,0.12195712076156254,0.6399485272479886,0.5825278935341701,in between,True
+heart_rate,timing,"across days, day 1 vs day 2",46,0.4439695945352005,0.18463215719779943,0.6987916821031033,,in between,True
+breath_rate,size,"same day, odd vs even",77,0.691117964580002,0.5642288020754657,0.790756603281341,0.8173503907536631,in between,True
+breath_rate,size,"across days, day 1 vs day 2",46,0.4705746923898368,0.20208225711043726,0.6835732196700779,,in between,True
+breath_rate,timing,"same day, odd vs even",77,0.11201058333549815,-0.1337583116420097,0.355454980510238,0.20145596636233473,not a trait at this trial count,False
+breath_rate,timing,"across days, day 1 vs day 2",46,0.053415762906956356,-0.21669503844644503,0.3478071527526362,,not a trait at this trial count,False
+skin_fast,size,"same day, odd vs even",68,0.5131203342781524,0.25475154705609787,0.7315106590059482,0.6782280597966335,in between,True
+skin_fast,size,"across days, day 1 vs day 2",32,0.5087217175384384,0.10889318290224856,0.7542669698175218,,in between,True
+skin_fast,timing,"same day, odd vs even",68,-0.020533591767096075,-0.20627880613654356,0.2483190125529084,-0.04192811840100077,not a trait at this trial count,False
+skin_fast,timing,"across days, day 1 vs day 2",32,0.2358528279456172,-0.2360612908128791,0.6580073853215809,,not a trait at this trial count,True
+skin_fast_noflat,size,"same day, odd vs even",61,0.5863931914568378,0.3502555834273729,0.7915269955501457,0.7392785024730639,in between,True
+skin_fast_noflat,size,"across days, day 1 vs day 2",31,0.4865635303066653,0.0631447922812929,0.7445029095514946,,in between,True
+skin_fast_noflat,timing,"same day, odd vs even",61,-0.01884569591441985,-0.19602769093259514,0.26523823258053497,-0.03841535594543151,not a trait at this trial count,False
+skin_fast_noflat,timing,"across days, day 1 vs day 2",31,-0.03245889924142493,-0.3175798207461929,0.3256640003041033,,not a trait at this trial count,False

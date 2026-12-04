@@ -617,6 +617,9 @@ def main():
         "--out",
         default="results/stepA4"
     )
+    parser.add_argument("--exclude-sessions", default=None,
+                        help="CSV of GSR-failed sessions (participant_id, recording_day)")
+    parser.add_argument("--exclude-scope", choices=["skin", "all"], default="skin")
     parser.add_argument(
         "--fast",
         action="store_true",
@@ -640,7 +643,9 @@ def main():
     X, meta, names = step_a.load(
         args.features,
         args.labels,
-        args.split
+        args.split,
+        args.exclude_sessions,
+        args.exclude_scope
     )
 
     print(f"Loaded {len(meta)} trials.")
