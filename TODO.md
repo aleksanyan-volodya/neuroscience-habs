@@ -409,7 +409,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 
 - [x](Clarisa, Dec 4) **G1 (after A1–A4, by 24 Nov).** *Signals respond and at least one predicts ratings* → continue as planned.
   *Physiological changes occur during the video window, and some signals weakly predict self-reported ratings. See 'reports/2026-12-04_gate_g1.md
-- [~] (Clarisa C)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5.
+- [x] (Clarisa C, Dec 4)**G2 (after B2 and B4, by 24 Nov).** *Crowd predicted on unseen videos, deviation at chance* → the headline is "physiology tracks the stimulus, not the individual experience", supported by the ceilings of B2 and by B5.
  *Crowd-rating prediction on unseen videos is weak and does not exceed the pre-video control. Individual deviation is not detectable at the available rating reliability. See 'reports/2026-12-04_gate_g2.md
 - [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
   *Decided (updated 4 Dec, new A3 windows): EEG + Resp − Resp = +0.012 [−0.008, 0.033], p = 0.118, so the signals together do not beat the best single one; C5 shows they are independent, each just weak. See `reports/2026-12-03_gate_g3.md`.*
