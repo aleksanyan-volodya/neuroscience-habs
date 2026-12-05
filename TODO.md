@@ -414,7 +414,7 @@ Two facts that shape this step: (1) apart from the 9 neutral videos that everyon
 - [x] (Selima, 3 Dec) **G3 (after C2, by 24 Nov).** *All signals together do not beat the best single signal* → redundancy is the result: C3 and C5 explain it, and C4 and C7 become secondary.
   *Decided (updated 4 Dec, new A3 windows): EEG + Resp − Resp = +0.012 [−0.008, 0.033], p = 0.118, so the signals together do not beat the best single one; C5 shows they are independent, each just weak. See `reports/2026-12-03_gate_g3.md`.*
 - [~] (Selima) **G4 (24 Nov, Stretch cutoff).** List which Should and Stretch tasks are dropped. Nothing new starts after this date.
-  *Proposal in `reports/2026-12-04_gate_g4.md` (all Stretch dropped, plus B5, B8, B9, leave one cohort out and the confirmation versions of C4–C7): waiting for the team's OK.*
+  *Status in `reports/2026-12-04_gate_g4.md` (what was done after the cutoff); the list of dropped tasks is for the team to decide.*
   **Done when (all gates):** each outcome and decision is in `reports/`, dated; section 8's freeze dates hold.
 
 ### 10.7 Confirmation run and figures
