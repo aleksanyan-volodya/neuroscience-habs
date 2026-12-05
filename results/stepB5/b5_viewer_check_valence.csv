@@ -1,0 +1,6 @@
+feature,min_viewers,n_videos,n_participants,n_units,n_trials,share_of_units
+eeg_alpha_occipital_early,2,252,79,5915,5922,1.0
+eeg_alpha_occipital_early,3,252,79,5915,5922,1.0
+eeg_alpha_occipital_early,5,248,79,5899,5906,0.9972950126796281
+eeg_alpha_occipital_early,10,229,79,5764,5771,0.9744716821639898
+eeg_alpha_occipital_early,20,144,79,4520,4527,0.7641589180050719

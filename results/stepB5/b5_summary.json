@@ -1,0 +1,54 @@
+{
+ "arousal": {
+  "eeg_alpha_occipital_early": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "eeg_alpha_occipital_late": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "heart_rate_early": {
+   "verdict": "none detectable"
+  },
+  "heart_rate_late": {
+   "verdict": "none detectable"
+  },
+  "breath_rate_early": {
+   "verdict": "self"
+  },
+  "breath_rate_late": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "skin_fast_early": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "skin_fast_late": {
+   "verdict": "follows the video, not the person's own deviation"
+  }
+ },
+ "valence": {
+  "eeg_alpha_occipital_early": {
+   "verdict": "none detectable"
+  },
+  "eeg_alpha_occipital_late": {
+   "verdict": "none detectable"
+  },
+  "heart_rate_early": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "heart_rate_late": {
+   "verdict": "follows the video, not the person's own deviation"
+  },
+  "breath_rate_early": {
+   "verdict": "none detectable"
+  },
+  "breath_rate_late": {
+   "verdict": "none detectable"
+  },
+  "skin_fast_early": {
+   "verdict": "none detectable"
+  },
+  "skin_fast_late": {
+   "verdict": "none detectable"
+  }
+ }
+}
