@@ -1,0 +1,163 @@
+{
+ "reference": "default",
+ "agreement": [
+  {
+   "group": "all",
+   "reference": "expected_emotion_label",
+   "n_trials": 4840,
+   "n_participants": 54,
+   "agreement": 0.4661,
+   "agreement_low": 0.4384,
+   "agreement_high": 0.4934,
+   "chance": 0.0847,
+   "excess": 0.3814,
+   "excess_low": 0.3534,
+   "excess_high": 0.4088
+  },
+  {
+   "group": "emotinder",
+   "reference": "expected_emotion_label",
+   "n_trials": 4275,
+   "n_participants": 54,
+   "agreement": 0.5048,
+   "agreement_low": 0.4723,
+   "agreement_high": 0.5357,
+   "chance": 0.0923,
+   "excess": 0.4125,
+   "excess_low": 0.3805,
+   "excess_high": 0.4433
+  },
+  {
+   "group": "default",
+   "reference": "expected_emotion_label",
+   "n_trials": 565,
+   "n_participants": 52,
+   "agreement": 0.1735,
+   "agreement_low": 0.1286,
+   "agreement_high": 0.2132,
+   "chance": 0.0863,
+   "excess": 0.0872,
+   "excess_low": 0.0569,
+   "excess_high": 0.1125
+  },
+  {
+   "group": "all",
+   "reference": "default_emotion_label",
+   "n_trials": 4840,
+   "n_participants": 54,
+   "agreement": 0.4818,
+   "agreement_low": 0.4547,
+   "agreement_high": 0.5095,
+   "chance": 0.083,
+   "excess": 0.3988,
+   "excess_low": 0.3724,
+   "excess_high": 0.4252
+  },
+  {
+   "group": "emotinder",
+   "reference": "default_emotion_label",
+   "n_trials": 4275,
+   "n_participants": 54,
+   "agreement": 0.5216,
+   "agreement_low": 0.4918,
+   "agreement_high": 0.5512,
+   "chance": 0.0915,
+   "excess": 0.4301,
+   "excess_low": 0.4009,
+   "excess_high": 0.4584
+  },
+  {
+   "group": "default",
+   "reference": "default_emotion_label",
+   "n_trials": 565,
+   "n_participants": 52,
+   "agreement": 0.1805,
+   "agreement_low": 0.1391,
+   "agreement_high": 0.2192,
+   "chance": 0.0883,
+   "excess": 0.0923,
+   "excess_low": 0.0667,
+   "excess_high": 0.116
+  }
+ ],
+ "source_difference": [
+  {
+   "reference": "expected_emotion_label",
+   "difference": 0.3313,
+   "low": 0.278,
+   "high": 0.3809
+  },
+  {
+   "reference": "default_emotion_label",
+   "difference": 0.3411,
+   "low": 0.2909,
+   "high": 0.3903
+  }
+ ],
+ "deviation": [
+  {
+   "target": "arousal",
+   "statistic": "abs_deviation",
+   "n_disagree": 2506,
+   "n_agree": 2331,
+   "n_participants": 54,
+   "difference_raw": 0.0009,
+   "shuffle_mean": -0.0084,
+   "difference": 0.0093,
+   "low": -0.0246,
+   "high": 0.0428,
+   "null_low": -0.0195,
+   "null_high": 0.0196,
+   "p": 0.3457,
+   "verdict": "none detectable"
+  },
+  {
+   "target": "arousal",
+   "statistic": "signed_deviation",
+   "n_disagree": 2506,
+   "n_agree": 2331,
+   "n_participants": 54,
+   "difference_raw": -0.0768,
+   "shuffle_mean": -0.0326,
+   "difference": -0.0443,
+   "low": -0.0977,
+   "high": 0.0051,
+   "null_low": -0.0312,
+   "null_high": 0.0298,
+   "p": 0.008,
+   "verdict": "none detectable"
+  },
+  {
+   "target": "valence",
+   "statistic": "abs_deviation",
+   "n_disagree": 2506,
+   "n_agree": 2331,
+   "n_participants": 54,
+   "difference_raw": 0.0784,
+   "shuffle_mean": 0.0182,
+   "difference": 0.0602,
+   "low": 0.0376,
+   "high": 0.0845,
+   "null_low": -0.0146,
+   "null_high": 0.0136,
+   "p": 0.001,
+   "verdict": "larger on disagreeing trials"
+  },
+  {
+   "target": "valence",
+   "statistic": "signed_deviation",
+   "n_disagree": 2506,
+   "n_agree": 2331,
+   "n_participants": 54,
+   "difference_raw": 0.0579,
+   "shuffle_mean": 0.0053,
+   "difference": 0.0526,
+   "low": 0.0156,
+   "high": 0.0926,
+   "null_low": -0.0225,
+   "null_high": 0.0219,
+   "p": 0.002,
+   "verdict": "larger on disagreeing trials"
+  }
+ ]
+}
