@@ -80,8 +80,9 @@ Each of these is one small notebook or script and one short report. They can all
   **Done when:** a written rule on which trials we keep (for example "drop flagged trials: yes/no, and why").
 - [~] (Volodya) **Order effects.** Do ratings drift with `video_presentation_order` (fatigue, boredom, as Domenico mentioned)?
   **Done when:** one plot of mean arousal against position, per cohort. Cohort 1 has no `video_presentation_order`: for it, use the order of video onsets from `trials.py` (section 3), or say it is missing.
-- [ ] **Redo the variance split with ratings z-scored per participant** (our pooling decision, see 10.1). The participant part should drop to about 0.
+- [x] (Selima, 5 Dec) **Redo the variance split with ratings z-scored per participant** (our pooling decision, see 10.1). The participant part should drop to about 0.
   **Done when:** the table in `reports/2026-11-19_rating_variance.md` has a second version.
+  *Arousal: video 36.2%, participant −1.2% (≈ 0), rest 64.2%; valence: 75.9% / −1.2% / 23.8%. `figures/rating_variance_zscored.png`.*
 
 ## 3. Shared code (keep it tiny plz)
 
@@ -151,7 +152,7 @@ See 2026 12 04 Section4_signals.md
 
 - [~] (Volodya) **Write the evaluation rules on half a page.** Target (arousal first), split, metrics, and what counts as "better than chance". Write this before looking at results, so we cannot adjust the rules to the outcome. The experiment section will add to this file (main tests, discovery/confirmation split), so keep it as one file.
   **Done when:** the file is committed and all four of us have read it.
-  *Written: `reports/evaluation_rules.md` (22 Nov), before any result on the main targets. Left to do: each of us reads it and adds their name here: Volodya · Clarisa · Ilyass · Selima.*
+  *Written: `reports/evaluation_rules.md` (22 Nov), before any result on the main targets. Left to do: each of us reads it and adds their name here: Volodya · Clarisa · Ilyass · Selima ✓ (5 Dec).*
 - [x] (Volodya, 22 Nov) **Trivial baselines.** (a) Always predict the mean; (b) predict the participant's mean; (c) predict the video's mean rating, computed from **training participants only**. No physiology at all.
   **Done when:** a table gives the score of each under both split modes. Baseline (c) is the one to beat: a model that does not beat it has only learnt the video.
   *`baselines.py`, table in `results/baselines.csv` (`section6/baselines_table.py`), discovery. (c) on z-scored arousal, unseen participants: within-participant r 0.55, R² 0.31. (b) can only use the test person's own ratings, so it is an oracle reference row. See `reports/2026-11-22_baselines.md`.*
