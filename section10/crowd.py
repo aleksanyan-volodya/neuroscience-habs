@@ -92,10 +92,21 @@ def opinions(train, test, columns, Y):
     return train_op, test_op
 
 
-def fold_predictions(trials, columns, targets, person_fold, unseen_videos, target, seed=0):
+def residualised(rows, y, train, columns, covariates):
+    """rows with `columns` and the target y minus their linear fit (with intercept) on the
+    `covariates`, fitted on the training rows only; missing values = training median first."""
+    A = np.column_stack([np.ones(len(rows)), filled(rows[train], rows, covariates)[1]])
+    V = np.column_stack([y, filled(rows[train], rows, columns)[1]])
+    V = V - A @ np.linalg.lstsq(A[train], V[train], rcond=None)[0]
+    return rows.assign(**dict(zip(columns, V[:, 1:].T))), V[:, 0]
+
+
+def fold_predictions(trials, columns, targets, person_fold, unseen_videos, target, seed=0, covariates=()):
     """Out-of-fold targets (real in column 0, then shuffled) and the predictions of each signal,
     of all signals together ('EEG+Resp+...') and of baseline (c) (real target only).
-    columns = {signal: feature columns}; targets = {fold: fold_targets}."""
+    columns = {signal: feature columns}; targets = {fold: fold_targets}.
+    covariates: columns that target and features are residualised on in each outer fold
+    (section10/confound.py); the residual target is then shuffled and scored."""
     rng = np.random.default_rng(seed)
     together = "+".join(columns)
     out = {"people": [], "y": [], "video mean": [], "n_test_trials": 0} | {name: [] for name in [*columns, together]}
@@ -105,8 +116,11 @@ def fold_predictions(trials, columns, targets, person_fold, unseen_videos, targe
         y = targets[fold][target]
         out["n_test_trials"] += int((roles == "test").sum())
         keep = (roles.notna() & y.notna()).to_numpy()
-        rows, role = trials[keep], roles[keep].to_numpy()
-        Y = with_shuffles(y[keep].to_numpy(), rows["participant_id"].to_numpy(), rng)
+        rows, role, y = trials[keep], roles[keep].to_numpy(), y[keep].to_numpy()
+        if covariates:
+            used = [c for cols in columns.values() for c in cols]
+            rows, y = residualised(rows, y, role == "train", used, list(covariates))
+        Y = with_shuffles(y, rows["participant_id"].to_numpy(), rng)
         train, test = role == "train", role == "test"
         train_op, test_op = opinions(rows[train], rows[test], columns, Y[train])
         for j, name in enumerate(columns):
