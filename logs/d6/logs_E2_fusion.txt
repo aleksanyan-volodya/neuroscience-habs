@@ -1,0 +1,2707 @@
+Nothing to build: an image for these exact dependencies already exists,
+so this push reuses it. Image tag 64f7c3e4ee34e90b.
+
+The image is a function of requirements.txt alone. Your code is not in
+it -- it is sent to the machine with the job -- so a change to
+process.py never costs you a build. Editing requirements.txt does, once.
+
+Installed:
+  braindecode[hub]==2.1.0
+  mne==1.13.2
+  numpy==2.4.6
+  pandas==3.0.1
+  pyedflib==0.1.42
+  pyriemann==0.12
+  scikit-learn==1.9.1
+  scipy==1.17.1
+habs: unpacked 178 file(s) of your repository into /job
+habs: restored 77 file(s) into /work from your last job
+EXPLORATORY RUN: all labelled participants, choices not frozen.
+316 labelled (all) participants found, 316 chosen (FIRST=0, LIMIT=None).
+labels and metadata read in 26 s
+PREPROCESSED/P001/P001_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+PREPROCESSED/P001/P001_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P001    1      26         0.0               2.424            0.049
+       P001    2      54         0.0               2.077            0.162
+[1/316] P001: ok, 80 rows, 2.8 s (job time 29 s)
+PREPROCESSED/P002/P002_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P002    1      28         0.0               5.006            0.146
+[2/316] P002: ok, 28 rows, 1.0 s (job time 30 s)
+PREPROCESSED/P004/P004_day-2_task-emotion-video_multimodal.bdf: 46 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P004    2      46         0.0               1.687            0.341
+[3/316] P004: ok, 46 rows, 1.6 s (job time 32 s)
+PREPROCESSED/P005/P005_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+PREPROCESSED/P005/P005_day-2_task-emotion-video_multimodal.bdf: 41 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P005    1      23       0.826               1.427            0.479
+       P005    2      41       0.000               2.479            0.298
+REMOVED (GSR flat): P005 day 1, 23 trials
+[4/316] P005: ok, 41 rows, 1.9 s (job time 33 s)
+PREPROCESSED/P006/P006_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P006    2      35         0.0               7.916            0.003
+REMOVED (GSR nearly constant (spread 0.003 uS)): P006 day 2, 35 trials
+[5/316] P006: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 34 s)
+PREPROCESSED/P007/P007_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P007    1      21         0.0               8.188            0.715
+[6/316] P007: ok, 21 rows, 0.8 s (job time 35 s)
+PREPROCESSED/P008/P008_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P008/P008_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P008    1      30        0.00               1.734            0.242
+       P008    2      56        0.25               7.766            0.722
+[7/316] P008: ok, 86 rows, 2.9 s (job time 38 s)
+PREPROCESSED/P009/P009_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P009    1      26         0.0                7.29            0.044
+[8/316] P009: ok, 26 rows, 0.9 s (job time 39 s)
+PREPROCESSED/P011/P011_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P011    2      61         0.0                1.48            0.459
+[9/316] P011: ok, 61 rows, 2.1 s (job time 41 s)
+PREPROCESSED/P013/P013_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P013    1      29         0.0               2.696            0.121
+[10/316] P013: ok, 29 rows, 1.1 s (job time 42 s)
+PREPROCESSED/P014/P014_day-1_task-emotion-video_multimodal.bdf: 32 trials done
+PREPROCESSED/P014/P014_day-2_task-emotion-video_multimodal.bdf: 62 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P014    1      32         0.0               1.065            0.158
+       P014    2      62         0.0               3.390            0.229
+[11/316] P014: ok, 94 rows, 3.1 s (job time 45 s)
+
+GSR per session (flat_share = share of trials with no change at all):
+Empty DataFrame
+Columns: [participant, day, trials, flat_share, scl_mean_of_trials, scl_mean_spread]
+Index: []
+[12/316] P015: no rows (no recording, or sessions removed), 0 rows, 0.0 s (job time 45 s)
+PREPROCESSED/P016/P016_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P016    1      26         0.0               9.092             0.16
+[13/316] P016: ok, 26 rows, 0.9 s (job time 46 s)
+PREPROCESSED/P017/P017_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P017/P017_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P017    1      28         0.0               7.816            0.007
+       P017    2      59         0.0               2.101            0.254
+REMOVED (GSR nearly constant (spread 0.007 uS)): P017 day 1, 28 trials
+[14/316] P017: ok, 59 rows, 2.4 s (job time 48 s)
+PREPROCESSED/P018/P018_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P018    2      49         0.0               7.915            0.001
+REMOVED (GSR nearly constant (spread 0.001 uS)): P018 day 2, 49 trials
+[15/316] P018: no rows (no recording, or sessions removed), 0 rows, 1.0 s (job time 49 s)
+PREPROCESSED/P020/P020_day-1_task-emotion-video_multimodal.bdf: 31 trials done
+PREPROCESSED/P020/P020_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P020    1      31       0.000               4.680            0.386
+       P020    2      56       0.673               1.141            0.271
+REMOVED (GSR flat): P020 day 2, 56 trials
+[16/316] P020: ok, 31 rows, 2.0 s (job time 51 s)
+PREPROCESSED/P024/P024_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P024    2      53         0.0               7.916            0.002
+REMOVED (GSR nearly constant (spread 0.002 uS)): P024 day 2, 53 trials
+[17/316] P024: no rows (no recording, or sessions removed), 0 rows, 1.0 s (job time 52 s)
+PREPROCESSED/P026/P026_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P026/P026_day-2_task-emotion-video_multimodal.bdf: 69 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P026    1      33         1.0                 NaN              NaN
+       P026    2      69         1.0                 NaN              NaN
+REMOVED (GSR flat): P026 day 1, 33 trials
+REMOVED (GSR flat): P026 day 2, 69 trials
+[18/316] P026: no rows (no recording, or sessions removed), 0 rows, 2.5 s (job time 55 s)
+PREPROCESSED/P027/P027_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P027    2      60         0.0               4.857            2.635
+[19/316] P027: ok, 60 rows, 2.5 s (job time 57 s)
+PREPROCESSED/P028/P028_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P028/P028_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P028    1      28         0.0               2.265            0.115
+       P028    2      59         0.0               3.982            2.473
+[20/316] P028: ok, 87 rows, 4.9 s (job time 62 s)
+PREPROCESSED/P036/P036_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P036    1      30         0.0               7.487            0.248
+[21/316] P036: ok, 30 rows, 2.2 s (job time 64 s)
+PREPROCESSED/P038/P038_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P038    1      21         0.0               7.555            1.088
+[22/316] P038: ok, 21 rows, 1.3 s (job time 66 s)
+PREPROCESSED/P040/P040_day-1_task-emotion-video_multimodal.bdf: 25 trials done
+PREPROCESSED/P040/P040_day-2_task-emotion-video_multimodal.bdf: 63 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P040    1      25         0.0               2.391            0.106
+       P040    2      63         0.0               1.719            0.443
+[23/316] P040: ok, 88 rows, 5.0 s (job time 71 s)
+PREPROCESSED/P042/P042_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P042    1      26         0.0               9.619            0.084
+[24/316] P042: ok, 26 rows, 1.8 s (job time 73 s)
+PREPROCESSED/P043/P043_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P043/P043_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P043    1      28         0.0               3.942            0.043
+       P043    2      56         0.0               3.110            0.083
+[25/316] P043: ok, 84 rows, 3.6 s (job time 76 s)
+PREPROCESSED/P044/P044_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P044    2      49       0.878               1.001              0.0
+REMOVED (GSR flat): P044 day 2, 49 trials
+[26/316] P044: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 77 s)
+PREPROCESSED/P046/P046_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P046    2      54         0.0                1.02            0.042
+[27/316] P046: ok, 54 rows, 1.6 s (job time 78 s)
+PREPROCESSED/P047/P047_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P047/P047_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P047    1      30         0.0               2.255            0.042
+       P047    2      60         0.0               1.827            0.181
+[28/316] P047: ok, 90 rows, 2.6 s (job time 81 s)
+PREPROCESSED/P049/P049_day-1_task-emotion-video_multimodal.bdf: 31 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P049    1      31       0.032               1.177            0.281
+[29/316] P049: ok, 31 rows, 1.0 s (job time 82 s)
+PREPROCESSED/P050/P050_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P050/P050_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P050    1      30         0.0               2.274            0.160
+       P050    2      59         0.0               6.093            2.373
+[30/316] P050: ok, 89 rows, 2.7 s (job time 85 s)
+PREPROCESSED/P051/P051_day-1_task-emotion-video_multimodal.bdf: 31 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P051    1      31         0.0               1.881            0.346
+[31/316] P051: ok, 31 rows, 0.9 s (job time 86 s)
+PREPROCESSED/P053/P053_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P053/P053_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P053    1      28         1.0                 NaN              NaN
+       P053    2      59         1.0                 NaN              NaN
+REMOVED (GSR flat): P053 day 1, 28 trials
+REMOVED (GSR flat): P053 day 2, 59 trials
+[32/316] P053: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 86 s)
+PREPROCESSED/P055/P055_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+PREPROCESSED/P055/P055_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P055    1      21         0.0               3.692            0.121
+       P055    2      53         1.0                 NaN              NaN
+REMOVED (GSR flat): P055 day 2, 53 trials
+[33/316] P055: ok, 21 rows, 1.3 s (job time 88 s)
+PREPROCESSED/P056/P056_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P056    2      49         0.0                4.16            0.118
+[34/316] P056: ok, 49 rows, 1.5 s (job time 89 s)
+PREPROCESSED/P058/P058_day-1_task-emotion-video_multimodal.bdf: 22 trials done
+PREPROCESSED/P058/P058_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P058    1      22         0.0               7.865            0.002
+       P058    2      49         0.0               2.233            2.176
+REMOVED (GSR nearly constant (spread 0.002 uS)): P058 day 1, 22 trials
+[35/316] P058: ok, 49 rows, 1.8 s (job time 91 s)
+PREPROCESSED/P059/P059_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P059    1      28         0.0               7.916            0.001
+REMOVED (GSR nearly constant (spread 0.001 uS)): P059 day 1, 28 trials
+[36/316] P059: no rows (no recording, or sessions removed), 0 rows, 0.3 s (job time 91 s)
+PREPROCESSED/P062/P062_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P062    2      58         0.0               4.693            3.181
+[37/316] P062: ok, 58 rows, 1.7 s (job time 93 s)
+PREPROCESSED/P063/P063_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P063    2      52         0.0               4.216            0.203
+[38/316] P063: ok, 52 rows, 1.5 s (job time 95 s)
+PREPROCESSED/P065/P065_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P065    2      60         0.0               2.024            0.178
+[39/316] P065: ok, 60 rows, 1.7 s (job time 96 s)
+PREPROCESSED/P066/P066_day-2_task-emotion-video_multimodal.bdf: 46 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P066    2      46         0.0               6.887            0.331
+[40/316] P066: ok, 46 rows, 1.7 s (job time 98 s)
+PREPROCESSED/P067/P067_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P067/P067_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P067    1      28         0.0               2.798            0.090
+       P067    2      51         0.0               7.699            0.007
+REMOVED (GSR nearly constant (spread 0.007 uS)): P067 day 2, 51 trials
+[41/316] P067: ok, 28 rows, 1.5 s (job time 100 s)
+PREPROCESSED/P069/P069_day-1_task-emotion-video_multimodal.bdf: 25 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P069    1      25         0.0               2.203            0.155
+[42/316] P069: ok, 25 rows, 0.8 s (job time 100 s)
+PREPROCESSED/P070/P070_day-1_task-emotion-video_multimodal.bdf: 19 trials done
+PREPROCESSED/P070/P070_day-2_task-emotion-video_multimodal.bdf: 45 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P070    1      19       0.000               1.362            0.262
+       P070    2      45       0.822               5.274            3.539
+REMOVED (GSR flat): P070 day 2, 45 trials
+[43/316] P070: ok, 19 rows, 1.3 s (job time 102 s)
+PREPROCESSED/P073/P073_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P073    2      58       0.965                1.38            0.122
+REMOVED (GSR flat): P073 day 2, 58 trials
+[44/316] P073: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 102 s)
+PREPROCESSED/P074/P074_day-2_task-emotion-video_multimodal.bdf: 45 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P074    2      45         0.0               2.061            0.071
+[45/316] P074: ok, 45 rows, 1.3 s (job time 104 s)
+PREPROCESSED/P076/P076_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P076    2      58         0.0               1.993            0.132
+[46/316] P076: ok, 58 rows, 1.8 s (job time 105 s)
+PREPROCESSED/P078/P078_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P078    2      57         0.0                 2.4            0.142
+[47/316] P078: ok, 57 rows, 1.6 s (job time 107 s)
+PREPROCESSED/P082/P082_day-2_task-emotion-video_multimodal.bdf: 62 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P082    2      62         1.0                 NaN              NaN
+REMOVED (GSR flat): P082 day 2, 62 trials
+[48/316] P082: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 108 s)
+PREPROCESSED/P083/P083_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+PREPROCESSED/P083/P083_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P083    1      24         0.0               7.394            0.354
+       P083    2      56         0.0               5.695            0.420
+[49/316] P083: ok, 80 rows, 2.4 s (job time 110 s)
+PREPROCESSED/P084/P084_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P084    2      50         0.0               7.915            0.001
+REMOVED (GSR nearly constant (spread 0.001 uS)): P084 day 2, 50 trials
+[50/316] P084: no rows (no recording, or sessions removed), 0 rows, 0.8 s (job time 111 s)
+PREPROCESSED/P086/P086_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P086    1      29         0.0               2.647             0.35
+[51/316] P086: ok, 29 rows, 0.9 s (job time 112 s)
+PREPROCESSED/P087/P087_day-1_task-emotion-video_multimodal.bdf: 25 trials done
+PREPROCESSED/P087/P087_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P087    1      25         0.0               7.901            0.002
+       P087    2      51         0.0               3.226            1.399
+REMOVED (GSR nearly constant (spread 0.002 uS)): P087 day 1, 25 trials
+[52/316] P087: ok, 51 rows, 1.8 s (job time 114 s)
+PREPROCESSED/P089/P089_day-1_task-emotion-video_multimodal.bdf: 27 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P089    1      27         0.0               7.869            0.004
+REMOVED (GSR nearly constant (spread 0.004 uS)): P089 day 1, 27 trials
+[53/316] P089: no rows (no recording, or sessions removed), 0 rows, 0.4 s (job time 114 s)
+PREPROCESSED/P090/P090_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P090/P090_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P090    1      30       0.633               1.319            0.387
+       P090    2      61       0.000               1.682            0.370
+REMOVED (GSR flat): P090 day 1, 30 trials
+[54/316] P090: ok, 61 rows, 2.2 s (job time 116 s)
+PREPROCESSED/P091/P091_day-1_task-emotion-video_multimodal.bdf: 32 trials done
+PREPROCESSED/P091/P091_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P091    1      32         0.0               7.857            0.023
+       P091    2      59         0.0               1.652            0.271
+[55/316] P091: ok, 91 rows, 2.7 s (job time 119 s)
+PREPROCESSED/P094/P094_day-2_task-emotion-video_multimodal.bdf: 44 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P094    2      44         0.0               2.224            0.111
+[56/316] P094: ok, 44 rows, 1.5 s (job time 120 s)
+PREPROCESSED/P095/P095_day-1_task-emotion-video_multimodal.bdf: 32 trials done
+PREPROCESSED/P095/P095_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P095    1      32         0.0               2.681            0.090
+       P095    2      59         0.0               2.332            0.074
+[57/316] P095: ok, 91 rows, 2.7 s (job time 123 s)
+PREPROCESSED/P096/P096_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P096    1      28         1.0                 NaN              NaN
+REMOVED (GSR flat): P096 day 1, 28 trials
+[58/316] P096: no rows (no recording, or sessions removed), 0 rows, 0.3 s (job time 123 s)
+PREPROCESSED/P097/P097_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P097    1      29         0.0               7.868            0.003
+REMOVED (GSR nearly constant (spread 0.003 uS)): P097 day 1, 29 trials
+[59/316] P097: no rows (no recording, or sessions removed), 0 rows, 0.4 s (job time 124 s)
+PREPROCESSED/P099/P099_day-2_task-emotion-video_multimodal.bdf: 55 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P099    2      55         0.0               7.915            0.003
+REMOVED (GSR nearly constant (spread 0.003 uS)): P099 day 2, 55 trials
+[60/316] P099: no rows (no recording, or sessions removed), 0 rows, 0.8 s (job time 124 s)
+PREPROCESSED/P100/P100_day-1_task-emotion-video_multimodal.bdf: 25 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P100    1      25         0.0               2.747            0.273
+[61/316] P100: ok, 25 rows, 0.8 s (job time 125 s)
+PREPROCESSED/P101/P101_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P101    1      29         0.0               2.227            0.062
+[62/316] P101: ok, 29 rows, 0.9 s (job time 126 s)
+PREPROCESSED/P102/P102_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P102    1      28         0.0               2.172            0.192
+[63/316] P102: ok, 28 rows, 0.9 s (job time 127 s)
+PREPROCESSED/P103/P103_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P103    1      29         1.0                 NaN              NaN
+REMOVED (GSR flat): P103 day 1, 29 trials
+[64/316] P103: no rows (no recording, or sessions removed), 0 rows, 0.4 s (job time 127 s)
+
+GSR per session (flat_share = share of trials with no change at all):
+Empty DataFrame
+Columns: [participant, day, trials, flat_share, scl_mean_of_trials, scl_mean_spread]
+Index: []
+[65/316] P106: no rows (no recording, or sessions removed), 0 rows, 0.0 s (job time 128 s)
+PREPROCESSED/P107/P107_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P107    2      50         0.0               1.572            0.411
+[66/316] P107: ok, 50 rows, 1.4 s (job time 129 s)
+PREPROCESSED/P108/P108_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P108    2      50         0.0               7.916            0.004
+REMOVED (GSR nearly constant (spread 0.004 uS)): P108 day 2, 50 trials
+[67/316] P108: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 130 s)
+PREPROCESSED/P109/P109_day-1_task-emotion-video_multimodal.bdf: 32 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P109    1      32         0.0               5.846            0.167
+[68/316] P109: ok, 32 rows, 0.9 s (job time 131 s)
+PREPROCESSED/P110/P110_day-1_task-emotion-video_multimodal.bdf: 27 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P110    1      27         0.0               2.758            0.191
+[69/316] P110: ok, 27 rows, 0.9 s (job time 132 s)
+PREPROCESSED/P111/P111_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P111/P111_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P111    1      30         0.0               7.989            0.259
+       P111    2      61         0.0               1.405            0.289
+[70/316] P111: ok, 91 rows, 2.7 s (job time 134 s)
+PREPROCESSED/P112/P112_day-2_task-emotion-video_multimodal.bdf: 45 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P112    2      45         0.8               7.893            0.008
+REMOVED (GSR flat): P112 day 2, 46 trials
+[71/316] P112: no rows (no recording, or sessions removed), 0 rows, 0.5 s (job time 135 s)
+PREPROCESSED/P113/P113_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P113    1      33         0.0               2.345            0.157
+[72/316] P113: ok, 33 rows, 1.0 s (job time 136 s)
+PREPROCESSED/P114/P114_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P114    2      49       0.959               1.895            0.275
+REMOVED (GSR flat): P114 day 2, 49 trials
+[73/316] P114: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 136 s)
+PREPROCESSED/P115/P115_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+PREPROCESSED/P115/P115_day-2_task-emotion-video_multimodal.bdf: 48 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P115    1      26        0.84               1.010            0.019
+       P115    2      48        0.75               1.002            0.003
+REMOVED (GSR flat): P115 day 1, 26 trials
+REMOVED (GSR flat): P115 day 2, 48 trials
+[74/316] P115: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 137 s)
+PREPROCESSED/P116/P116_day-2_task-emotion-video_multimodal.bdf: 38 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P116    2      38         0.0               2.157            0.049
+[75/316] P116: ok, 38 rows, 1.3 s (job time 139 s)
+PREPROCESSED/P117/P117_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P117    1      24       0.792               1.177            0.184
+REMOVED (GSR flat): P117 day 1, 24 trials
+[76/316] P117: no rows (no recording, or sessions removed), 0 rows, 0.4 s (job time 139 s)
+PREPROCESSED/P118/P118_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P118    2      57         0.0               7.687            0.032
+[77/316] P118: ok, 58 rows, 1.6 s (job time 141 s)
+PREPROCESSED/P119/P119_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P119    2      51         0.0               7.208            0.488
+[78/316] P119: ok, 51 rows, 1.5 s (job time 142 s)
+PREPROCESSED/P120/P120_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P120    1      23       0.217               1.175            0.165
+[79/316] P120: ok, 23 rows, 0.7 s (job time 143 s)
+PREPROCESSED/P121/P121_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P121    2      50         0.0               7.916            0.003
+REMOVED (GSR nearly constant (spread 0.003 uS)): P121 day 2, 50 trials
+[80/316] P121: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 144 s)
+PREPROCESSED/P122/P122_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P122    2      60         0.0               7.913            0.002
+REMOVED (GSR nearly constant (spread 0.002 uS)): P122 day 2, 60 trials
+[81/316] P122: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 144 s)
+PREPROCESSED/P124/P124_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+PREPROCESSED/P124/P124_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P124    1      26        0.96               1.000              NaN
+       P124    2      54        0.00               1.666            0.413
+REMOVED (GSR flat): P124 day 1, 26 trials
+[82/316] P124: ok, 54 rows, 1.9 s (job time 146 s)
+PREPROCESSED/P125/P125_day-2_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P125    2      43         0.0               4.196            3.334
+[83/316] P125: ok, 43 rows, 1.3 s (job time 148 s)
+PREPROCESSED/P126/P126_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+PREPROCESSED/P126/P126_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P126    1      21         0.0               1.291            0.273
+       P126    2      50         0.0               2.563            2.526
+[84/316] P126: ok, 71 rows, 2.3 s (job time 150 s)
+PREPROCESSED/P127/P127_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P127    2      47         1.0                 NaN              NaN
+REMOVED (GSR flat): P127 day 2, 47 trials
+[85/316] P127: no rows (no recording, or sessions removed), 0 rows, 0.5 s (job time 150 s)
+PREPROCESSED/P128/P128_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P128    1      30         0.0               6.312            0.654
+[86/316] P128: ok, 30 rows, 0.9 s (job time 151 s)
+PREPROCESSED/P129/P129_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P129/P129_day-2_task-emotion-video_multimodal.bdf: 55 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P129    1      30         0.0               6.871            0.479
+       P129    2      55         0.0               4.707            0.422
+[87/316] P129: ok, 85 rows, 2.6 s (job time 154 s)
+PREPROCESSED/P130/P130_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P130    2      57         0.0               2.164            0.077
+[88/316] P130: ok, 57 rows, 1.6 s (job time 156 s)
+PREPROCESSED/P131/P131_day-1_task-emotion-video_multimodal.bdf: 26 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P131    1      26         0.0               3.381            0.166
+[89/316] P131: ok, 26 rows, 0.8 s (job time 156 s)
+PREPROCESSED/P134/P134_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P134    2      49         0.0               4.342            0.922
+[90/316] P134: ok, 49 rows, 2.1 s (job time 159 s)
+PREPROCESSED/P135/P135_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P135    2      61         0.0               2.646            0.165
+[91/316] P135: ok, 61 rows, 1.7 s (job time 160 s)
+PREPROCESSED/P137/P137_day-1_task-emotion-video_multimodal.bdf: 29 trials done
+PREPROCESSED/P137/P137_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P137    1      29         0.0               1.724            0.221
+       P137    2      60         0.0               2.078            0.074
+[92/316] P137: ok, 89 rows, 2.6 s (job time 163 s)
+PREPROCESSED/P138/P138_day-1_task-emotion-video_multimodal.bdf: 28 trials done
+PREPROCESSED/P138/P138_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P138    1      28       0.679               1.004            0.008
+       P138    2      56       0.714               1.140            0.245
+REMOVED (GSR flat): P138 day 1, 28 trials
+REMOVED (GSR flat): P138 day 2, 56 trials
+[93/316] P138: no rows (no recording, or sessions removed), 0 rows, 1.0 s (job time 164 s)
+PREPROCESSED/P139/P139_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P139    2      50         0.0               3.836            0.123
+[94/316] P139: ok, 50 rows, 1.5 s (job time 165 s)
+PREPROCESSED/P140/P140_day-2_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P140    2      43         0.0               2.104            0.093
+[95/316] P140: ok, 43 rows, 1.4 s (job time 167 s)
+PREPROCESSED/P142/P142_day-2_task-emotion-video_multimodal.bdf: 63 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P142    2      63       0.873                 1.0              0.0
+REMOVED (GSR flat): P142 day 2, 63 trials
+[96/316] P142: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 167 s)
+PREPROCESSED/P143/P143_day-1_task-emotion-video_multimodal.bdf: 27 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P143    1      27         0.0               6.255            0.473
+[97/316] P143: ok, 27 rows, 0.9 s (job time 168 s)
+
+GSR per session (flat_share = share of trials with no change at all):
+Empty DataFrame
+Columns: [participant, day, trials, flat_share, scl_mean_of_trials, scl_mean_spread]
+Index: []
+[98/316] P144: no rows (no recording, or sessions removed), 0 rows, 0.3 s (job time 168 s)
+PREPROCESSED/P146/P146_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P146    1      33         0.0               5.359            0.339
+[99/316] P146: ok, 33 rows, 1.0 s (job time 169 s)
+PREPROCESSED/P148/P148_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P148    2      61         0.0               2.634            0.138
+[100/316] P148: ok, 61 rows, 1.7 s (job time 171 s)
+PREPROCESSED/P150/P150_day-1_task-emotion-video_multimodal.bdf: 31 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P150    1      31         0.0               7.831            0.013
+REMOVED (GSR nearly constant (spread 0.013 uS)): P150 day 1, 31 trials
+[101/316] P150: no rows (no recording, or sessions removed), 0 rows, 0.5 s (job time 172 s)
+PREPROCESSED/P151/P151_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P151    2      58         0.0               7.916            0.001
+REMOVED (GSR nearly constant (spread 0.001 uS)): P151 day 2, 58 trials
+[102/316] P151: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 172 s)
+PREPROCESSED/P152/P152_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P152    2      60         0.0                5.54            3.077
+[103/316] P152: ok, 60 rows, 1.8 s (job time 174 s)
+PREPROCESSED/P153/P153_day-2_task-emotion-video_multimodal.bdf: 61 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P153    2      61         0.0               2.136            0.866
+[104/316] P153: ok, 61 rows, 1.8 s (job time 176 s)
+PREPROCESSED/P155/P155_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P155    2      47         0.0               2.698             0.21
+[105/316] P155: ok, 48 rows, 1.4 s (job time 177 s)
+PREPROCESSED/P156/P156_day-2_task-emotion-video_multimodal.bdf: 55 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P156    2      55         0.0               2.168            0.146
+[106/316] P156: ok, 55 rows, 1.6 s (job time 179 s)
+PREPROCESSED/P159/P159_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P159/P159_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P159    1      53       0.000               2.033            0.067
+       P159    2      51       0.333               1.272            0.167
+[107/316] P159: ok, 104 rows, 3.1 s (job time 182 s)
+PREPROCESSED/P160/P160_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P160/P160_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P160    1      53         0.0               4.040            0.009
+       P160    2      53         0.0               3.927            0.069
+REMOVED (GSR nearly constant (spread 0.009 uS)): P160 day 1, 53 trials
+[108/316] P160: ok, 53 rows, 2.1 s (job time 184 s)
+PREPROCESSED/P161/P161_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P161    1      54         1.0                 NaN              NaN
+REMOVED (GSR flat): P161 day 1, 54 trials
+[109/316] P161: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 185 s)
+PREPROCESSED/P162/P162_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P162    1      54         0.0               1.932            0.324
+[110/316] P162: ok, 54 rows, 1.6 s (job time 186 s)
+PREPROCESSED/P163/P163_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P163/P163_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P163    1      53         0.0               7.987            0.006
+       P163    2      50         0.0               1.322            0.201
+REMOVED (GSR nearly constant (spread 0.006 uS)): P163 day 1, 53 trials
+[111/316] P163: ok, 50 rows, 2.1 s (job time 188 s)
+PREPROCESSED/P164/P164_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P164/P164_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P164    1      51       0.000               1.669            0.337
+       P164    2      53       0.679               1.050            0.071
+REMOVED (GSR flat): P164 day 2, 53 trials
+[112/316] P164: ok, 51 rows, 2.2 s (job time 191 s)
+PREPROCESSED/P165/P165_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P165/P165_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P165    1      48         0.0               5.895            0.358
+       P165    2      52         0.0               2.235            0.158
+[113/316] P165: ok, 102 rows, 3.1 s (job time 194 s)
+PREPROCESSED/P166/P166_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P166/P166_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P166    1      52         0.0               6.802            0.528
+       P166    2      52         0.0               2.217            0.149
+[114/316] P166: ok, 104 rows, 3.1 s (job time 197 s)
+PREPROCESSED/P167/P167_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P167    1      53       0.698               1.025            0.041
+REMOVED (GSR flat): P167 day 1, 53 trials
+[115/316] P167: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 197 s)
+PREPROCESSED/P168/P168_day-2_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P168    2      43         1.0                 NaN              NaN
+REMOVED (GSR flat): P168 day 2, 43 trials
+[116/316] P168: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 198 s)
+PREPROCESSED/P169/P169_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P169    1      50         0.0               2.437            0.095
+[117/316] P169: ok, 51 rows, 1.5 s (job time 199 s)
+PREPROCESSED/P170/P170_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P170/P170_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P170    1      53         0.0               3.392            0.097
+       P170    2      52         0.0               2.586            0.204
+[118/316] P170: ok, 105 rows, 3.3 s (job time 203 s)
+PREPROCESSED/P171/P171_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P171/P171_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P171    1      52         0.0               1.658            0.157
+       P171    2      51         0.0               5.801            0.144
+[119/316] P171: ok, 104 rows, 3.2 s (job time 206 s)
+PREPROCESSED/P172/P172_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P172    1      52         0.0               2.368             0.16
+[120/316] P172: ok, 52 rows, 1.5 s (job time 207 s)
+PREPROCESSED/P174/P174_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P174    1      47         0.0               1.829            1.095
+[121/316] P174: ok, 47 rows, 1.4 s (job time 209 s)
+PREPROCESSED/P175/P175_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P175    1      53         0.0               1.556            0.352
+[122/316] P175: ok, 53 rows, 1.6 s (job time 210 s)
+PREPROCESSED/P176/P176_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P176/P176_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P176    1      51        1.00                 NaN              NaN
+       P176    2      50        0.94                 1.0              0.0
+REMOVED (GSR flat): P176 day 1, 51 trials
+REMOVED (GSR flat): P176 day 2, 50 trials
+[123/316] P176: no rows (no recording, or sessions removed), 0 rows, 1.1 s (job time 212 s)
+PREPROCESSED/P177/P177_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P177    1      51         0.0               2.153            0.112
+[124/316] P177: ok, 51 rows, 1.7 s (job time 213 s)
+PREPROCESSED/P178/P178_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P178/P178_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P178    1      52       1.000                 NaN              NaN
+       P178    2      53       0.811               1.001              0.0
+REMOVED (GSR flat): P178 day 1, 52 trials
+REMOVED (GSR flat): P178 day 2, 53 trials
+[125/316] P178: no rows (no recording, or sessions removed), 0 rows, 1.1 s (job time 214 s)
+PREPROCESSED/P179/P179_day-1_task-emotion-video_multimodal.bdf: 49 trials done
+PREPROCESSED/P179/P179_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P179    1      49         0.0               2.734            0.243
+       P179    2      47         0.0               2.959            0.218
+[126/316] P179: ok, 96 rows, 2.9 s (job time 217 s)
+PREPROCESSED/P180/P180_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P180    2      51         0.0               2.278            0.123
+[127/316] P180: ok, 51 rows, 1.5 s (job time 219 s)
+PREPROCESSED/P181/P181_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P181/P181_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P181    1      52         0.0               1.057            0.056
+       P181    2      53         1.0                 NaN              NaN
+REMOVED (GSR flat): P181 day 2, 53 trials
+[128/316] P181: ok, 52 rows, 2.2 s (job time 221 s)
+PREPROCESSED/P182/P182_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P182    2      53         0.0               3.907            3.195
+[129/316] P182: ok, 53 rows, 1.5 s (job time 222 s)
+PREPROCESSED/P183/P183_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P183/P183_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P183    1      53         0.0               2.115            0.418
+       P183    2      53         0.0               2.844            1.195
+[130/316] P183: ok, 106 rows, 3.0 s (job time 225 s)
+PREPROCESSED/P185/P185_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P185    2      53         0.0               1.921            0.179
+[131/316] P185: ok, 53 rows, 1.5 s (job time 227 s)
+PREPROCESSED/P186/P186_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P186/P186_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P186    1      47         0.0               1.395            0.185
+       P186    2      50         0.0               1.088            0.068
+[132/316] P186: ok, 97 rows, 2.9 s (job time 230 s)
+PREPROCESSED/P187/P187_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P187/P187_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P187    1      54         0.0               2.571            0.224
+       P187    2      52         0.0               2.976            0.332
+[133/316] P187: ok, 106 rows, 3.0 s (job time 233 s)
+PREPROCESSED/P188/P188_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P188    1      52         0.0               2.956            0.148
+[134/316] P188: ok, 52 rows, 1.7 s (job time 235 s)
+PREPROCESSED/P189/P189_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P189/P189_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P189    1      53       0.264               1.018            0.019
+       P189    2      52       0.000               4.726            0.115
+REMOVED (GSR nearly constant (spread 0.019 uS)): P189 day 1, 53 trials
+[135/316] P189: ok, 52 rows, 2.9 s (job time 237 s)
+PREPROCESSED/P190/P190_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P190/P190_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P190    1      53         0.0               1.313            0.013
+       P190    2      53         0.0               1.465            0.089
+REMOVED (GSR nearly constant (spread 0.013 uS)): P190 day 1, 53 trials
+[136/316] P190: ok, 53 rows, 2.1 s (job time 239 s)
+PREPROCESSED/P191/P191_day-2_task-emotion-video_multimodal.bdf: 48 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P191    2      48         0.0               2.748            0.068
+[137/316] P191: ok, 48 rows, 1.5 s (job time 241 s)
+PREPROCESSED/P192/P192_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P192/P192_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P192    1      54         0.0               4.449            1.892
+       P192    2      53         0.0               4.956            0.773
+[138/316] P192: ok, 107 rows, 3.2 s (job time 244 s)
+PREPROCESSED/P193/P193_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+PREPROCESSED/P193/P193_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P193    1      50         0.0               4.405            0.185
+       P193    2      49         1.0                 NaN              NaN
+REMOVED (GSR flat): P193 day 2, 50 trials
+[139/316] P193: ok, 50 rows, 2.3 s (job time 246 s)
+PREPROCESSED/P194/P194_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P194/P194_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P194    1      45         0.0               2.804            0.146
+       P194    2      51         0.0               2.010            0.134
+[140/316] P194: ok, 96 rows, 3.4 s (job time 250 s)
+PREPROCESSED/P195/P195_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P195/P195_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P195    1      48         0.0               6.663            0.590
+       P195    2      50         0.0               2.426            0.267
+[141/316] P195: ok, 98 rows, 4.2 s (job time 254 s)
+PREPROCESSED/P196/P196_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P196/P196_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P196    1      51       0.549               1.064            0.092
+       P196    2      54       0.019               1.530            0.351
+REMOVED (GSR flat): P196 day 1, 51 trials
+[142/316] P196: ok, 54 rows, 2.6 s (job time 257 s)
+PREPROCESSED/P197/P197_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P197/P197_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P197    1      47         0.0               2.112            0.056
+       P197    2      52         0.0               1.548            0.067
+[143/316] P197: ok, 99 rows, 4.6 s (job time 261 s)
+PREPROCESSED/P198/P198_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P198/P198_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P198    1      54         0.0               2.191            0.100
+       P198    2      51         0.0               1.478            0.209
+[144/316] P198: ok, 105 rows, 5.7 s (job time 267 s)
+PREPROCESSED/P200/P200_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P200/P200_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P200    1      52       1.000                 NaN              NaN
+       P200    2      53       0.642               7.902            0.002
+REMOVED (GSR flat): P200 day 1, 52 trials
+REMOVED (GSR flat): P200 day 2, 53 trials
+[145/316] P200: no rows (no recording, or sessions removed), 0 rows, 3.2 s (job time 270 s)
+PREPROCESSED/P201/P201_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P201/P201_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P201    1      48         0.0               3.013            0.157
+       P201    2      50         0.0               3.477            0.152
+[146/316] P201: ok, 98 rows, 5.1 s (job time 275 s)
+PREPROCESSED/P202/P202_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P202/P202_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P202    1      53         0.0               4.030            0.011
+       P202    2      51         0.0               4.171            0.678
+REMOVED (GSR nearly constant (spread 0.011 uS)): P202 day 1, 53 trials
+[147/316] P202: ok, 51 rows, 3.4 s (job time 279 s)
+PREPROCESSED/P203/P203_day-1_task-emotion-video_multimodal.bdf: 49 trials done
+PREPROCESSED/P203/P203_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P203    1      49         1.0                 NaN              NaN
+       P203    2      51         1.0                 NaN              NaN
+REMOVED (GSR flat): P203 day 1, 49 trials
+REMOVED (GSR flat): P203 day 2, 51 trials
+[148/316] P203: no rows (no recording, or sessions removed), 0 rows, 1.4 s (job time 280 s)
+PREPROCESSED/P204/P204_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P204    1      50         0.0               2.233            0.068
+[149/316] P204: ok, 50 rows, 2.1 s (job time 282 s)
+PREPROCESSED/P205/P205_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+PREPROCESSED/P205/P205_day-2_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P205    1      50        0.94               1.075            0.095
+       P205    2      43        0.00               7.811            0.007
+REMOVED (GSR flat): P205 day 1, 50 trials
+REMOVED (GSR nearly constant (spread 0.007 uS)): P205 day 2, 43 trials
+[150/316] P205: no rows (no recording, or sessions removed), 0 rows, 1.4 s (job time 284 s)
+PREPROCESSED/P206/P206_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P206    2      50         0.0               2.807            0.099
+[151/316] P206: ok, 50 rows, 1.7 s (job time 285 s)
+PREPROCESSED/P207/P207_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P207/P207_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P207    1      53         0.0               5.984            2.593
+       P207    2      54         0.0               2.763            0.140
+[152/316] P207: ok, 107 rows, 3.1 s (job time 288 s)
+PREPROCESSED/P209/P209_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P209/P209_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P209    1      54         1.0                 NaN              NaN
+       P209    2      53         1.0                 NaN              NaN
+REMOVED (GSR flat): P209 day 1, 54 trials
+REMOVED (GSR flat): P209 day 2, 53 trials
+[153/316] P209: no rows (no recording, or sessions removed), 0 rows, 1.6 s (job time 290 s)
+PREPROCESSED/P210/P210_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P210/P210_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P210    1      51       0.863               1.048            0.092
+       P210    2      53       0.774               1.109            0.190
+REMOVED (GSR flat): P210 day 1, 51 trials
+REMOVED (GSR flat): P210 day 2, 54 trials
+[154/316] P210: no rows (no recording, or sessions removed), 0 rows, 1.3 s (job time 291 s)
+PREPROCESSED/P211/P211_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P211    1      54         0.0               4.929            2.191
+[155/316] P211: ok, 54 rows, 1.6 s (job time 293 s)
+PREPROCESSED/P212/P212_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P212/P212_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P212    1      51       0.000               1.144            0.258
+       P212    2      49       0.939               1.050            0.048
+REMOVED (GSR flat): P212 day 2, 49 trials
+[156/316] P212: ok, 51 rows, 2.0 s (job time 295 s)
+PREPROCESSED/P213/P213_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P213/P213_day-2_task-emotion-video_multimodal.bdf: 46 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P213    1      51         0.0               1.689            0.222
+       P213    2      46         0.0               1.296            0.088
+[157/316] P213: ok, 97 rows, 2.9 s (job time 298 s)
+PREPROCESSED/P214/P214_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P214/P214_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P214    1      53       0.453               1.263            0.177
+       P214    2      52       0.942               1.001            0.000
+REMOVED (GSR flat): P214 day 2, 52 trials
+[158/316] P214: ok, 53 rows, 2.1 s (job time 300 s)
+PREPROCESSED/P215/P215_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+PREPROCESSED/P215/P215_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P215    1      50         0.0               1.757            0.278
+       P215    2      51         0.0               2.247            0.096
+[159/316] P215: ok, 101 rows, 2.9 s (job time 303 s)
+PREPROCESSED/P216/P216_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P216/P216_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P216    1      54         0.0               2.104            0.170
+       P216    2      54         0.0               8.269            0.621
+[160/316] P216: ok, 108 rows, 3.1 s (job time 306 s)
+PREPROCESSED/P217/P217_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P217/P217_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P217    1      52         0.0               2.457            0.123
+       P217    2      52         0.0               1.977            0.299
+[161/316] P217: ok, 104 rows, 3.0 s (job time 309 s)
+PREPROCESSED/P218/P218_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P218    1      54         0.0               3.512            0.142
+[162/316] P218: ok, 54 rows, 1.6 s (job time 311 s)
+PREPROCESSED/P219/P219_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P219/P219_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P219    1      52       0.115               1.763            0.685
+       P219    2      54       0.519               1.427            0.459
+REMOVED (GSR flat): P219 day 2, 54 trials
+[163/316] P219: ok, 52 rows, 2.1 s (job time 313 s)
+PREPROCESSED/P220/P220_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P220/P220_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P220    1      54         0.0               2.415            0.144
+       P220    2      49         0.0               2.924            0.203
+[164/316] P220: ok, 103 rows, 3.0 s (job time 316 s)
+PREPROCESSED/P221/P221_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P221    2      53         0.0               2.174            0.165
+[165/316] P221: ok, 53 rows, 1.5 s (job time 317 s)
+PREPROCESSED/P222/P222_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P222    2      52         1.0                 NaN              NaN
+REMOVED (GSR flat): P222 day 2, 52 trials
+[166/316] P222: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 318 s)
+PREPROCESSED/P223/P223_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P223/P223_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P223    1      52         0.0               1.747            0.218
+       P223    2      51         0.0               1.974            0.153
+[167/316] P223: ok, 103 rows, 3.1 s (job time 321 s)
+PREPROCESSED/P224/P224_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P224/P224_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P224    1      52         1.0                 NaN              NaN
+       P224    2      47         0.0               1.363            0.296
+REMOVED (GSR flat): P224 day 1, 52 trials
+[168/316] P224: ok, 47 rows, 2.0 s (job time 323 s)
+PREPROCESSED/P225/P225_day-1_task-emotion-video_multimodal.bdf: 39 trials done
+PREPROCESSED/P225/P225_day-2_task-emotion-video_multimodal.bdf: 40 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P225    1      39       0.154               1.520            0.419
+       P225    2      40       0.550               1.091            0.157
+REMOVED (GSR flat): P225 day 2, 40 trials
+[169/316] P225: ok, 39 rows, 1.8 s (job time 325 s)
+PREPROCESSED/P226/P226_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P226    1      50         0.0               3.228            0.164
+[170/316] P226: ok, 50 rows, 1.6 s (job time 326 s)
+PREPROCESSED/P227/P227_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P227/P227_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P227    1      53       0.113               1.165            0.232
+       P227    2      49       0.755               1.069            0.120
+REMOVED (GSR flat): P227 day 2, 49 trials
+[171/316] P227: ok, 53 rows, 2.0 s (job time 328 s)
+PREPROCESSED/P228/P228_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P228    1      52         0.0               4.198            2.813
+[172/316] P228: ok, 52 rows, 1.5 s (job time 330 s)
+PREPROCESSED/P229/P229_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P229/P229_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P229    1      54       0.000               2.318            0.149
+       P229    2      54       0.426               1.013            0.023
+[173/316] P229: ok, 108 rows, 3.1 s (job time 333 s)
+PREPROCESSED/P230/P230_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P230/P230_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P230    1      53       0.000               3.893            2.368
+       P230    2      53       0.472               1.132            0.190
+[174/316] P230: ok, 106 rows, 3.1 s (job time 336 s)
+PREPROCESSED/P231/P231_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P231/P231_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P231    1      53         0.0               1.952            0.322
+       P231    2      50         0.0               1.463            0.253
+[175/316] P231: ok, 103 rows, 2.9 s (job time 339 s)
+PREPROCESSED/P233/P233_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+PREPROCESSED/P233/P233_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P233    1      50         0.0               1.592            0.205
+       P233    2      53         0.0               1.915            0.277
+[176/316] P233: ok, 103 rows, 3.0 s (job time 342 s)
+PREPROCESSED/P234/P234_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P234    2      54         1.0                 NaN              NaN
+REMOVED (GSR flat): P234 day 2, 54 trials
+[177/316] P234: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 342 s)
+PREPROCESSED/P235/P235_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P235/P235_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P235    1      53         0.0               8.011            0.003
+       P235    2      54         0.0               2.591            0.659
+REMOVED (GSR nearly constant (spread 0.003 uS)): P235 day 1, 53 trials
+[178/316] P235: ok, 54 rows, 2.3 s (job time 345 s)
+PREPROCESSED/P236/P236_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P236    2      47       0.574               1.007            0.013
+REMOVED (GSR flat): P236 day 2, 47 trials
+[179/316] P236: no rows (no recording, or sessions removed), 0 rows, 0.7 s (job time 345 s)
+PREPROCESSED/P237/P237_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P237/P237_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P237    1      54       0.000               2.333            0.102
+       P237    2      54       0.037               1.135            0.134
+[180/316] P237: ok, 108 rows, 3.1 s (job time 349 s)
+PREPROCESSED/P238/P238_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P238/P238_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P238    1      51         0.0               9.942            0.102
+       P238    2      53         0.0               2.338            0.068
+[181/316] P238: ok, 105 rows, 3.0 s (job time 352 s)
+PREPROCESSED/P239/P239_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P239    1      54         0.0               7.396            0.269
+[182/316] P239: ok, 54 rows, 1.5 s (job time 353 s)
+PREPROCESSED/P240/P240_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P240/P240_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P240    1      52         0.0               2.226            0.066
+       P240    2      53         1.0                 NaN              NaN
+REMOVED (GSR flat): P240 day 2, 53 trials
+[183/316] P240: ok, 52 rows, 2.8 s (job time 356 s)
+PREPROCESSED/P241/P241_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P241    2      52         0.0               4.324            0.359
+[184/316] P241: ok, 53 rows, 1.9 s (job time 358 s)
+PREPROCESSED/P242/P242_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P242/P242_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P242    1      52       0.327               1.113            0.120
+       P242    2      52       0.000               1.824            0.079
+[185/316] P242: ok, 104 rows, 5.6 s (job time 363 s)
+PREPROCESSED/P243/P243_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P243/P243_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P243    1      52         0.0               5.140             1.76
+       P243    2      50         0.0               3.796             0.10
+[186/316] P243: ok, 102 rows, 3.6 s (job time 367 s)
+PREPROCESSED/P244/P244_day-1_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P244    1      49         0.0               3.657            0.216
+[187/316] P244: ok, 50 rows, 2.5 s (job time 370 s)
+PREPROCESSED/P246/P246_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P246/P246_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P246    1      53       0.321               1.137            0.157
+       P246    2      52       0.808               1.003            0.005
+REMOVED (GSR flat): P246 day 2, 52 trials
+[188/316] P246: ok, 54 rows, 4.8 s (job time 374 s)
+PREPROCESSED/P247/P247_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P247    1      50         0.0               5.476            0.529
+[189/316] P247: ok, 50 rows, 2.3 s (job time 377 s)
+PREPROCESSED/P248/P248_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P248/P248_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P248    1      53         1.0                 NaN              NaN
+       P248    2      54         0.0               2.885            0.474
+REMOVED (GSR flat): P248 day 1, 53 trials
+[190/316] P248: ok, 54 rows, 4.0 s (job time 381 s)
+PREPROCESSED/P249/P249_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P249    1      54         0.0               7.904            0.005
+REMOVED (GSR nearly constant (spread 0.005 uS)): P249 day 1, 54 trials
+[191/316] P249: no rows (no recording, or sessions removed), 0 rows, 1.2 s (job time 382 s)
+PREPROCESSED/P250/P250_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P250/P250_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P250    1      53         0.0               1.385            0.231
+       P250    2      53         0.0               2.762            0.147
+[192/316] P250: ok, 106 rows, 6.5 s (job time 388 s)
+PREPROCESSED/P251/P251_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P251/P251_day-2_task-emotion-video_multimodal.bdf: 46 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P251    1      52       0.481               1.353            0.391
+       P251    2      46       0.109               1.124            0.217
+[193/316] P251: ok, 98 rows, 5.8 s (job time 394 s)
+PREPROCESSED/P252/P252_day-1_task-emotion-video_multimodal.bdf: 49 trials done
+PREPROCESSED/P252/P252_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P252    1      49         0.0               2.184            0.097
+       P252    2      54         0.0               1.634            0.239
+[194/316] P252: ok, 103 rows, 6.1 s (job time 400 s)
+PREPROCESSED/P253/P253_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P253/P253_day-2_task-emotion-video_multimodal.bdf: 48 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P253    1      51         0.0              10.927            0.218
+       P253    2      48         0.0               4.053            0.016
+REMOVED (GSR nearly constant (spread 0.016 uS)): P253 day 2, 48 trials
+[195/316] P253: ok, 51 rows, 5.0 s (job time 405 s)
+PREPROCESSED/P254/P254_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P254/P254_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P254    1      51         0.0               6.277            0.086
+       P254    2      49         0.0               1.213            0.114
+[196/316] P254: ok, 100 rows, 5.8 s (job time 411 s)
+PREPROCESSED/P255/P255_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P255    1      47         0.0               3.742            0.091
+[197/316] P255: ok, 48 rows, 2.5 s (job time 414 s)
+PREPROCESSED/P256/P256_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P256    1      52         0.0               1.318            0.271
+[198/316] P256: ok, 52 rows, 2.5 s (job time 416 s)
+PREPROCESSED/P257/P257_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P257    1      54        0.87               1.028            0.043
+REMOVED (GSR flat): P257 day 1, 54 trials
+[199/316] P257: no rows (no recording, or sessions removed), 0 rows, 1.4 s (job time 417 s)
+PREPROCESSED/P258/P258_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P258/P258_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P258    1      54         0.0               1.322            0.271
+       P258    2      53         0.0               1.395            0.287
+[200/316] P258: ok, 107 rows, 4.3 s (job time 422 s)
+PREPROCESSED/P259/P259_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P259/P259_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P259    1      53       0.377               1.009            0.022
+       P259    2      53       1.000                 NaN              NaN
+REMOVED (GSR flat): P259 day 2, 53 trials
+[201/316] P259: ok, 53 rows, 4.1 s (job time 426 s)
+PREPROCESSED/P261/P261_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P261    2      52         0.0               2.618            0.199
+[202/316] P261: ok, 52 rows, 2.1 s (job time 428 s)
+PREPROCESSED/P262/P262_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P262    1      52         0.0               2.351            0.058
+[203/316] P262: ok, 52 rows, 2.3 s (job time 430 s)
+
+GSR per session (flat_share = share of trials with no change at all):
+Empty DataFrame
+Columns: [participant, day, trials, flat_share, scl_mean_of_trials, scl_mean_spread]
+Index: []
+[204/316] P263: no rows (no recording, or sessions removed), 0 rows, 0.0 s (job time 430 s)
+PREPROCESSED/P264/P264_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P264/P264_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P264    1      53         0.0               1.104            0.032
+       P264    2      52         1.0                 NaN              NaN
+REMOVED (GSR flat): P264 day 2, 52 trials
+[205/316] P264: ok, 53 rows, 3.3 s (job time 433 s)
+PREPROCESSED/P265/P265_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P265/P265_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P265    1      51       0.490               1.019            0.056
+       P265    2      54       0.148               1.110            0.128
+[206/316] P265: ok, 105 rows, 3.6 s (job time 437 s)
+PREPROCESSED/P266/P266_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P266    1      53         0.0               2.802            0.106
+[207/316] P266: ok, 53 rows, 1.6 s (job time 439 s)
+PREPROCESSED/P268/P268_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P268/P268_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P268    1      54         0.0               3.083            0.180
+       P268    2      53         0.0               2.555            0.089
+[208/316] P268: ok, 107 rows, 3.1 s (job time 442 s)
+PREPROCESSED/P269/P269_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P269/P269_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P269    1      53         0.0               4.015            0.041
+       P269    2      51         0.0               2.830            0.184
+[209/316] P269: ok, 104 rows, 3.0 s (job time 445 s)
+PREPROCESSED/P270/P270_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P270    1      51       0.843               1.156            0.166
+REMOVED (GSR flat): P270 day 1, 51 trials
+[210/316] P270: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 445 s)
+PREPROCESSED/P273/P273_day-1_task-emotion-video_multimodal.bdf: 54 trials done
+PREPROCESSED/P273/P273_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P273    1      54         0.0               7.456            0.255
+       P273    2      53         0.0               2.336            0.129
+[211/316] P273: ok, 107 rows, 3.0 s (job time 448 s)
+
+GSR per session (flat_share = share of trials with no change at all):
+Empty DataFrame
+Columns: [participant, day, trials, flat_share, scl_mean_of_trials, scl_mean_spread]
+Index: []
+[212/316] P275: no rows (no recording, or sessions removed), 0 rows, 0.0 s (job time 448 s)
+PREPROCESSED/P276/P276_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P276/P276_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P276    1      52         0.0               2.518            0.170
+       P276    2      54         0.0               3.052            0.315
+[213/316] P276: ok, 106 rows, 3.1 s (job time 451 s)
+PREPROCESSED/P277/P277_day-1_task-emotion-video_multimodal.bdf: 50 trials done
+PREPROCESSED/P277/P277_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P277    1      50         0.1               1.403            0.364
+       P277    2      53         0.0               3.567            0.209
+[214/316] P277: ok, 103 rows, 3.0 s (job time 454 s)
+PREPROCESSED/P278/P278_day-1_task-emotion-video_multimodal.bdf: 52 trials done
+PREPROCESSED/P278/P278_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P278    1      52         0.0               2.318            0.036
+       P278    2      50         0.0               2.326            0.051
+[215/316] P278: ok, 103 rows, 3.0 s (job time 457 s)
+PREPROCESSED/P279/P279_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P279/P279_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P279    1      53         0.0               2.601            0.140
+       P279    2      52         0.0               2.255            0.234
+[216/316] P279: ok, 106 rows, 3.1 s (job time 460 s)
+PREPROCESSED/P280/P280_day-1_task-emotion-video_multimodal.bdf: 51 trials done
+PREPROCESSED/P280/P280_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P280    1      51         0.0               1.211            0.155
+       P280    2      51         0.0               1.131            0.061
+[217/316] P280: ok, 104 rows, 3.2 s (job time 464 s)
+PREPROCESSED/P281/P281_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P281/P281_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P281    1      53         0.0               2.127            0.106
+       P281    2      54         0.0               2.190            0.121
+[218/316] P281: ok, 107 rows, 3.2 s (job time 467 s)
+PREPROCESSED/P282/P282_day-1_task-emotion-video_multimodal.bdf: 53 trials done
+PREPROCESSED/P282/P282_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P282    1      53       0.000               1.068            0.101
+       P282    2      52       0.923               1.001            0.001
+REMOVED (GSR flat): P282 day 2, 52 trials
+[219/316] P282: ok, 53 rows, 2.1 s (job time 469 s)
+PREPROCESSED/P283/P283_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P283/P283_day-2_task-emotion-video_multimodal.bdf: 51 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P283    1      45       0.000               1.124            0.088
+       P283    2      51       0.882               1.017            0.020
+REMOVED (GSR flat): P283 day 2, 51 trials
+[220/316] P283: ok, 45 rows, 1.9 s (job time 471 s)
+PREPROCESSED/P284/P284_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P284/P284_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P284/P284_day-3_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P284    1      34       0.500               7.435            1.554
+       P284    2      35       0.657               1.011            0.013
+       P284    3      35       0.429               1.028            0.047
+REMOVED (GSR flat): P284 day 1, 34 trials
+REMOVED (GSR flat): P284 day 2, 36 trials
+[221/316] P284: ok, 35 rows, 1.7 s (job time 473 s)
+PREPROCESSED/P285/P285_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P285/P285_day-3_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P285    1      33         0.0               2.245            0.162
+       P285    3      35         1.0                 NaN              NaN
+REMOVED (GSR flat): P285 day 3, 35 trials
+[222/316] P285: ok, 33 rows, 1.5 s (job time 474 s)
+PREPROCESSED/P287/P287_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P287/P287_day-2_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P287/P287_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P287    1      35         0.0               1.526            0.468
+       P287    2      33         1.0                 NaN              NaN
+       P287    3      36         0.0               1.059            0.114
+REMOVED (GSR flat): P287 day 2, 33 trials
+[223/316] P287: ok, 71 rows, 2.8 s (job time 477 s)
+PREPROCESSED/P290/P290_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P290/P290_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P290/P290_day-3_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P290    1      33       0.485               1.264            0.289
+       P290    2      35       0.714               1.052            0.035
+       P290    3      33       0.970               1.000              NaN
+REMOVED (GSR flat): P290 day 2, 35 trials
+REMOVED (GSR flat): P290 day 3, 33 trials
+[224/316] P290: ok, 33 rows, 1.8 s (job time 479 s)
+PREPROCESSED/P292/P292_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P292/P292_day-2_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P292/P292_day-3_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P292    1      35       0.000               2.230            0.194
+       P292    2      36       0.861               1.012            0.012
+       P292    3      33       0.667               1.027            0.041
+REMOVED (GSR flat): P292 day 2, 36 trials
+REMOVED (GSR flat): P292 day 3, 33 trials
+[225/316] P292: ok, 35 rows, 2.0 s (job time 481 s)
+PREPROCESSED/P293/P293_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P293/P293_day-2_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P293/P293_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P293    1      35         1.0                 NaN              NaN
+       P293    2      33         1.0                 NaN              NaN
+       P293    3      36         1.0                 NaN              NaN
+REMOVED (GSR flat): P293 day 1, 35 trials
+REMOVED (GSR flat): P293 day 2, 33 trials
+REMOVED (GSR flat): P293 day 3, 36 trials
+[226/316] P293: no rows (no recording, or sessions removed), 0 rows, 1.3 s (job time 482 s)
+PREPROCESSED/P294/P294_day-1_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P294/P294_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P294    1      36         0.0               1.003            0.007
+       P294    3      36         0.0               1.332            0.125
+REMOVED (GSR nearly constant (spread 0.007 uS)): P294 day 1, 36 trials
+[227/316] P294: ok, 36 rows, 1.7 s (job time 484 s)
+PREPROCESSED/P297/P297_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P297/P297_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P297/P297_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P297    1      34         0.0               1.337             0.07
+       P297    2      35         1.0                 NaN              NaN
+       P297    3      36         0.0               1.009             0.02
+REMOVED (GSR flat): P297 day 2, 35 trials
+REMOVED (GSR nearly constant (spread 0.020 uS)): P297 day 3, 36 trials
+[228/316] P297: ok, 35 rows, 2.1 s (job time 486 s)
+PREPROCESSED/P298/P298_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P298    1      34         0.0               1.043            0.007
+REMOVED (GSR nearly constant (spread 0.007 uS)): P298 day 1, 34 trials
+[229/316] P298: no rows (no recording, or sessions removed), 0 rows, 0.6 s (job time 487 s)
+PREPROCESSED/P300/P300_day-2_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P300/P300_day-3_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P300    2      34       0.471               1.154            0.188
+       P300    3      35       0.857               1.004            0.007
+REMOVED (GSR flat): P300 day 3, 35 trials
+[230/316] P300: ok, 34 rows, 1.4 s (job time 488 s)
+PREPROCESSED/P301/P301_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P301/P301_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P301    1      35       0.686               1.049             0.07
+       P301    3      34       0.941               1.000             0.00
+REMOVED (GSR flat): P301 day 1, 35 trials
+REMOVED (GSR flat): P301 day 3, 35 trials
+[231/316] P301: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 489 s)
+PREPROCESSED/P302/P302_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P302/P302_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P302/P302_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P302    1      34       0.000               2.121            0.149
+       P302    2      35       0.429               1.038            0.056
+       P302    3      34       0.794               1.001            0.000
+REMOVED (GSR flat): P302 day 3, 34 trials
+[232/316] P302: ok, 69 rows, 2.5 s (job time 491 s)
+PREPROCESSED/P303/P303_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P303/P303_day-2_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P303/P303_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P303    1      35         0.0               1.257            0.191
+       P303    2      34         0.0               1.028            0.037
+       P303    3      34         0.0               2.313            0.202
+[233/316] P303: ok, 104 rows, 3.2 s (job time 495 s)
+PREPROCESSED/P304/P304_day-1_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P304/P304_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P304/P304_day-3_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P304    1      36       0.000               1.354            0.287
+       P304    2      35       1.000                 NaN              NaN
+       P304    3      35       0.829               1.001            0.000
+REMOVED (GSR flat): P304 day 2, 35 trials
+REMOVED (GSR flat): P304 day 3, 36 trials
+[234/316] P304: ok, 36 rows, 2.0 s (job time 497 s)
+PREPROCESSED/P305/P305_day-1_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P305/P305_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P305    1      36       0.694               1.072            0.076
+       P305    3      36       0.861               1.054            0.061
+REMOVED (GSR flat): P305 day 1, 36 trials
+REMOVED (GSR flat): P305 day 3, 36 trials
+[235/316] P305: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 497 s)
+PREPROCESSED/P306/P306_day-1_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P306/P306_day-2_task-emotion-video_multimodal.bdf: 30 trials done
+PREPROCESSED/P306/P306_day-3_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P306    1      30         0.9               1.172            0.227
+       P306    2      30         1.0                 NaN              NaN
+       P306    3      33         1.0                 NaN              NaN
+REMOVED (GSR flat): P306 day 1, 30 trials
+REMOVED (GSR flat): P306 day 2, 30 trials
+REMOVED (GSR flat): P306 day 3, 33 trials
+[236/316] P306: no rows (no recording, or sessions removed), 0 rows, 1.3 s (job time 499 s)
+PREPROCESSED/P308/P308_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P308/P308_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P308/P308_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P308    1      35         0.0               1.165            0.170
+       P308    2      35         0.0               1.149            0.065
+       P308    3      34         0.0               1.111            0.072
+[237/316] P308: ok, 105 rows, 3.3 s (job time 502 s)
+PREPROCESSED/P309/P309_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P309/P309_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P309/P309_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P309    1      35         1.0                 NaN              NaN
+       P309    2      35         1.0                 NaN              NaN
+       P309    3      34         1.0                 NaN              NaN
+REMOVED (GSR flat): P309 day 1, 35 trials
+REMOVED (GSR flat): P309 day 2, 35 trials
+REMOVED (GSR flat): P309 day 3, 35 trials
+[238/316] P309: no rows (no recording, or sessions removed), 0 rows, 1.3 s (job time 503 s)
+PREPROCESSED/P310/P310_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P310/P310_day-2_task-emotion-video_multimodal.bdf: 32 trials done
+PREPROCESSED/P310/P310_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P310    1      35         0.0               2.250            0.167
+       P310    2      32         0.0               2.334            0.126
+       P310    3      34         1.0                 NaN              NaN
+REMOVED (GSR flat): P310 day 3, 34 trials
+[239/316] P310: ok, 67 rows, 2.3 s (job time 506 s)
+PREPROCESSED/P311/P311_day-2_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P311/P311_day-3_task-emotion-video_multimodal.bdf: 35 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P311    2      35       0.743               1.031            0.042
+       P311    3      35       0.943               1.001            0.000
+REMOVED (GSR flat): P311 day 2, 35 trials
+REMOVED (GSR flat): P311 day 3, 35 trials
+[240/316] P311: no rows (no recording, or sessions removed), 0 rows, 0.9 s (job time 507 s)
+PREPROCESSED/P312/P312_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P312/P312_day-2_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P312/P312_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P312    1      35         0.0               2.801            0.112
+       P312    2      33         0.0               3.392            0.171
+       P312    3      34         0.0               2.643            0.228
+[241/316] P312: ok, 102 rows, 3.2 s (job time 510 s)
+PREPROCESSED/P313/P313_day-1_task-emotion-video_multimodal.bdf: 31 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P313    1      31         0.0               2.903            0.083
+[242/316] P313: ok, 31 rows, 1.3 s (job time 511 s)
+PREPROCESSED/P314/P314_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P314    1      33         0.0               3.566            0.112
+[243/316] P314: ok, 33 rows, 1.0 s (job time 512 s)
+PREPROCESSED/P315/P315_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P315/P315_day-2_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P315/P315_day-3_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P315    1      34       0.000               2.145            0.157
+       P315    2      33       0.469               1.085            0.084
+       P315    3      34       1.000                 NaN              NaN
+REMOVED (GSR flat): P315 day 3, 34 trials
+[244/316] P315: ok, 67 rows, 3.1 s (job time 515 s)
+PREPROCESSED/P316/P316_day-1_task-emotion-video_multimodal.bdf: 25 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P316    1      25         1.0                 NaN              NaN
+REMOVED (GSR flat): P316 day 1, 25 trials
+[245/316] P316: no rows (no recording, or sessions removed), 0 rows, 1.1 s (job time 516 s)
+PREPROCESSED/P317/P317_day-1_task-emotion-video_multimodal.bdf: 35 trials done
+PREPROCESSED/P317/P317_day-2_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P317/P317_day-3_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P317    1      35       0.000               1.385            0.322
+       P317    2      34       0.735               1.011            0.008
+       P317    3      33       0.000               1.906            0.154
+REMOVED (GSR flat): P317 day 2, 34 trials
+[246/316] P317: ok, 69 rows, 4.4 s (job time 521 s)
+PREPROCESSED/P318/P318_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P318/P318_day-2_task-emotion-video_multimodal.bdf: 34 trials done
+PREPROCESSED/P318/P318_day-3_task-emotion-video_multimodal.bdf: 33 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P318    1      34         0.0               2.276            0.031
+       P318    2      34         0.0               1.946            0.112
+       P318    3      33         1.0                 NaN              NaN
+REMOVED (GSR flat): P318 day 3, 33 trials
+[247/316] P318: ok, 68 rows, 2.6 s (job time 523 s)
+PREPROCESSED/P319/P319_day-1_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P319/P319_day-2_task-emotion-video_multimodal.bdf: 36 trials done
+PREPROCESSED/P319/P319_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P319    1      36         0.0               4.018            1.838
+       P319    2      36         0.0               2.176            0.183
+       P319    3      36         0.0               3.063            0.108
+[248/316] P319: ok, 108 rows, 3.1 s (job time 526 s)
+PREPROCESSED/P321/P321_day-1_task-emotion-video_multimodal.bdf: 33 trials done
+PREPROCESSED/P321/P321_day-3_task-emotion-video_multimodal.bdf: 36 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P321    1      33       0.000               1.911            0.265
+       P321    3      36       0.778               1.060            0.097
+REMOVED (GSR flat): P321 day 3, 36 trials
+[249/316] P321: ok, 34 rows, 1.6 s (job time 528 s)
+PREPROCESSED/P322/P322_day-2_task-emotion-video_multimodal.bdf: 32 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P322    2      32         0.0               2.613            0.061
+[250/316] P322: ok, 32 rows, 1.0 s (job time 529 s)
+PREPROCESSED/P323/P323_day-1_task-emotion-video_multimodal.bdf: 43 trials done
+PREPROCESSED/P323/P323_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P323    1      43         0.0               4.386            0.182
+       P323    2      58         0.0               4.339            0.076
+[251/316] P323: ok, 101 rows, 3.2 s (job time 532 s)
+PREPROCESSED/P324/P324_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P324    2      59         0.0               7.875            0.678
+[252/316] P324: ok, 59 rows, 1.9 s (job time 534 s)
+PREPROCESSED/P326/P326_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P326/P326_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P326    1      42         0.0               4.671            0.134
+       P326    2      58         0.0               4.677            0.041
+[253/316] P326: ok, 100 rows, 3.0 s (job time 537 s)
+PREPROCESSED/P327/P327_day-1_task-emotion-video_multimodal.bdf: 44 trials done
+PREPROCESSED/P327/P327_day-2_task-emotion-video_multimodal.bdf: 49 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P327    1      44         0.0               5.572            0.877
+       P327    2      49         0.0               3.824            0.936
+[254/316] P327: ok, 94 rows, 2.9 s (job time 540 s)
+PREPROCESSED/P329/P329_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P329    1      45         0.0               4.914            0.169
+[255/316] P329: ok, 45 rows, 1.4 s (job time 541 s)
+PREPROCESSED/P330/P330_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P330/P330_day-2_task-emotion-video_multimodal.bdf: 60 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P330    1      48         0.0               7.688            0.682
+       P330    2      60         0.0               7.314            0.379
+[256/316] P330: ok, 108 rows, 3.3 s (job time 545 s)
+PREPROCESSED/P332/P332_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P332/P332_day-2_task-emotion-video_multimodal.bdf: 55 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P332    1      45         0.0               6.719            0.814
+       P332    2      55         0.0               6.322            0.498
+[257/316] P332: ok, 100 rows, 3.2 s (job time 548 s)
+PREPROCESSED/P333/P333_day-2_task-emotion-video_multimodal.bdf: 41 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P333    2      41         0.0               4.069            0.037
+[258/316] P333: ok, 41 rows, 1.4 s (job time 549 s)
+PREPROCESSED/P334/P334_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P334    1      45         0.0               4.752             0.07
+[259/316] P334: ok, 45 rows, 1.4 s (job time 551 s)
+PREPROCESSED/P336/P336_day-1_task-emotion-video_multimodal.bdf: 46 trials done
+PREPROCESSED/P336/P336_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P336    1      46         0.0                8.12            1.230
+       P336    2      58         0.0                4.54            0.138
+[260/316] P336: ok, 104 rows, 3.1 s (job time 554 s)
+PREPROCESSED/P337/P337_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P337/P337_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P337    1      47         0.0               5.175            0.462
+       P337    2      59         0.0               4.373            0.221
+[261/316] P337: ok, 107 rows, 3.0 s (job time 557 s)
+PREPROCESSED/P338/P338_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P338/P338_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P338    1      45         0.0               6.865            0.279
+       P338    2      58         0.0               5.977            0.325
+[262/316] P338: ok, 103 rows, 3.0 s (job time 560 s)
+PREPROCESSED/P339/P339_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P339/P339_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P339    1      48         0.0               6.228            0.574
+       P339    2      59         0.0               5.732            0.553
+[263/316] P339: ok, 107 rows, 3.2 s (job time 563 s)
+PREPROCESSED/P340/P340_day-1_task-emotion-video_multimodal.bdf: 44 trials done
+PREPROCESSED/P340/P340_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P340    1      44         0.0               5.474            0.157
+       P340    2      59         0.0               6.021            0.422
+[264/316] P340: ok, 103 rows, 3.2 s (job time 566 s)
+PREPROCESSED/P341/P341_day-1_task-emotion-video_multimodal.bdf: 46 trials done
+PREPROCESSED/P341/P341_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P341    1      46         0.0               4.225            0.098
+       P341    2      57         0.0               4.286            0.064
+[265/316] P341: ok, 103 rows, 3.0 s (job time 569 s)
+PREPROCESSED/P342/P342_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P342/P342_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P342    1      47         0.0               4.334            0.326
+       P342    2      58         0.0               4.581            0.234
+[266/316] P342: ok, 105 rows, 3.2 s (job time 572 s)
+PREPROCESSED/P345/P345_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P345/P345_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P345    1      48         0.0               7.679            0.513
+       P345    2      52         0.0               6.145            0.324
+[267/316] P345: ok, 100 rows, 3.0 s (job time 575 s)
+PREPROCESSED/P347/P347_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P347    1      47         0.0               6.899            0.183
+[268/316] P347: ok, 47 rows, 1.5 s (job time 577 s)
+PREPROCESSED/P348/P348_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P348/P348_day-2_task-emotion-video_multimodal.bdf: 55 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P348    1      47         0.0               8.232            0.219
+       P348    2      55         0.0               7.445            0.737
+[269/316] P348: ok, 103 rows, 3.0 s (job time 580 s)
+PREPROCESSED/P349/P349_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P349/P349_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P349    1      45         0.0               9.273            0.373
+       P349    2      57         0.0               9.016            0.921
+[270/316] P349: ok, 102 rows, 3.0 s (job time 583 s)
+PREPROCESSED/P350/P350_day-1_task-emotion-video_multimodal.bdf: 39 trials done
+PREPROCESSED/P350/P350_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P350    1      39         0.0               3.905            0.273
+       P350    2      52         0.0               4.050            0.340
+[271/316] P350: ok, 91 rows, 2.7 s (job time 585 s)
+PREPROCESSED/P351/P351_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P351    1      47         0.0               5.441             0.61
+[272/316] P351: ok, 47 rows, 1.4 s (job time 587 s)
+PREPROCESSED/P353/P353_day-1_task-emotion-video_multimodal.bdf: 46 trials done
+PREPROCESSED/P353/P353_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P353    1      46         0.0               9.957            0.184
+       P353    2      58         0.0               7.534            0.934
+[273/316] P353: ok, 104 rows, 3.1 s (job time 590 s)
+PREPROCESSED/P354/P354_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P354/P354_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P354    1      47         0.0                5.94            0.339
+       P354    2      59         0.0                4.65            0.147
+[274/316] P354: ok, 106 rows, 3.1 s (job time 593 s)
+PREPROCESSED/P355/P355_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P355/P355_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P355    1      48         0.0               7.694            0.615
+       P355    2      58         0.0               5.989            0.656
+[275/316] P355: ok, 107 rows, 3.2 s (job time 596 s)
+PREPROCESSED/P356/P356_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P356/P356_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P356    1      42         0.0               4.930            0.489
+       P356    2      59         0.0               5.173            0.135
+[276/316] P356: ok, 101 rows, 3.1 s (job time 599 s)
+PREPROCESSED/P357/P357_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P357/P357_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P357    1      45         0.0               5.894            0.196
+       P357    2      57         0.0               1.660            0.217
+[277/316] P357: ok, 102 rows, 3.1 s (job time 602 s)
+PREPROCESSED/P358/P358_day-1_task-emotion-video_multimodal.bdf: 44 trials done
+PREPROCESSED/P358/P358_day-2_task-emotion-video_multimodal.bdf: 52 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P358    1      44         0.0               6.144            0.446
+       P358    2      52         0.0               8.315            0.484
+[278/316] P358: ok, 96 rows, 2.9 s (job time 605 s)
+PREPROCESSED/P359/P359_day-1_task-emotion-video_multimodal.bdf: 46 trials done
+PREPROCESSED/P359/P359_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P359    1      46         0.0               4.671            0.339
+       P359    2      56         0.0               5.963            0.454
+[279/316] P359: ok, 102 rows, 3.0 s (job time 608 s)
+PREPROCESSED/P361/P361_day-1_task-emotion-video_multimodal.bdf: 18 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P361    1      18         0.0               5.535            0.221
+[280/316] P361: ok, 18 rows, 0.6 s (job time 609 s)
+PREPROCESSED/P366/P366_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P366    1      24         0.0               6.831            0.413
+[281/316] P366: ok, 24 rows, 0.8 s (job time 610 s)
+PREPROCESSED/P367/P367_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P367    1      21         0.0               4.482            0.086
+[282/316] P367: ok, 21 rows, 0.7 s (job time 610 s)
+PREPROCESSED/P368/P368_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P368    1      23         0.0               1.884            0.627
+[283/316] P368: ok, 23 rows, 0.7 s (job time 611 s)
+PREPROCESSED/P370/P370_day-1_task-emotion-video_multimodal.bdf: 21 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P370    1      21         0.0               6.742            0.604
+[284/316] P370: ok, 21 rows, 0.8 s (job time 612 s)
+PREPROCESSED/P374/P374_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P374    1      24         0.0               9.538            0.089
+[285/316] P374: ok, 24 rows, 0.8 s (job time 613 s)
+PREPROCESSED/P375/P375_day-1_task-emotion-video_multimodal.bdf: 18 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P375    1      18         0.0               8.635            0.163
+[286/316] P375: ok, 18 rows, 0.6 s (job time 613 s)
+PREPROCESSED/P378/P378_day-1_task-emotion-video_multimodal.bdf: 22 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P378    1      22         0.0               4.949            0.313
+[287/316] P378: ok, 23 rows, 0.9 s (job time 614 s)
+PREPROCESSED/P381/P381_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P381    1      23         0.0               5.275            0.126
+[288/316] P381: ok, 23 rows, 0.8 s (job time 615 s)
+PREPROCESSED/P382/P382_day-1_task-emotion-video_multimodal.bdf: 19 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P382    1      19         0.0                2.27             0.01
+REMOVED (GSR nearly constant (spread 0.010 uS)): P382 day 1, 19 trials
+[289/316] P382: no rows (no recording, or sessions removed), 0 rows, 0.3 s (job time 615 s)
+PREPROCESSED/P384/P384_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P384    1      24         0.0               2.389            0.929
+[290/316] P384: ok, 24 rows, 0.8 s (job time 616 s)
+PREPROCESSED/P387/P387_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P387    1      23         0.0                 7.5            0.289
+[291/316] P387: ok, 23 rows, 0.7 s (job time 617 s)
+PREPROCESSED/P388/P388_day-1_task-emotion-video_multimodal.bdf: 24 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P388    1      24         0.0               8.931            0.247
+[292/316] P388: ok, 24 rows, 0.8 s (job time 618 s)
+PREPROCESSED/P389/P389_day-1_task-emotion-video_multimodal.bdf: 23 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P389    1      23         0.0               8.872             0.34
+[293/316] P389: ok, 23 rows, 0.8 s (job time 619 s)
+PREPROCESSED/P437/P437_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P437/P437_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P437    1      48         0.0               4.539            0.341
+       P437    2      59         0.0               2.620            0.357
+[294/316] P437: ok, 107 rows, 3.0 s (job time 622 s)
+PREPROCESSED/P439/P439_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P439/P439_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P439    1      47         0.0               3.213            0.687
+       P439    2      56         0.0               5.411            0.640
+[295/316] P439: ok, 103 rows, 3.0 s (job time 625 s)
+PREPROCESSED/P442/P442_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P442/P442_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P442    1      42         0.0               4.363            0.192
+       P442    2      54         0.0               4.372            0.158
+[296/316] P442: ok, 96 rows, 2.9 s (job time 627 s)
+PREPROCESSED/P446/P446_day-1_task-emotion-video_multimodal.bdf: 46 trials done
+PREPROCESSED/P446/P446_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P446    1      46         0.0               4.040            0.104
+       P446    2      58         0.0               5.216            0.285
+[297/316] P446: ok, 104 rows, 3.1 s (job time 631 s)
+PREPROCESSED/P448/P448_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P448/P448_day-2_task-emotion-video_multimodal.bdf: 57 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P448    1      47         0.0               3.995            0.218
+       P448    2      57         0.0               3.087            0.568
+[298/316] P448: ok, 104 rows, 3.9 s (job time 634 s)
+PREPROCESSED/P449/P449_day-1_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P449    1      43         0.0               4.847            0.696
+[299/316] P449: ok, 43 rows, 1.4 s (job time 636 s)
+PREPROCESSED/P450/P450_day-1_task-emotion-video_multimodal.bdf: 43 trials done
+PREPROCESSED/P450/P450_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P450    1      43         0.0               5.393            0.356
+       P450    2      54         0.0               3.019            0.898
+[300/316] P450: ok, 97 rows, 3.6 s (job time 639 s)
+PREPROCESSED/P454/P454_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P454/P454_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P454    1      42         0.0               3.169            0.212
+       P454    2      53         0.0               4.220            0.028
+[301/316] P454: ok, 95 rows, 2.9 s (job time 642 s)
+PREPROCESSED/P455/P455_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P455    2      56         0.0               5.005            0.025
+[302/316] P455: ok, 56 rows, 1.6 s (job time 644 s)
+PREPROCESSED/P456/P456_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P456/P456_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P456    1      47         0.0               6.313            0.477
+       P456    2      58         0.0               6.348            0.355
+[303/316] P456: ok, 105 rows, 3.6 s (job time 648 s)
+PREPROCESSED/P458/P458_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P458/P458_day-2_task-emotion-video_multimodal.bdf: 54 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P458    1      42         0.0               4.241            0.204
+       P458    2      54         0.0               4.545            0.173
+[304/316] P458: ok, 96 rows, 2.9 s (job time 651 s)
+PREPROCESSED/P459/P459_day-1_task-emotion-video_multimodal.bdf: 45 trials done
+PREPROCESSED/P459/P459_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P459    1      45         0.0               4.141            0.103
+       P459    2      58         0.0               4.121            0.204
+[305/316] P459: ok, 103 rows, 3.2 s (job time 654 s)
+PREPROCESSED/P462/P462_day-1_task-emotion-video_multimodal.bdf: 40 trials done
+PREPROCESSED/P462/P462_day-2_task-emotion-video_multimodal.bdf: 50 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P462    1      40         0.0               6.015            0.334
+       P462    2      50         0.0               5.067            0.135
+[306/316] P462: ok, 90 rows, 2.7 s (job time 657 s)
+PREPROCESSED/P464/P464_day-1_task-emotion-video_multimodal.bdf: 42 trials done
+PREPROCESSED/P464/P464_day-2_task-emotion-video_multimodal.bdf: 47 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P464    1      42         0.0               9.103            0.253
+       P464    2      47         0.0              10.361            0.183
+[307/316] P464: ok, 89 rows, 2.7 s (job time 659 s)
+PREPROCESSED/P465/P465_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P465    2      59         0.0               5.803            0.388
+[308/316] P465: ok, 59 rows, 1.8 s (job time 661 s)
+PREPROCESSED/P466/P466_day-1_task-emotion-video_multimodal.bdf: 48 trials done
+PREPROCESSED/P466/P466_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P466    1      48         0.0               4.435            0.256
+       P466    2      56         0.0               4.755            0.248
+[309/316] P466: ok, 104 rows, 3.1 s (job time 664 s)
+PREPROCESSED/P467/P467_day-1_task-emotion-video_multimodal.bdf: 43 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P467    1      43         0.0               4.257            0.822
+[310/316] P467: ok, 43 rows, 1.4 s (job time 665 s)
+PREPROCESSED/P469/P469_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P469/P469_day-2_task-emotion-video_multimodal.bdf: 53 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P469    1      47         0.0               4.559            0.476
+       P469    2      53         0.0               5.119            0.337
+[311/316] P469: ok, 100 rows, 3.0 s (job time 668 s)
+PREPROCESSED/P470/P470_day-1_task-emotion-video_multimodal.bdf: 34 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P470    1      34         0.0               4.268             0.04
+[312/316] P470: ok, 34 rows, 1.2 s (job time 670 s)
+PREPROCESSED/P471/P471_day-2_task-emotion-video_multimodal.bdf: 56 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P471    2      56         0.0               4.268            0.039
+[313/316] P471: ok, 56 rows, 1.8 s (job time 671 s)
+PREPROCESSED/P472/P472_day-1_task-emotion-video_multimodal.bdf: 43 trials done
+PREPROCESSED/P472/P472_day-2_task-emotion-video_multimodal.bdf: 48 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P472    1      43         0.0               4.008            0.062
+       P472    2      48         0.0               4.273            0.014
+REMOVED (GSR nearly constant (spread 0.014 uS)): P472 day 2, 48 trials
+[314/316] P472: ok, 43 rows, 1.9 s (job time 673 s)
+PREPROCESSED/P476/P476_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P476/P476_day-2_task-emotion-video_multimodal.bdf: 58 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P476    1      47         0.0               4.816            0.020
+       P476    2      58         0.0               4.512            0.033
+REMOVED (GSR nearly constant (spread 0.020 uS)): P476 day 1, 48 trials
+[315/316] P476: ok, 58 rows, 2.3 s (job time 676 s)
+PREPROCESSED/P477/P477_day-1_task-emotion-video_multimodal.bdf: 47 trials done
+PREPROCESSED/P477/P477_day-2_task-emotion-video_multimodal.bdf: 59 trials done
+
+GSR per session (flat_share = share of trials with no change at all):
+participant  day  trials  flat_share  scl_mean_of_trials  scl_mean_spread
+       P477    1      47         0.0               4.584            0.101
+       P477    2      59         0.0               5.849            0.346
+[316/316] P477: ok, 106 rows, 3.1 s (job time 679 s)
+
+135 session(s) left out (5783 trials):
+participant_id  day  trials                                                                           reason
+          P005    1      23                                                                         GSR flat
+          P006    2      35                                            GSR nearly constant (spread 0.003 uS)
+          P017    1      28                                            GSR nearly constant (spread 0.007 uS)
+          P018    1      14 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P018    2      49                                            GSR nearly constant (spread 0.001 uS)
+          P020    2      56                                                                         GSR flat
+          P024    2      53                                            GSR nearly constant (spread 0.002 uS)
+          P026    1      33                                                                         GSR flat
+          P026    2      69                                                                         GSR flat
+          P036    2      53 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P042    2      61 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P044    2      49                                                                         GSR flat
+          P053    1      28                                                                         GSR flat
+          P053    2      59                                                                         GSR flat
+          P055    2      53                                                                         GSR flat
+          P058    1      22                                            GSR nearly constant (spread 0.002 uS)
+          P059    1      28                                            GSR nearly constant (spread 0.001 uS)
+          P066    1      23 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P067    2      51                                            GSR nearly constant (spread 0.007 uS)
+          P070    2      45                                                                         GSR flat
+          P073    2      58                                                                         GSR flat
+          P082    2      62                                                                         GSR flat
+          P084    1      27 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P084    2      50                                            GSR nearly constant (spread 0.001 uS)
+          P087    1      25                                            GSR nearly constant (spread 0.002 uS)
+          P089    1      27                                            GSR nearly constant (spread 0.004 uS)
+          P090    1      30                                                                         GSR flat
+          P096    1      28                                                                         GSR flat
+          P097    1      29                                            GSR nearly constant (spread 0.003 uS)
+          P099    2      55                                            GSR nearly constant (spread 0.003 uS)
+          P103    1      29                                                                         GSR flat
+          P108    1      18 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P108    2      50                                            GSR nearly constant (spread 0.004 uS)
+          P112    2      46                                                                         GSR flat
+          P114    2      49                                                                         GSR flat
+          P115    1      26                                                                         GSR flat
+          P115    2      48                                                                         GSR flat
+          P117    1      24                                                                         GSR flat
+          P121    2      50                                            GSR nearly constant (spread 0.003 uS)
+          P122    2      60                                            GSR nearly constant (spread 0.002 uS)
+          P124    1      26                                                                         GSR flat
+          P127    2      47                                                                         GSR flat
+          P138    1      28                                                                         GSR flat
+          P138    2      56                                                                         GSR flat
+          P142    2      63                                                                         GSR flat
+          P144    2      57 channel not at 1 kHz: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+          P150    1      31                                            GSR nearly constant (spread 0.013 uS)
+          P151    2      58                                            GSR nearly constant (spread 0.001 uS)
+          P160    1      53                                            GSR nearly constant (spread 0.009 uS)
+          P161    1      54                                                                         GSR flat
+          P163    1      53                                            GSR nearly constant (spread 0.006 uS)
+          P164    2      53                                                                         GSR flat
+          P167    1      53                                                                         GSR flat
+          P168    2      43                                                                         GSR flat
+          P176    1      51                                                                         GSR flat
+          P176    2      50                                                                         GSR flat
+          P178    1      52                                                                         GSR flat
+          P178    2      53                                                                         GSR flat
+          P181    2      53                                                                         GSR flat
+          P189    1      53                                            GSR nearly constant (spread 0.019 uS)
+          P190    1      53                                            GSR nearly constant (spread 0.013 uS)
+          P193    2      50                                                                         GSR flat
+          P196    1      51                                                                         GSR flat
+          P200    1      52                                                                         GSR flat
+          P200    2      53                                                                         GSR flat
+          P202    1      53                                            GSR nearly constant (spread 0.011 uS)
+          P203    1      49                                                                         GSR flat
+          P203    2      51                                                                         GSR flat
+          P205    1      50                                                                         GSR flat
+          P205    2      43                                            GSR nearly constant (spread 0.007 uS)
+          P209    1      54                                                                         GSR flat
+          P209    2      53                                                                         GSR flat
+          P210    1      51                                                                         GSR flat
+          P210    2      54                                                                         GSR flat
+          P212    2      49                                                                         GSR flat
+          P214    2      52                                                                         GSR flat
+          P219    2      54                                                                         GSR flat
+          P222    2      52                                                                         GSR flat
+          P224    1      52                                                                         GSR flat
+          P225    2      40                                                                         GSR flat
+          P227    2      49                                                                         GSR flat
+          P234    2      54                                                                         GSR flat
+          P235    1      53                                            GSR nearly constant (spread 0.003 uS)
+          P236    2      47                                                                         GSR flat
+          P240    2      53                                                                         GSR flat
+          P246    2      52                                                                         GSR flat
+          P248    1      53                                                                         GSR flat
+          P249    1      54                                            GSR nearly constant (spread 0.005 uS)
+          P253    2      48                                            GSR nearly constant (spread 0.016 uS)
+          P257    1      54                                                                         GSR flat
+          P259    2      53                                                                         GSR flat
+          P264    2      52                                                                         GSR flat
+          P270    1      51                                                                         GSR flat
+          P282    2      52                                                                         GSR flat
+          P283    2      51                                                                         GSR flat
+          P284    1      34                                                                         GSR flat
+          P284    2      36                                                                         GSR flat
+          P285    3      35                                                                         GSR flat
+          P287    2      33                                                                         GSR flat
+          P290    2      35                                                                         GSR flat
+          P290    3      33                                                                         GSR flat
+          P292    2      36                                                                         GSR flat
+          P292    3      33                                                                         GSR flat
+          P293    1      35                                                                         GSR flat
+          P293    2      33                                                                         GSR flat
+          P293    3      36                                                                         GSR flat
+          P294    1      36                                            GSR nearly constant (spread 0.007 uS)
+          P297    2      35                                                                         GSR flat
+          P297    3      36                                            GSR nearly constant (spread 0.020 uS)
+          P298    1      34                                            GSR nearly constant (spread 0.007 uS)
+          P300    3      35                                                                         GSR flat
+          P301    1      35                                                                         GSR flat
+          P301    3      35                                                                         GSR flat
+          P302    3      34                                                                         GSR flat
+          P304    2      35                                                                         GSR flat
+          P304    3      36                                                                         GSR flat
+          P305    1      36                                                                         GSR flat
+          P305    3      36                                                                         GSR flat
+          P306    1      30                                                                         GSR flat
+          P306    2      30                                                                         GSR flat
+          P306    3      33                                                                         GSR flat
+          P309    1      35                                                                         GSR flat
+          P309    2      35                                                                         GSR flat
+          P309    3      35                                                                         GSR flat
+          P310    3      34                                                                         GSR flat
+          P311    2      35                                                                         GSR flat
+          P311    3      35                                                                         GSR flat
+          P315    3      34                                                                         GSR flat
+          P316    1      25                                                                         GSR flat
+          P317    2      34                                                                         GSR flat
+          P318    3      33                                                                         GSR flat
+          P321    3      36                                                                         GSR flat
+          P382    1      19                                            GSR nearly constant (spread 0.010 uS)
+          P472    2      48                                            GSR nearly constant (spread 0.014 uS)
+          P476    1      48                                            GSR nearly constant (spread 0.020 uS)
+EEG band powers: 17114 of 17148 trials have the 310 numbers (d6e_eeg310.npy).
+
+316/316 participants done, 17148 trials in d6_features.csv, 679 s in total.
+
+Models run WITHOUT 57 participant(s):
+  P006: no rows (no recording, or sessions removed)
+  P015: no rows (no recording, or sessions removed)
+  P018: no rows (no recording, or sessions removed)
+  P024: no rows (no recording, or sessions removed)
+  P026: no rows (no recording, or sessions removed)
+  P044: no rows (no recording, or sessions removed)
+  P053: no rows (no recording, or sessions removed)
+  P059: no rows (no recording, or sessions removed)
+  P073: no rows (no recording, or sessions removed)
+  P082: no rows (no recording, or sessions removed)
+  P084: no rows (no recording, or sessions removed)
+  P089: no rows (no recording, or sessions removed)
+  P096: no rows (no recording, or sessions removed)
+  P097: no rows (no recording, or sessions removed)
+  P099: no rows (no recording, or sessions removed)
+  P103: no rows (no recording, or sessions removed)
+  P106: no rows (no recording, or sessions removed)
+  P108: no rows (no recording, or sessions removed)
+  P112: no rows (no recording, or sessions removed)
+  P114: no rows (no recording, or sessions removed)
+  P115: no rows (no recording, or sessions removed)
+  P117: no rows (no recording, or sessions removed)
+  P121: no rows (no recording, or sessions removed)
+  P122: no rows (no recording, or sessions removed)
+  P127: no rows (no recording, or sessions removed)
+  P138: no rows (no recording, or sessions removed)
+  P142: no rows (no recording, or sessions removed)
+  P144: no rows (no recording, or sessions removed)
+  P150: no rows (no recording, or sessions removed)
+  P151: no rows (no recording, or sessions removed)
+  P161: no rows (no recording, or sessions removed)
+  P167: no rows (no recording, or sessions removed)
+  P168: no rows (no recording, or sessions removed)
+  P176: no rows (no recording, or sessions removed)
+  P178: no rows (no recording, or sessions removed)
+  P200: no rows (no recording, or sessions removed)
+  P203: no rows (no recording, or sessions removed)
+  P205: no rows (no recording, or sessions removed)
+  P209: no rows (no recording, or sessions removed)
+  P210: no rows (no recording, or sessions removed)
+  P222: no rows (no recording, or sessions removed)
+  P234: no rows (no recording, or sessions removed)
+  P236: no rows (no recording, or sessions removed)
+  P249: no rows (no recording, or sessions removed)
+  P257: no rows (no recording, or sessions removed)
+  P263: no rows (no recording, or sessions removed)
+  P270: no rows (no recording, or sessions removed)
+  P275: no rows (no recording, or sessions removed)
+  P293: no rows (no recording, or sessions removed)
+  P298: no rows (no recording, or sessions removed)
+  P301: no rows (no recording, or sessions removed)
+  P305: no rows (no recording, or sessions removed)
+  P306: no rows (no recording, or sessions removed)
+  P309: no rows (no recording, or sessions removed)
+  P311: no rows (no recording, or sessions removed)
+  P316: no rows (no recording, or sessions removed)
+  P382: no rows (no recording, or sessions removed)
+
+=== Experiment E2 ===
+17123 labelled trials in a file, 9 of them without the 310 numbers (dropped).
+17114 trials, 259 participants, 5 outer x 5 inner folds, 310 numbers per trial, 37 ridge penalties per block, 3 values of s x 9 values of alpha for the kernel model, device cuda
+fold 1/5, both targets: 24.0 s (projected total 120 s)
+fold 2/5, both targets: 23.7 s (projected total 119 s)
+fold 3/5, both targets: 23.8 s (projected total 119 s)
+fold 4/5, both targets: 23.6 s (projected total 119 s)
+fold 5/5, both targets: 23.8 s (projected total 119 s)
+
+=== Target t1: arousal_z (z-score of the person, leak) ===
+Ridge penalties chosen by the inner folds, one row per fold (lam_eeg_<model>, lam_physio_<model>):
+ fold  n_test  lam_eeg_ridge_eeg  lam_physio_ridge_physio  lam_eeg_ridge_both  lam_physio_ridge_both
+    0    3426            10000.0                    177.8             17782.8                  562.3
+    1    3426            10000.0                    316.2             10000.0                  316.2
+    2    3408            10000.0                    177.8             17782.8                  177.8
+    3    3428            10000.0                    177.8             10000.0                  316.2
+    4    3426            31622.8                    316.2             31622.8                  316.2
+Kernel model values chosen by the inner folds (s_eeg_<model>, s_physio_<model>, alpha_<model>):
+ fold  alpha_rbf_eeg  s_eeg_rbf_eeg  alpha_rbf_physio  s_physio_rbf_physio  alpha_rbf_both  s_eeg_rbf_both  s_physio_rbf_both
+    0         10.000            0.3            31.623                  0.3          31.623             1.0                0.3
+    1         10.000            1.0            31.623                  0.3          10.000             1.0                0.1
+    2         31.623            1.0             3.162                  0.1          31.623             1.0                0.3
+    3         10.000            0.3            31.623                  0.3          31.623             1.0                0.3
+    4         31.623            1.0             3.162                  0.1          31.623             1.0                0.3
+Note: a value of s is at the edge of its grid (0.1 or 1).
+Out-of-fold results (R2 interval: 95 % bootstrap over participants):
+                  R2     MAE    RMSE  R2_low  R2_high
+model                                                
+ridge_eeg     0.0093  0.8469  0.9939  0.0052   0.0133
+ridge_physio  0.0176  0.8412  0.9897  0.0123   0.0228
+ridge_both    0.0246  0.8380  0.9862  0.0182   0.0310
+rbf_eeg       0.0120  0.8454  0.9925  0.0076   0.0163
+rbf_physio    0.0205  0.8396  0.9883  0.0149   0.0260
+rbf_both      0.0297  0.8351  0.9836  0.0232   0.0365
+video_mean    0.3316  0.6501  0.8164  0.2974   0.3629
+rbf_eeg - ridge_eeg: +0.0027, 95 % interval [+0.0007, +0.0045]
+rbf_physio - ridge_physio: +0.0029, 95 % interval [+0.0009, +0.0051]
+rbf_both - ridge_both: +0.0051, 95 % interval [+0.0023, +0.0079]
+rbf_both - rbf_physio: +0.0093, 95 % interval [+0.0056, +0.0131]
+rbf_both - rbf_eeg: +0.0178, 95 % interval [+0.0128, +0.0227]
+
+=== Target t2: rating, z-scored with training statistics ===
+Ridge penalties chosen by the inner folds, one row per fold (lam_eeg_<model>, lam_physio_<model>):
+ fold  n_test  lam_eeg_ridge_eeg  lam_physio_ridge_physio  lam_eeg_ridge_both  lam_physio_ridge_both
+    0    3426            10000.0                    316.2             10000.0                  562.3
+    1    3426             5623.4                    316.2              5623.4                  316.2
+    2    3408            10000.0                    177.8             10000.0                  316.2
+    3    3428            10000.0                    316.2             10000.0                  562.3
+    4    3426            17782.8                    316.2             17782.8                  316.2
+Kernel model values chosen by the inner folds (s_eeg_<model>, s_physio_<model>, alpha_<model>):
+ fold  alpha_rbf_eeg  s_eeg_rbf_eeg  alpha_rbf_physio  s_physio_rbf_physio  alpha_rbf_both  s_eeg_rbf_both  s_physio_rbf_both
+    0         10.000            0.1             3.162                  0.1          10.000             0.1                0.1
+    1         10.000            1.0            10.000                  0.1          10.000             1.0                0.1
+    2         31.623            1.0             3.162                  0.1          31.623             1.0                0.1
+    3          3.162            0.1            31.623                  0.3          31.623             1.0                0.3
+    4         31.623            1.0             3.162                  0.1          31.623             1.0                0.3
+Note: a value of s is at the edge of its grid (0.1 or 1).
+Out-of-fold results (R2 interval: 95 % bootstrap over participants):
+                  R2     MAE    RMSE  R2_low  R2_high
+model                                                
+ridge_eeg     0.0091  0.8497  0.9975  0.0044   0.0125
+ridge_physio  0.0146  0.8455  0.9947  0.0097   0.0190
+ridge_both    0.0215  0.8423  0.9913  0.0152   0.0269
+rbf_eeg       0.0099  0.8496  0.9971  0.0052   0.0134
+rbf_physio    0.0167  0.8448  0.9937  0.0111   0.0214
+rbf_both      0.0242  0.8410  0.9899  0.0179   0.0297
+video_mean    0.3008  0.6759  0.8380  0.2663   0.3307
+rbf_eeg - ridge_eeg: +0.0008, 95 % interval [-0.0012, +0.0027]
+rbf_physio - ridge_physio: +0.0021, 95 % interval [+0.0001, +0.0042]
+rbf_both - ridge_both: +0.0027, 95 % interval [-0.0001, +0.0058]
+rbf_both - rbf_physio: +0.0075, 95 % interval [+0.0038, +0.0110]
+rbf_both - rbf_eeg: +0.0143, 95 % interval [+0.0100, +0.0189]
+
+Saved in /out: d6e2_results.csv, d6e2_comparisons.csv, d6e2_folds.csv, d6e2_predictions.csv (120 s)
+Big files removed (310 numbers unless kept, per-participant features). out_dir now: 14.5 MB.
+
+habs: process() finished, 9 file(s) in /out
+habs: 77 file(s) in /work will be waiting for your next job
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P018/P018_day-1_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P036/P036_day-2_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P042/P042_day-2_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P066/P066_day-1_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P084/P084_day-1_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P108/P108_day-1_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).
+SKIPPED (channel not at 1 kHz): PREPROCESSED/P144/P144_day-2_task-emotion-video_multimodal.bdf: O1 is not a 1000 Hz channel (gaze and pupil are not used).

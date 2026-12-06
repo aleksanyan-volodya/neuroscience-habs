@@ -4,6 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+torch = pytest.importorskip("torch")  # torch is in the GPU image, not in requirements.txt
+
 import d6_01_features
 import d6e_features
 import process

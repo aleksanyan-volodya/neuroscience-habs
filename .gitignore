@@ -25,3 +25,9 @@ Thumbs.db
 
 # local files
 local/*
+
+# local D6 outputs
+out_*/
+.pytest_cache/
+results/ce5fdce5-*/
+results/*.zip
