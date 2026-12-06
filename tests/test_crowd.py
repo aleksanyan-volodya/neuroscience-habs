@@ -108,3 +108,18 @@ def test_controls_next_trial_and_single_signal(monkeypatch):
     targets = {k: crowd.fold_targets(df, means_of(df), folds.index[folds != k]) for k in range(5)}
     out = crowd.fold_predictions(trials, controls["control (d) position only"], targets, folds, False, "own")
     assert out["position"].shape == out["y"].shape == (len(df), 3)
+
+
+def test_residualised_uses_training_rows_only():
+    """Covariates removed with the training fit: a feature made of them becomes 0; test rows never change the fit."""
+    rng = np.random.default_rng(0)
+    rows = pd.DataFrame(rng.normal(size=(60, 2)), columns=["position", "previous_rating"])
+    rows["x"] = 2 * rows["position"] - rows["previous_rating"] + 1
+    y = rows["position"].to_numpy() + rng.normal(size=60)
+    train = np.arange(60) < 40
+    out, y_res = crowd.residualised(rows, y, train, ["x"], ["position", "previous_rating"])
+    assert out["x"].to_numpy() == pytest.approx(0, abs=1e-10)
+    changed = rows.copy()
+    changed.loc[~train, "position"] = 100.0
+    _, y_changed = crowd.residualised(changed, y, train, ["x"], ["position", "previous_rating"])
+    assert y_changed[train] == pytest.approx(y_res[train])
