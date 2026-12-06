@@ -69,12 +69,12 @@ def write_inputs(tmp_path, table, x):
 
 def test_the_20_combinations_come_from_the_96_of_the_grid():
     assert len(m.COMBOS_ALL) == 96 == 3 * 2 * 2 * 2 * 2 * 2
-    assert len(REAL_COMBOS) == m.N_COMBOS == 20
-    assert len({json.dumps(c, sort_keys=True) for c in REAL_COMBOS}) == 20  # all different
+    assert len(REAL_COMBOS) == m.N_COMBOS == 96
+    assert len({json.dumps(c, sort_keys=True) for c in REAL_COMBOS}) == 96  # all different
     assert all(c in m.COMBOS_ALL for c in REAL_COMBOS)
     assert all(set(c) == set(m.GRID) and all(c[key] in values for key, values in m.GRID.items()) for c in REAL_COMBOS)
     # drawn once with COMBO_SEED: the same list on every import, so the same in the jobs E3a and E3b
-    chosen = np.random.default_rng(m.COMBO_SEED).choice(96, 20, replace=False)
+    chosen = np.random.default_rng(m.COMBO_SEED).choice(96, m.N_COMBOS, replace=False)
     assert REAL_COMBOS == [m.COMBOS_ALL[i] for i in sorted(chosen)]
 
 

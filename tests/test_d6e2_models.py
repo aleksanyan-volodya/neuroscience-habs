@@ -4,6 +4,8 @@ the time guard, the full run."""
 import numpy as np
 import pandas as pd
 import pytest
+
+torch = pytest.importorskip("torch")  # torch is in the GPU image, not in requirements.txt
 from sklearn.kernel_ridge import KernelRidge
 from sklearn.metrics.pairwise import rbf_kernel
 from sklearn.model_selection import GroupKFold
