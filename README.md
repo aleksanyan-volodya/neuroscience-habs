@@ -1,130 +1,101 @@
-# Our research question
-*What do four physiological signals (EEG, heart, breathing, skin) know about the emotion a person reports: do they respond to the videos and carry emotion information (step A), is that information about the video or about the person (step B), and does combining the signals, with their different timings, add anything (step C)?*
+# Do body and brain signals follow the video or the person?
 
-- **Step A : Do our signals respond, when, and does each one carry emotion information?**
-- **Step B : Crowd or self: how much of what we predict is the video, how much is the person, and how far can we personalise?**
-- **Step C : Do the signals add up: which combinations help, are they redundant or complementary, and does respecting their timing matter?**
+HABS Neuro-AI Hackathon 2026, team 27, Multimodal AI track.
 
----
+## Research question
 
-# HABS Neuro-AI Hackathon
+What do four physiological signals (EEG, heart, breathing, skin) know about the emotion that a person reports?
 
-**Build advanced AI models on real EEG data and contribute to the next generation of neurotechnology.**
+- **Step A:** Do the signals respond to the videos, when, and does each signal carry information about the rating?
+- **Step B:** Crowd or self: how much of what we predict is the video, and how much is the person?
+- **Step C and D6:** Do the signals add up? Do EEG and body signals carry the same information or different information?
 
-Université Paris-Saclay · 2–30 November 2026 · [hackathon.habs.ai](https://hackathon.habs.ai/)
+Main target: the arousal rating (1 to 9). All results below come from the 80 discovery participants and are exploratory.
 
-You write `process.py`. Run it on your own machine against data you download, or
-send it to one of our H100s when you want one. **The GPU is optional** — a lot of
-good work in this hackathon will never need it.
+## Main result
 
----
+The weak link between the signals and the arousal rating follows the video, not the person's own reaction.
+Individual-specific information was not detectable at this rating reliability (r = 0.34 from 35 neutral pairs).
 
-## 0 · Three accounts
+![B5: slopes of the rating on each signal feature](results/stepB5/b5_coefficients.png)
 
-All free, all quick. Make them before anything else.
+*Double centring (B5). When we remove both the person's mean and the video's mean, all 16 slopes lie between −0.016 and +0.030 SD of rating per SD of signal.*
 
-|   |   |
-| - | - |
-| [**GitHub**](https://github.com/signup) | Your team's code lives here, and it is what a GPU run is authorised against. |
-| [**Hugging Face**](https://huggingface.co/join) | Where you download the dataset from. |
-| **Slack** | Mentors, announcements, and where your team key comes back. We email you the invitation — there is no public join link. |
+| Step | Question | Result |
+|---|---|---|
+| Response curves (A1) | Do the signals change during the video? | All signals change. For EEG alpha and heart rate, the change is not larger than the drift before the video starts. |
+| Prediction from each signal (A4) | Does each signal predict the rating of new participants? | Weakly: pooled R² ≤ 0.003. The video-mean baseline (mean rating of the video by other people) reaches R² = 0.30. |
+| Crowd or person (B4) | Do the signals predict how a person's rating differs from the crowd? | No: r = −0.008 [−0.049, 0.033]. |
+| Double centring (B5) | Is there a link when the person's mean and the video's mean are removed? | No: the slopes fall to about 0 (figure above). |
+| Personalisation (B6) | Do a person's own first trials help? | No: 5 to 20 own trials do not improve the prediction. |
+| Combining signals (C, gate G3) | Do EEG and breathing together beat breathing alone? | No: +0.012 [−0.008, 0.033]. The two signals are independent, but each is weak (C5). |
+| EEG against body signals (D6) | Do EEG and body signals carry the same information or different information? | Body signals: R² = 0.0185 [0.0053, 0.0277], against 0.2414 for the video-mean baseline. EEG alone: no R² interval above 0. Adding EEG to the body gives no detectable gain. |
 
-## 1 · Setup, once
+Intervals are 95 % intervals from resampling participants.
 
-|   |   |
-| - | - |
-| **Copy this repo** | **Use this template** → *Create a new repository*. Call it anything, public or private. |
-| **Join Slack** | Accept the invitation we email you. Mentors, announcements and everyone else are there. Nothing to find: if it has not arrived, ask us. |
-| **DM `@HABS Bot` your repo** | Send your repo link, or `your-name/your-repo`. One message per team. Your **team key** and **results link** come back in that DM. Tell us even if you never plan to use a GPU: it is also how we know where your results belong. |
-| **Paste the key** | In [`.github/workflows/submit.yml`](.github/workflows/submit.yml), replace `PASTE-YOUR-TEAM-KEY-HERE`, keeping the quotes. Only needed for GPU runs. |
+## Repository layout
 
-> **Do not rename or move the repository afterwards.** Your key is bound to its exact
-> address, so renaming it silently breaks GPU runs. If you must, tell `@HABS Bot` and
-> we will issue a new key.
+| Path | Content |
+|---|---|
+| `labels.py`, `trials.py`, `epochs.py`, `splits.py` | Shared code: labels, trial table, signal windows, participant splits |
+| `feature_table.py` | Shared feature table (one row per trial) |
+| `evaluate.py`, `baselines.py` | Scores, intervals, baselines |
+| `step_a*.py`, `step_section4.py` | Step A and signal checks |
+| `step_b*.py`, `section10/crowd.py` | Step B |
+| `section10/` | Step C |
+| `d6*.py`, `D6.md` | D6 (details in `D6.md`) |
+| `process.py` | Entry point of the GPU jobs (`JOB` selects the job) |
+| `split_files/` | Discovery / confirmation split, video folds, excluded GSR sessions |
+| `reports/` | One short note per task; `confusions.md` lists what confused us |
+| `results/`, `figures/`, `logs/` | Outputs, figures and job logs |
+| `paper/` | Report (LaTeX) |
+| `tests/` | Tests of the shared code and of the analyses (`pytest`) |
 
-## 2 · The data
+## How to reproduce
 
-📖 **[DATASET.md](DATASET.md)** — 355 participants, three tasks, EEG with ECG, skin
-conductance, respiration, gaze and pupil size, plus trial labels.
-**Read it before you write anything.**
-
-|   |   |
-| - | - |
-| [`sample/`](sample) | P001, day 1 — already here. Enough to write code against. |
-| [🤗 the full dataset](https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion) | Pull what you want onto your own machine: one file, one folder, or all 351 GB. |
-| `/data` | The whole dataset, mounted read-only on the GPU. Nothing to download. |
-
-Access is per person. Open the dataset page with a Hugging Face account, accept
-the terms, and HABS approves your request — so ask early, not the night before.
-
-```bash
-pip install huggingface_hub && hf auth login
-
-hf download HABSteam/multimodal-eeg-emotion --repo-type dataset --local-dir ./data \
-    --include "CURATED/P001/*"                 # one participant
-#   --include "CURATED/*/*resting-state*"      # one task, everyone
-#   --include "*.csv"                          # the tables only
-#   (no --include)                             # everything, 351 GB
-```
-
-This download is for working on your own machine. A GPU run needs none of it —
-`/data` is already mounted there.
-
-## 3 · Your code
-
-[`process.py`](process.py) is the only file you have to change.
-
-```python
-def process(data_dir: Path, out_dir: Path) -> None:
-```
-
-We call it once. `data_dir` is the dataset root, read-only and identical for every
-team. Everything you write into `out_dir` is kept and is yours.
-
-Put dependencies in [`requirements.txt`](requirements.txt) — CUDA and PyTorch are
-already in the image. For examples and setup instructions, see the
-[starting notebooks](starting_notebooks/README.md).
-
-## 4 · Run it on your machine
-
-This is the normal way to work, and for many projects it is the only way you need.
-
+**1. Install**
 ```bash
 pip install -r requirements.txt
 pip install "habs-hack[storage] @ git+https://github.com/HABS-BRAIN/habs-hack@main"
+```
+The second line installs `habs`, the command-line tool of the hackathon. It runs `process.py` on your machine
+(`habs run`) and downloads the outputs of the GPU jobs (`habs get`).
 
-habs run --data ./sample --out ./out
+**2. Get the data.** See [DATASET.md](DATASET.md).
+
+**3. Build the feature table** (steps A, B and C read it). Set `JOB = "feature_table"` in `process.py` and run it as a
+GPU job (Actions → HABS → Run workflow). The table is about 60 MB, and `habs get` refuses outputs above 25 MB,
+so download it with our script:
+```bash
+export HABS_SAS='<results link>'
+python -m section5.download_table <job_id> data/features
 ```
 
-Same contract, no queue. Worth doing before every submission.
+**4. Run each step**
 
-## 5 · Run it on a GPU — optional
+| Step | Command |
+|---|---|
+| Response curves, timing (A1-A3) | `python step_a.py --out results/stepA` |
+| Prediction from each signal (A4) | `python step_a4.py` |
+| Stability of the response (A5) | `python step_a5.py` |
+| Muscle check (A6) | `python step_a6.py` |
+| Prediction ceilings (B2) | `python step_b2_ceilings.py` |
+| Crowd or person (B4) | `python -m section10.crowd` |
+| Double centring (B5) | `python step_b5.py` |
+| Personalisation (B6) | `python step_b6.py` |
+| Expected answers (B7) | `python step_b7.py` |
+| Slope differences (B9) | `python step_b9.py --exclude-sessions split_files/gsr_excluded_sessions.csv` |
+| Combining signals (C1-C3) | `python -m section10.step_c` |
+| Timing, redundancy, crowd, coupling (C4-C7) | `python -m section10.step_c4` (and `step_c5`, `step_c6`, `step_c7`) |
+| EEG against body signals (D6) | GPU jobs and local scripts: see [D6.md](D6.md) |
 
-Only if your work needs one: heavy training, or the whole 351 GB at once. Everything
-else belongs on your own machine, where the loop is faster anyway.
+**5. Run the tests**
+```bash
+pytest
+```
 
-**Actions** → **HABS** → **Run workflow**. That is the submission — pushing does not
-spend GPU time, so commit as often as you like. Jobs share a pool of H100s with every
-other team.
+## Limitations
 
-|   |   |   |
-| - | - | - |
-| **build your image** | red here means `requirements.txt` | seconds |
-| **run on a GPU** | red here means your code; the log is your own output | minutes to an hour |
-
-
-## 6 · Your results
-
-Open them with your **results link**:
-
-- **[Azure Storage Explorer](https://azure.microsoft.com/products/storage/storage-explorer)**
-  → *Connect to a resource* → *Blob container* → *SAS URL* → paste.
-  `out/` holds a folder per job, `logs/` the full output.
-- or `export HABS_SAS='<your link>'`, then `habs status` · `habs watch` · `habs ls` ·
-  `habs logs` · `habs get`.
-
----
-
-**Stuck?** Contact your mentor on Slack.
-
-Good luck!
+- Only the discovery participants are used, except the D6 test on 190 other participants. Some D6 experiments were first run on all participants, so these 190 participants are not untouched. No result is confirmed.
+- Rating reliability is weak, so "not detectable" does not mean "absent".
+- The A3 windows used in A4, B4 and step C were chosen on the same participants, so these scores are optimistic.
